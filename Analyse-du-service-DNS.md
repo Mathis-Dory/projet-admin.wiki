@@ -18,15 +18,16 @@ Par ex :
 | A  |   |   |   |   |    |
 |  B |   |   |   |   |    |
 |   C|   |   |   |   |	   |
-|D| | | | | |			
-Choix, descriptif précis et justification de la solution
+|D| | | | | | |
+			
+## Choix, descriptif précis et justification de la solution
 Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
 
-Eléments de configuration
+## Eléments de configuration
 Pour installer la solution, voici les étapes qu'il faudra suivre :
 
- Installer les disques durs dans les slots prévus.
- Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
- Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
- ...
- ...
+- [] Installer les disques durs dans les slots prévus.
+- []  Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
+- []  Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
+- []  ...
+- []  ...
