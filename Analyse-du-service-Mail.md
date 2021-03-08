@@ -5,24 +5,21 @@ L'entreprise doit elle posséder 2 adresses génériques à savoir:
 * contact@woodytoys.be -> redirigé chez la secrétaire
 * b2b@woodytoys.be -> redirigé chez les commerciaux
 
-Les employés doivent pouvoir consulter leur courrier électronique ( service de stockage mail ) et en envoyer depuis un client mail classique.
+Les employés doivent pouvoir consulter leur courrier électronique ( service de stockage mail ) et en envoyer depuis un client mail classique donc hors web.
 Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors usine.
 
 # Identification et comparaison des solutions possibles
-Par ex :
-
 ## Descriptif des solutions possibles
-* A. Solution Google Cloud : 2To pour 100 euros / an
-* B. Solution Cloud X : x To pour xx euros/an
-* C. Disque dur 1To + système backup : x euros
-* D. NAS de 1To : x euros
+* A. Solution PostFix : fondé par Google
+* B. Solution Exim : fondé par l'université de Cambridge
+* C. Solution SendMail : service le plus ancien
 ## Comparatif (non finalisé)
 |   | Solution  | Prix par an  | Taille  | Backup  | Autre |
 |---|---|---|---|---| --- |
-| A  |   |   |   |   |    |
-|  B |   |   |   |   |    |
-|   C|   |   |   |   |	   |
-|D| | | | | | |
+| A  | PostFix  |  Gratuit & Opensource |   |   |    |
+|  B |  Exim |  Gratuit & Opensource |   |   |    |
+|   C|  Sendmail | Gratuit & Opensource  |   |   |	   |
+
 			
 ## Choix, descriptif précis et justification de la solution
 Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
