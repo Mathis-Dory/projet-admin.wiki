@@ -13,13 +13,14 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 * A. Solution PostFix : fondé par Google
 * B. Solution Exim : fondé par l'université de Cambridge
 * C. Solution SendMail : service le plus ancien
+* D. Solution Dovecot : service le plus ancien
 ## Comparatif (non finalisé)
-|   | Solution  | Prix par an  | Taille  | Backup  | Autre |
+|   | Solution  | Prix par an  | Taille | Backup  | Autre |
 |---|---|---|---|---| --- |
-| A  | PostFix  |  Gratuit & Opensource |   |   |    |
-|  B |  Exim |  Gratuit & Opensource |   |   |    |
-|   C|  Sendmail | Gratuit & Opensource  |   |   |	   |
-
+| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX  |    |
+|  B |  Exim |  Gratuit & Opensource |   | 1,8MB |    |
+|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|   |	   |
+|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB|   |	   |
 			
 ## Choix, descriptif précis et justification de la solution
 Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
