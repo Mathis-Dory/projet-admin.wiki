@@ -13,7 +13,7 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 * A. Solution PostFix : fondé par Google
 * B. Solution Exim : fondé par l'université de Cambridge
 * C. Solution SendMail : service le plus ancien
-* D. Solution Dovecot : service le plus ancien
+* D. Solution Dovecot : service développé plus récemment
 ## Comparatif (non finalisé)
 |   | Solution  | Prix par an  | Taille | Backup  | Autre |
 |---|---|---|---|---| --- |
