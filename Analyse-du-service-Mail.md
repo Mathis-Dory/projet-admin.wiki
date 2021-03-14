@@ -32,9 +32,34 @@ Suite à l'analyse, la solution la plus adaptée pour le MDA semble être Doveco
 Ce sont pour ces différentes raisons que nous allons travailler avec ces services qui se veulent fiables, simples, puissants et flexibles.
 
 Lien de la documentation dovecot: https://doc.dovecot.org/
+Lien de la documentation postfix : http://x.guimard.free.fr/postfix/
 
 ## Eléments de configuration
 Pour installer Postfix, voici les étapes qu'il faudra suivre :
+- [ ] Ouvrir un terminal.
+- [ ]  Entrez _sudo apt install postfix_.
+- [ ]  Appuyez simplement sur la touche « entrée » lorsque le processus d'installation pose des questions
+- [ ]  Entrez _sudo dpkg-reconfigure postfix_ afin de configurer Postfix.
+- [ ]  Répondre aux questions en adaptant ce modèle:
+
+Site Web
+
+courriel.exemple.fr
+
+steve
+
+courriel.exemple.fr, localhost.localdomain, localhost
+
+Non
+
+127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 192.168.0.0/24
+
+0
+
++
+
+tous
+
 
 Pour installer Dovecot, voici les étapes qu'il faudra suivre :
 
@@ -49,3 +74,5 @@ Pour installer Dovecot, voici les étapes qu'il faudra suivre :
 ssl_cert = </etc/ssl/certs/dovecot.pem
 ssl_key = </etc/ssl/private/dovecot.pem_.
 - [ ]  Redémarrez avec _sudo systemctl restart dovecot.service_.
+
+Configurer PostFix avec Dovecot : https://guide.ubuntu-fr.org/server/postfix.html
