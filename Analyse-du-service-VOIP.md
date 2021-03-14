@@ -24,7 +24,7 @@ Il est également demandé de prévoir un système pour la visio-conférence et 
 
 ## Comparatif
 |   | Solution  | Prix par an  | Taille | Particularités | Protocoles|
-|---|---|---|---|---| --- | --- |
+|---|---|---|---|---| --- |
 |  A |  Freeswitch|  Gratuit & Opensource | 8,05MB  | VOIP, vidéoconference avec chat et partage d'écran, connexion avec l'exterieur  | SIP, XMPP  |
 |   B|  Asterisk (freeBPX) | Gratuit & Opensource OU Propriétaire  | 2,1 MB| Le plus courant et le plus utilisé, beacoup de documentation disponnible en anglais et français cependant la configuration reste plutôt complexe | IAX, SIP, H320, H323 |
 |   C|  Trixbox | Gratuit & Opensource  | 2,1 MB| Basé sur Asterisk |  Mail Delivery Agent |
