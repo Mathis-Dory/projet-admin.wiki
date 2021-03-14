@@ -136,13 +136,13 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 * Microsoft DNS
 
 ## Comparatif des différents serveurs DNS : 
-|   | Authoritative  | Récursive  | DNSSEC | TSIG | IPv6 | Gratuit |
+|   | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
 |---|---|---|---|---| ---| --- |
-| **BIND** |   OUI |  OUI |  OUI |  OUI |  OUI  | OUI  |
-| **Power DNS** |  OUI |  OUI |  OUI |  OUI |   OUI | OUI  |
-| **dbndns** | OUI  |  OUI |  NON | NON  |  OUI  | OUI  |
-| **djbns** | OUI  |  OUI |  PARTIAL |  NON | PARTIAL   | OUI |
-| **Microsoft DNS** | OUI  | OUI  | OUI  |  OUI |  OUI  | NON  |
+| **BIND** |   OUI |  OUI | OUI |OUI |  OUI |  OUI  | OUI  |
+| **Power DNS** |  OUI |  OUI |  OUI |OUI |  OUI |   OUI | OUI  |
+| **dbndns** | OUI  |  OUI |  OUI |NON | NON  |  OUI  | OUI  |
+| **djbns** | OUI  |  OUI |  OUI |PARTIAL |  NON | PARTIAL   | OUI |
+| **Microsoft DNS** | OUI  | OUI  | OUI | OUI  |  OUI |  OUI  | NON  |
 			
 ## Choix, descriptif précis et justification de la solution
 Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
