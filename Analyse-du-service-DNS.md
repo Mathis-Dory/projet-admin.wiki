@@ -83,6 +83,9 @@ L’implémentation de celle-ci va permettre aux employés de l’entreprise Woo
 
 Un serveur secondaire est un serveur qui prendra le relais en cas de panne du serveur primaire. Il contient donc les mêmes informations de configuration que le serveur primaire SOA.
 
+1. Serveur SOA secondaire interne
+2. Serveur SOA secondaire externe
+
 ***
 
 _**3. Contrôle de trafic Web généré par les employés :**_  
