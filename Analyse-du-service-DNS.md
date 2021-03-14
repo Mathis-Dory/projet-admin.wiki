@@ -1,9 +1,61 @@
 
 # Besoins techniques
 
-_**1. Plan d’adressage IP :**_
-   L’atelier, le hangar ainsi que le bureau sont reliés via une infrastructure IP. 
+_**1. Plan d’adressage IP :**_  
+
+L’atelier, le hangar ainsi que le bureau sont reliés via une infrastructure IP.     
 C’est pourquoi, il faut implémenter un plan d’adressage qui va déterminer les adresses IP du réseau. Les ordinateurs et les imprimantes de celui-ci vont devoir être liés à une adresse IP fixe. Il n'est donc pas demandé d'implémenter une attribution _IP dynamique_ (Dynamic Host Configuration Protocol).
+
+***
+
+_**2. Infrastructure DNS publique:**_
+
+L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP/nom de domaine.
+
+Celle-ci va également permettre à tous les employés de l’entreprise WoodyToys d’accéder au WEB /Internet (service interne). De plus, l’infrastructure va accorder l’accès aux clients au site WEB de l’entreprise (service externe).  
+
+> _**Configuration à mettre en place :**_
+
+**Important :** il n’est pas demandé de gérer les services de résolution de noms ni du fournisseur d’accès, ni d’autres fournisseurs extérieurs.
+
+* _**Serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
+ 
+Celui-ci est le serveur qui interrogent directement les machines terminales comme les ordinateurs ainsi que les imprimantes. Ces machines terminales ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
+  
+Il va permettre de réaliser des requêtes récursives DNS à la place des clients. Le résolveur en question va répondre aux requêtes récursives du client en envoyant des requêtes itératives aux différents serveurs DNS jusqu’à trouver une réponse.  
+
+- Dans le fichier config (.conf) :
+  - `« Allow-recursion »` doit dans ce cas-ci s’étendre à notre réseau. (Les IP sur les différents machines de notre réseau doivent au préalable être implémentées).
+  - `« Listen-on »` doit inclure toutes les interfaces (any).
+- Démarrer le serveur avec `<nom du fichier de .conf > -g `.
+- Vérifier que le serveur fonctionne correctement en faisant un ping vers Internet.
+
+<details>
+<summary> <b>Différence entre une requête récursive et itérative</b> </summary>
+<p>
+Dans une recherche <b><i>récursive</i></b>, un serveur DNS continue d'interroger d'autres serveurs DNS jusqu'à ce qu'il ait une adresse IP à renvoyer au client.  
+Dans une requête DNS <b>itérative</b>, chaque requête DNS répond directement au client avec une adresse d'un autre serveur DNS à interroger, et le client continue d'interroger les serveurs DNS jusqu'à ce que l'un d'eux réponde avec l'adresse IP correcte pour le domaine concerné.  
+</p>
+</details>  
+
+<details>
+<summary> <b> Avantages à utiliser un résolveur DNS </b> </summary>
+Il est tout à fait possible de ne pas utiliser de résolveur mais alors les requêtes DNS seront bien plus lentes.
+<ul>
+<li>Ils maintiennent la liste des serveurs de noms racines.</li>
+<li>Possibilités d’utiliser un mécanisme de cache pour diminuer le nombre de requêtes.</li>
+</ul>
+</summary>
+</details>  
+
+
+
+
+
+
+
+
+
 
 
 
