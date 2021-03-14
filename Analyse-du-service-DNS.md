@@ -161,71 +161,21 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 ## Eléments de configuration
 Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
 
-
 - [ ] Installer BIND9 via la commande `apt-get install bind9`
 > _**Pour les deux serveurs SOA (interne et externe) :**_  
 
 1. Configurer les options de BIND sur le DNS maître (SOA)
 - [ ] Editer le fichier `/etc/named.conf` et ajouter l'adresse IP de du serveur DNS primaire.
-- [ ] Préciser que l’on souhaite utiliser le mode récursif lorsque des requêtes sont émises (`Récursion yes;`).
+- [ ] Configurer le mode 'authoritative sur la machine.
 - [ ] Autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide (`allow-query;`).
+- [ ] Vérifier qu'il accepte les requêtes sur la bonne interface et le plus important : qu'il ne réponde qu'aux clients concernés par la zone.
+- [ ] Configurer également pour qu'il ne réponde pas au requêtes récursives car c'est le rôle du résolveur.
 - [ ] Via la commande `forwarders { }; ` déclarer le résolveur correspondant. S'il s'agit de la configuration du serveur externe, l'adresse IP du résolveur externe doit être incorporée dans ce fichier. Inversément avec le SOA interne -> Proxy.
 
-2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
-- [ ] Création de deux fichiers de zones : `_/var/named/named.mydmn.org_` et `_/var/named/named.1.168.192.in-addr.arpa_`  
-
-<details>
-<summary>Exemple configuration fichier de zone (résolution _**standard**_)</summary>  
-<p>  
-$TTL 3600  
-  
-@ IN SOA masterdns.mydmn.org. root.mydmn.org. (  
-        20170423         ; serial  
-        10800              ; refresh  
-        3600                ; retry  
-        604800             ; expire  
-        86400              ; minimum  
-)  
-  
-@  IN          NS     masterdns.mydmn.org.  
-@  IN          NS     slavedns.mydmn.org.  
-@  IN          A           192.168.1.150  
-@  IN          A           192.168.1.151  
-@  IN          A           192.168.1.152  
-@  IN          A           192.168.1.153  
-</p>
-</details>  
-<details>
-<summary>Exemple configuration fichier de zone (résolution *_inverse_*)</summary>  
-<p>  
-$TTL 86400  
-  
-@       IN SOA  masterdns.mydmn.org. root.mydmn.org. (  
-                                20170423 ; serial  
-                                    3600 ; refresh  
-                                    1800 ; retry  
-                                  604800 ; expire  
-                                   86400 ; minimum  
-)  
-@               IN      NS      masterdns.mydmn.org.  
-@               IN      NS      slavedns.mydmn.org.  
-@               IN      PTR     mydmn.org.  
-masterdns       IN      A       192.168.1.172  
-slavedns        IN      A       192.168.1.173  
-client1         IN      A       192.168.1.150  
-client2         IN      A       192.168.1.151  
-client3         IN      A       192.168.1.152  
-client4         IN      A       192.168.1.153  
-172             IN      PTR     masterdns.mydmn.org.  
-173             IN      PTR     slavedns.mydmn.org.  
-150             IN      PTR     client1.mydmn.org.  
-151             IN      PTR     client2.mydmn.org.  
-152             IN      PTR     client3.mydmn.org.  
-153             IN      PTR     client4.mydmn.org.  
-</p>
-</details> 
-
-- [ ]  Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
-- [ ]  Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
-- [ ]  ...
-- [ ]  ...
+2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
+- [ ] Création de deux fichiers de zones : `_/var/named/named.mydmn.org_` et `_/var/named/named.1.168.192.in-addr.arpa_`.
+- [ ] Déclarer les différentes machines faisant partie de cette zone.
+- [ ] Vérifier que le paramétrage n'a aucune erreur avec la commande `named-checkconf` et `named-checkzone`.
+- [ ] Lancer les serveurs avec la commande `named -c /etc/bind/named.conf -g : named.conf` étant le fichier de configuration.
+- [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP NS>`
+- [ ] Afin que tout le réseau aie accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA
