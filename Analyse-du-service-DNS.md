@@ -174,7 +174,7 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Configurer également pour qu'il ne réponde pas au requêtes récursives car c'est le rôle du résolveur.
 - [ ] Via la commande `forwarders { }; ` déclarer le résolveur correspondant. S'il s'agit de la configuration du serveur externe, l'adresse IP du résolveur externe doit être incorporée dans ce fichier. Inversément avec le SOA interne -> Proxy.
 
-#### 2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.  
+#### 2. Création de deux fichiers de zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.  
 
 - [ ] Création de deux fichiers de zones : `_/var/named/named.mydmn.org_` et `_/var/named/named.1.168.192.in-addr.arpa_`.
 - [ ] Déclarer les différentes machines faisant partie de cette zone.
@@ -207,6 +207,12 @@ Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour act
 - [ ] `dnssec-validation yes;`
 - [ ] `dnssec-lookaside auto;`
 
+
+- [ ] Création d'un fichier pour le TSIG (exemple : `/named/keys`).
+- [ ] Exécuter cette commande au même répertoire : `dnssec-keygen –a HMAC-SHA512 –b 512 –n HOST tsig-saturne.mydmn.org-jupiter.mydmn.org`. `saturne` étant le serveur maître et `jupiter` étant l'esclave.
+- [ ] Deux fichiers vont alors être créés : `.key` et `.private`
+- [ ] Il y a ensuite la possibilité de modifier les deux fichiers afin que le *TSIG* soit configurer correctement.
+- [ ] Plus d'informations concernant la sécurité DNS : >[url](https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/)
 
 
 
