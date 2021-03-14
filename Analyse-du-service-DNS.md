@@ -12,7 +12,7 @@ _**2. Infrastructure DNS :**_
 
 L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP/nom de domaine.
 
-Celle-ci va également permettre à tous les employés de l’entreprise WoodyToys d’accéder au WEB /Internet (service interne). De plus, l’infrastructure va accorder l’accès aux clients au site WEB de l’entreprise (service externe).  
+Celle-ci va également permettre à tous les employés de l’entreprise WoodyToys d’accéder au WEB /Internet (`service interne`). De plus, l’infrastructure va accorder l’accès aux clients au site WEB de l’entreprise (`service externe`).  
 
 > _**Configuration à mettre en place :**_
 
@@ -124,13 +124,21 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 
 
 # Identification et comparaison des solutions possibles
-Par ex :
 
 ## Descriptif des solutions possibles
+* 
 * A. Solution Google Cloud : 2To pour 100 euros / an
 * B. Solution Cloud X : x To pour xx euros/an
 * C. Disque dur 1To + système backup : x euros
 * D. NAS de 1To : x euros
+
+
+
+
+
+
+
+
 ## Comparatif (non finalisé)
 |   | Solution  | Prix par an  | Taille  | Backup  | Autre |
 |---|---|---|---|---| --- |
