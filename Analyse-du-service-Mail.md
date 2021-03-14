@@ -10,27 +10,33 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 
 # Identification et comparaison des solutions possibles
 ## Descriptif des solutions possibles
-* A. Solution PostFix : fondé par Google
-* B. Solution Exim : fondé par l'université de Cambridge
-* C. Solution SendMail : service le plus ancien
+* A. Solution PostFix : fondé par Google.
+* B. Solution Exim : fondé par l'université de Cambridge.
+* C. Solution SendMail : service le plus ancien.
 * D. Solution Dovecot : service développé plus récemment avec de bonnes performances et une bonne sécurité.
+* E. Solution Procmail : service largement utilisé dans les systèmes UNIX.
 ## Comparatif (non finalisé)
-|   | Solution  | Prix par an  | Taille | Backup  | Particularités |
-|---|---|---|---|---| --- |
-| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, doc en français |
-|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  |
-|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|   |	Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile |
-|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |
+|   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation |
+|---|---|---|---|---| --- | --- |
+| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, doc en français | Mail Transfer Agent |
+|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  | Mail Transfer Agent |
+|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|  Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile | Mail Transfer Agent |
+|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |  Mail Delivery Agent |
+|   E|  Procmail| Gratuit & Opensource  | 226 KB| les mails sont redirigés vers Mail/user  | Stable mais n'est plus maintenu depuis 2001 |  Mail Delivery Agent |
 			
 ## Choix, descriptif précis et justification de la solution
-Suite à l'analyse, la solution la plus adaptée pour WoodyToys semble être Dovecot car cette solution propose de nombreux avantages pour un poid de seulement 2,1 Mb. De plus, cette solution est l'une des plus récentes et elle est régulièrement mise à jour. La documentation est en anglais mais elle est très claire et compréhensible. Cette solution fait partie des serveurs IMAP les plus performants tout en conservant les formats standarts mbox et Maildir. Dovecot est optimisé car il possède uniquement le nécessaire pour le client : rien de plus, rien de moins. De plus, cette solution est capable de gérée certaines erreurs par elle même. La maintenance est très facile car les messages d'erreurs ont été adaptés afin d'être le plus admin friendly possible. Dovecot se veut flexible avec une migration des données facile depuis des serveurs IMAP et POP3 existants. De plus, cette solution se vente d'être sécurisée car elle est prête à offrir 1000€ aux personnes qui y trouveront des failles de sécurité. Pour finir de nombreux plugins sont disponnibles afin d'améliorer la solution tel qu'un service de backup propre à Dovecot: Doveadm backup.
+En ce qui concerne le MTA nous allons partir sur Postfix car ce service est le plus répandu. De plus, la documentation en français nous sera d'une grande utilité surtout qu'il est connu pour être admin friendly. Le fait que le service soit géré par Google nous montre également un certains sérieux dans ce service et il nous assure une certaine qualité. Il est plus lourd que ses concurrents mais la différence n'est pas suffisament grande pour être un réel obstacle. De plus, PostFix est compatible avec le MDA choisi ci dessous.
 
-Ce sont pour ces différentes raisons que nous allons travailler avec ce service qui se veut fiable, simple, puissant et flexible.
+Suite à l'analyse, la solution la plus adaptée pour le MDA semble être Dovecot car cette solution propose de nombreux avantages pour un poid de seulement 2,1 Mb. De plus, cette solution est l'une des plus récentes et elle est régulièrement mise à jour. La documentation est en anglais mais elle est très claire et compréhensible. Cette solution fait partie des serveurs IMAP les plus performants tout en conservant les formats standarts mbox et Maildir. Dovecot est optimisé car il possède uniquement le nécessaire pour le client : rien de plus, rien de moins. De plus, cette solution est capable de gérée certaines erreurs par elle même. La maintenance est très facile car les messages d'erreurs ont été adaptés afin d'être le plus admin friendly possible. Dovecot se veut flexible avec une migration des données facile depuis des serveurs IMAP et POP3 existants. De plus, cette solution se vente d'être sécurisée car elle est prête à offrir 1000€ aux personnes qui y trouveront des failles de sécurité. Pour finir de nombreux plugins sont disponnibles afin d'améliorer la solution tel qu'un service de backup propre à Dovecot: Doveadm backup.
 
-Lien de la documentation: https://doc.dovecot.org/
+Ce sont pour ces différentes raisons que nous allons travailler avec ces services qui se veulent fiables, simples, puissants et flexibles.
+
+Lien de la documentation dovecot: https://doc.dovecot.org/
 
 ## Eléments de configuration
-Pour installer la solution, voici les étapes qu'il faudra suivre :
+Pour installer Postfix, voici les étapes qu'il faudra suivre :
+
+Pour installer Dovecot, voici les étapes qu'il faudra suivre :
 
 - [ ] Ouvrir un terminal.
 - [ ]  Entrez _sudo apt install dovecot-imapd dovecot-pop3d_.
