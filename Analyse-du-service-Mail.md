@@ -15,7 +15,7 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 * C. Solution SendMail : service le plus ancien.
 * D. Solution Dovecot : service développé plus récemment avec de bonnes performances et une bonne sécurité.
 * E. Solution Procmail : service largement utilisé dans les systèmes UNIX.
-## Comparatif (non finalisé)
+## Comparatif
 |   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation |
 |---|---|---|---|---| --- | --- |
 | A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, doc en français | Mail Transfer Agent |
