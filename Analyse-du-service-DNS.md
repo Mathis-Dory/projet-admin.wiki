@@ -161,21 +161,33 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 ## Eléments de configuration
 Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
 
-- [ ] Installer BIND9 via la commande `apt-get install bind9`
+- [ ] Installer BIND9 via la commande `apt-get install bind9`  
+
 > _**Pour les deux serveurs SOA (interne et externe) :**_  
 
-##1. Configurer les options de BIND sur le DNS maître (SOA)
-- [ ] Editer le fichier `/etc/named.conf` et ajouter l'adresse IP de du serveur DNS primaire.
+#### 1. Configurer les options de BIND sur le DNS maître (SOA)
+- [ ] Editer le fichier `/etc/named.conf` et ajouter l'adresse IP du serveur DNS primaire.
 - [ ] Configurer le mode 'authoritative sur la machine.
 - [ ] Autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide (`allow-query;`).
 - [ ] Vérifier qu'il accepte les requêtes sur la bonne interface et le plus important : qu'il ne réponde qu'aux clients concernés par la zone.
 - [ ] Configurer également pour qu'il ne réponde pas au requêtes récursives car c'est le rôle du résolveur.
 - [ ] Via la commande `forwarders { }; ` déclarer le résolveur correspondant. S'il s'agit de la configuration du serveur externe, l'adresse IP du résolveur externe doit être incorporée dans ce fichier. Inversément avec le SOA interne -> Proxy.
 
-##2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
+#### 2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
 - [ ] Création de deux fichiers de zones : `_/var/named/named.mydmn.org_` et `_/var/named/named.1.168.192.in-addr.arpa_`.
 - [ ] Déclarer les différentes machines faisant partie de cette zone.
 - [ ] Vérifier que le paramétrage n'a aucune erreur avec la commande `named-checkconf` et `named-checkzone`.
-- [ ] Lancer les serveurs avec la commande `named -c /etc/bind/named.conf -g : named.conf` étant le fichier de configuration.
-- [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP SOA>`
-- [ ] Afin que tout le réseau ait accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA
+- [ ] Lancer les serveurs avec la commande `named -c /etc/bind/named.conf -g` : named.conf étant le fichier de configuration.
+- [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP SOA>`.
+- [ ] Afin que tout le réseau ait accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA.
+
+> _**Pour le serveur DNS cache / forwarder externe:**_
+- [ ] Aller au répertoire `/etc/bind/``
+- [ ] Editer le fichier named.conf avec nano ou vi
+- [ ] Pour la directive `allow-recursion` : étendre vers les machines externes et Internet
+- [ ] Pour la directive `listen-on` : configurer afin que cela écoute sur toutes les interfaces
+- [ ] Création des fichiers de zones
+- [ ] Lancer le serveur avec la commande `named -g`
+- [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
+
+
