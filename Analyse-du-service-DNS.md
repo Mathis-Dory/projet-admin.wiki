@@ -1,8 +1,15 @@
 
 # Besoins techniques
-Traduction du CdC en besoins techniques.
 
-Par ex : Le client a besoin de sauvegarder 2000 photos chaque mois => il faut une solution de stockage avec backup, capable de sauvegarder 2000 photos * 5 Mo par mois. Le client souhaite que sa solution soit valable au moins 4 ans => Il faut prévoir un stockage de minimum 500 Go, soit sur le cloud, soit en local.
+_**1. Plan d’adressage IP :**_
+   L’atelier, le hangar ainsi que le bureau sont reliés via une infrastructure IP. 
+C’est pourquoi, il faut implémenter un plan d’adressage qui va déterminer les adresses IP du réseau. Les ordinateurs et les imprimantes de celui-ci vont devoir être liés à une adresse IP fixe. Il n'est donc pas demandé d'implémenter une attribution _IP dynamique_ (Dynamic Host Configuration Protocol).
+
+
+
+
+
+
 
 # Identification et comparaison des solutions possibles
 Par ex :
