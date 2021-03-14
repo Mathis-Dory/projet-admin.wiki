@@ -79,7 +79,7 @@ L’implémentation de celle-ci va permettre aux employés de l’entreprise Woo
 * Uniquement accès au domaine local via forward de la requête au _**SOA interne**_.  
 * Il faut bien vérifier qu’il ne répond qu’aux clients concernés par la zone. Comme il s’agit d’une zone interne, il ne faut pas répondre aux requêtes venant de l’extérieur. C'est le principe même d'un Proxy Web interne.
 
-### _**Un serveur secondaire :**_ 
+### _**Deux serveurs secondaires :**_ 
 
 Un serveur secondaire est un serveur qui prendra le relais en cas de panne du serveur primaire. Il contient donc les mêmes informations de configuration que le serveur primaire SOA.
 
