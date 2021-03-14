@@ -164,7 +164,7 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Installer BIND9 via la commande `apt-get install bind9`
 > _**Pour les deux serveurs SOA (interne et externe) :**_  
 
-1. Configurer les options de BIND sur le DNS maître (SOA)
+##1. Configurer les options de BIND sur le DNS maître (SOA)
 - [ ] Editer le fichier `/etc/named.conf` et ajouter l'adresse IP de du serveur DNS primaire.
 - [ ] Configurer le mode 'authoritative sur la machine.
 - [ ] Autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide (`allow-query;`).
@@ -172,7 +172,7 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Configurer également pour qu'il ne réponde pas au requêtes récursives car c'est le rôle du résolveur.
 - [ ] Via la commande `forwarders { }; ` déclarer le résolveur correspondant. S'il s'agit de la configuration du serveur externe, l'adresse IP du résolveur externe doit être incorporée dans ce fichier. Inversément avec le SOA interne -> Proxy.
 
-2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
+##2. Création des fichiers **deux** zones pour chaque serveur DNS : _**résolution standard**_ (nom de domaine en adresse IP : forward) et _**résolution inverse**_ (IP en nom de domaine). Tout ça pour un même domaine.
 - [ ] Création de deux fichiers de zones : `_/var/named/named.mydmn.org_` et `_/var/named/named.1.168.192.in-addr.arpa_`.
 - [ ] Déclarer les différentes machines faisant partie de cette zone.
 - [ ] Vérifier que le paramétrage n'a aucune erreur avec la commande `named-checkconf` et `named-checkzone`.
