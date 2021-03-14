@@ -177,5 +177,5 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Déclarer les différentes machines faisant partie de cette zone.
 - [ ] Vérifier que le paramétrage n'a aucune erreur avec la commande `named-checkconf` et `named-checkzone`.
 - [ ] Lancer les serveurs avec la commande `named -c /etc/bind/named.conf -g : named.conf` étant le fichier de configuration.
-- [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP NS>`
-- [ ] Afin que tout le réseau aie accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA
+- [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP SOA>`
+- [ ] Afin que tout le réseau ait accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA
