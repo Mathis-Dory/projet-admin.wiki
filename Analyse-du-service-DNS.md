@@ -119,29 +119,8 @@ Son rôle est de fournir les mappings DNS pour les hôtes et les services intern
 
 C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).  
 **Important** : Il va interdire la récursion !  
-**Evolution :** 
-* Transfert de zone vers un DNS secondaire ?  
-* Possibilité d’héberger SOA externe et résolveur externe sur un même serveur à l’aide de « views » (bind).  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+***
 
 
 # Identification et comparaison des solutions possibles
