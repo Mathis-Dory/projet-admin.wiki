@@ -213,7 +213,7 @@ Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour act
 - [ ] `dnssec-validation yes;`
 - [ ] `dnssec-lookaside auto;`  
   
-Configuration TSIG : 'Transaction Signature'
+_**Configuration TSIG : 'Transaction Signature'**_
 
 - [ ] Création d'un fichier pour le TSIG (exemple : `/named/keys`).
 - [ ] Exécuter cette commande au même répertoire : `dnssec-keygen –a HMAC-SHA512 –b 512 –n HOST tsig-saturne.mydmn.org-jupiter.mydmn.org`. `saturne` étant le serveur maître et `jupiter` étant l'esclave.
