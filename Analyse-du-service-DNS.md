@@ -87,13 +87,13 @@ Un serveur secondaire est un serveur qui prendra le relais en cas de panne du se
 
 _**3. Contrôle de trafic Web généré par les employés :**_  
 
-Il s’agit d’une méthode d’enregistrement et d’évaluation des informations concernant les visiteurs du site WoodyToys.
+Il s’agit d’une méthode d’enregistrement et d’évaluation des informations concernant le trafic Web / Internet des employés de l'entreprise Woodytoys.
 
 ***
 
 _**3. Gestion des identités des employés pour l’utilisation des services internes :**_  
 
-C’est un point important à implémenter. La sécurité des informations des employés au sein de l’entreprise est primordiale.  
+C’est un point important à implémenter. La sécurité des informations des employés au sein de l’entreprise est primordiale. 
 
 ***
 
