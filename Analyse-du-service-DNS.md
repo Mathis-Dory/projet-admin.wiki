@@ -136,8 +136,8 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 * Microsoft DNS
 
 ## Comparatif des différents serveurs DNS : 
-|   Linux | Windows | Mac-OS | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
-|---|---|---|---|---| ---| --- |--- |--- |--- | --- |
+|   | Linux | Windows | Mac-OS | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
+|---|---|---|---|---| ---| --- |--- |--- |--- | ---|
 | **BIND** |   OUI |  OUI | OUI | OUI |  OUI | OUI | OUI |  OUI |  OUI  | OUI  |
 | **Power DNS** |  OUI | NON | Beta | OUI |  OUI |  OUI |OUI |  OUI |   OUI | OUI  |
 | **dbndns** | OUI | NON | OUI | OUI  |  OUI |  OUI |NON | NON  |  OUI  | OUI  |
