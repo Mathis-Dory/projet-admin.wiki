@@ -100,7 +100,7 @@ Le protocole DNSSEC renforce l'authentification du DNS en utilisant des signatur
 L’authentification de l’origine des données permet au résolveur de vérifier cryptographiquement que les données qu’il a reçues proviennent bien de la zone qu’il pense être la source.  
 Il y a une réelle protection de l’intégrité des données via le protocole DNSSEC standardisé par l'IETF.  
 
-> _**TSIG :**_   
+> _**TSIG : Transaction Signature**_   
 
 C'est un protocole réseau qui permet une certaine sécurité des serveurs DNS.  
 Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.
@@ -183,6 +183,8 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP SOA>`.
 - [ ] Afin que tout le réseau ait accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA.
 
+***
+
 > _**Pour le serveur DNS cache / forwarder externe:**_  
 
 - [ ] Aller au répertoire `/etc/bind/`
@@ -193,6 +195,7 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Lancer le serveur avec la commande `named -g`
 - [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
 
+***
 
 > _**Le serveur DNS cache / forwarder interne : Proxy DNS :**_  
 Il faut appliquer la même configuration que pour le résolveur externe MAIS :  
@@ -200,13 +203,17 @@ Il faut appliquer la même configuration que pour le résolveur externe MAIS :
 - [ ] Pour la directive `allow-recursion` : uniquement étendre vers les machines internes (sécurité)
 - [ ] Pour la directive `listen-on` : configurer celle-ci afin que la machine écoute uniquement sur les interfaces internes
 
-> _**Configuration de la sécurité DNS :**_  
-Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour activer le DNSSEC :  
+***
+
+> _**Configuration de la sécurité DNS :**_    
+
+Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour activer le _**DNSSEC**_ :  
 
 - [ ] `dnssec-enable yes;`
 - [ ] `dnssec-validation yes;`
-- [ ] `dnssec-lookaside auto;`
-
+- [ ] `dnssec-lookaside auto;`  
+  
+Configuration TSIG : 'Transaction Signature'
 
 - [ ] Création d'un fichier pour le TSIG (exemple : `/named/keys`).
 - [ ] Exécuter cette commande au même répertoire : `dnssec-keygen –a HMAC-SHA512 –b 512 –n HOST tsig-saturne.mydmn.org-jupiter.mydmn.org`. `saturne` étant le serveur maître et `jupiter` étant l'esclave.
