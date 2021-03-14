@@ -13,23 +13,33 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 * A. Solution PostFix : fondé par Google
 * B. Solution Exim : fondé par l'université de Cambridge
 * C. Solution SendMail : service le plus ancien
-* D. Solution Dovecot : service développé plus récemment
+* D. Solution Dovecot : service développé plus récemment avec de bonnes performances et une bonne sécurité.
 ## Comparatif (non finalisé)
-|   | Solution  | Prix par an  | Taille | Backup  | Autre |
+|   | Solution  | Prix par an  | Taille | Backup  | Particularités |
 |---|---|---|---|---| --- |
-| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX  |    |
-|  B |  Exim |  Gratuit & Opensource |   | 1,8MB |    |
-|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|   |	   |
-|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB|   |	   |
+| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, doc en français |
+|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  |
+|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|   |	Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile |
+|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |
 			
 ## Choix, descriptif précis et justification de la solution
-Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
+Suite à l'analyse, la solution la plus adaptée pour WoodyToys semble être Dovecot car cette solution propose de nombreux avantages pour un poid de seulement 2,1 Mb. De plus, cette solution est l'une des plus récentes et elle est régulièrement mise à jour. La documentation est en anglais mais elle est très claire et compréhensible. Cette solution fait partie des serveurs IMAP les plus performants tout en conservant les formats standarts mbox et Maildir. Dovecot est optimisé car il possède uniquement le nécessaire pour le client : rien de plus, rien de moins. De plus, cette solution est capable de gérée certaines erreurs par elle même. La maintenance est très facile car les messages d'erreurs ont été adaptés afin d'être le plus admin friendly possible. Dovecot se veut flexible avec une migration des données facile depuis des serveurs IMAP et POP3 existants. De plus, cette solution se vente d'être sécurisée car elle est prête à offrir 1000€ aux personnes qui y trouveront des failles de sécurité. Pour finir de nombreux plugins sont disponnibles afin d'améliorer la solution tel qu'un service de backup propre à Dovecot: Doveadm backup.
+
+Ce sont pour ces différentes raisons que nous allons travailler avec ce service qui se veut fiable, simple, puissant et flexible.
+
+Lien de la documentation: https://doc.dovecot.org/
 
 ## Eléments de configuration
 Pour installer la solution, voici les étapes qu'il faudra suivre :
 
-- [ ] Installer les disques durs dans les slots prévus.
-- [ ]  Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
-- [ ]  Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
-- [ ]  ...
-- [ ]  ...
+- [ ] Ouvrir un terminal.
+- [ ]  Entrez _sudo apt install dovecot-imapd dovecot-pop3d_.
+- [ ]  Le fichier de configuration se trouve dans _/etc/dovecot/dovecot.conf_.
+- [ ]  Sélectionnez les protocoles _protocols = pop3s imaps_ les protocoles pop3s et imaps utilisent SSL.
+- [ ]  Modifiez le fichier _/etc/dovecot/conf.d/10-mail.conf_.
+- [ ]  Choisir _mail_location = mbox:~/mail:INBOX=/var/spool/mail/%u #_ afin de choisir le format mbox qui est le format traditionnel UNIX.
+- [ ]  Modifiez _/etc/dovecot/conf.d/10-ssl.conf_.
+- [ ]  Ecrire _ssl = yes
+ssl_cert = </etc/ssl/certs/dovecot.pem
+ssl_key = </etc/ssl/private/dovecot.pem_.
+- [ ]  Redémarrez avec _sudo systemctl restart dovecot.service_.
