@@ -145,7 +145,7 @@ Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND**_ (Berkl
 De plus, ce serveur est disponible sur la majorité des systèmes d'exploitation actuels (Linux, Windows, Mac-OS, BSD et Solaris). Contrairement aux autres serveurs DNS qui eux ne permettent pas leur implémentation sous Windows et / ou MacOS.  
 BIND permet la création de serveurs dit 'Authoritative' (SOA ou serveur primaire), 'Récursive' (Forwarder / cache, Résolveur) et des serveurs secondaires (copie conforme d'un serveur SOA).  
 
-Au niveau de la sécurité des serveurs DNS, BIND possède une large gamme d'outils. Ceux-ci  qui permet d'obtenir une sécurité accrue sur les différents serveurs DNS.  
+Au niveau de la sécurité des serveurs DNS, BIND possède une large gamme d'outils. Celle-ci permet d'obtenir une sécurité accrue sur les différents serveurs DNS.  
 
 Premièrement, BIND inclut _**DNSSEC**_ ou _'DNS Security'_. C'est un protocole qui renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique. Il y a donc une réelle protection des données via ce protocole de sécurité.   
   
@@ -161,7 +161,19 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 ## Eléments de configuration
 Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
 
-- [ ] Installer les disques durs dans les slots prévus.
+
+- [ ] Installer BIND9 via la commande `apt-get install bind9`
+> _**Pour les deux serveurs SOA (interne et externe) :**_  
+
+1. Configurer les options de BIND sur le DNS maître (SOA)
+- [ ] Editer le fichier `/etc/named.conf` et ajouter l'adresse IP de du serveur DNS primaire.
+- [ ] Préciser que l’on souhaite utiliser le mode récursif lorsque des requêtes sont émises. (`Récursion yes;`)
+- [ ] Autoriser les réseaux ou zones sur lesquelles on peut envoyer ces requêtes en cas de réponse vide. (`allow-query;`)
+
+
+Bien, la prochaine étape est donc de renseigner un FQDN dans notre fichier hostname (en éditant le fichier , où notamax.local sera le nom du domaine) :
+
+
 - [ ]  Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
 - [ ]  Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
 - [ ]  ...
