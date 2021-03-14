@@ -18,7 +18,7 @@ Celle-ci va également permettre à tous les employés de l’entreprise WoodyTo
 
 **Important :** il n’est pas demandé de gérer les services de résolution de noms ni du fournisseur d’accès, ni d’autres fournisseurs extérieurs.
 
-### _**Serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
+### _**Un serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
  
 Celui-ci est le serveur qui interrogent directement les machines terminales comme les ordinateurs ainsi que les imprimantes. Ces machines terminales ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
   
@@ -68,6 +68,64 @@ Chaque serveur DNS est responsable d'une zone. Si un client souhaite interroger 
 
 * Création d’un fichier de zone _**reverse**_. Même principe que la configuration forward.  
 Une requête ‘reverse’ retourne le nom d’hôte d’une adresse IP donnée. 
+
+### _**Un serveur DNS cache / forwarder interne : Proxy DNS :**_  
+Un _**Proxy DNS**_ est un type de serveur auquel l’on peut se connecter et qui falsifie la position géographique où se trouve l’ordinateur.  
+L’implémentation de celle-ci va permettre aux employés de l’entreprise WoodyToys de faire des recherches sur Internet en toute sécurité.
+
+> _**Important**_ :  
+
+* L’accès au Web / Internet se fait uniquement via ce serveur : meilleure sécurité des informations personnelles des employés.  
+* Uniquement accès au domaine local via forward de la requête au _**SOA interne**_.  
+* Il faut bien vérifier qu’il ne répond qu’aux clients concernés par la zone. Comme il s’agit d’une zone interne, il ne faut pas répondre aux requêtes venant de l’extérieur. C'est le principe même d'un Proxy Web interne.
+
+### _**Un serveur secondaire :**_ 
+
+Un serveur secondaire est un serveur qui prendra le relais en cas de panne du serveur primaire. Il contient donc les mêmes informations de configuration que le serveur primaire SOA.
+
+***
+
+_**3. Contrôle de trafic Web généré par les employés :**_  
+
+Il s’agit d’une méthode d’enregistrement et d’évaluation des informations concernant les visiteurs du site WoodyToys.
+
+***
+
+_**3. Gestion des identités des employés pour l’utilisation des services internes :**_  
+
+C’est un point important à implémenter. La sécurité des informations des employés au sein de l’entreprise est primordiale.  
+
+***
+
+_**4. Sécurité DNS:**_  
+
+> _**DNSSEC :**_  
+
+Implémentation d’une signature cryptographique des enregistrements DNS via ‘DNS Security’.  
+Le protocole DNSSEC renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique.  
+
+L’authentification de l’origine des données permet au résolveur de vérifier cryptographiquement que les données qu’il a reçues proviennent bien de la zone qu’il pense être la source.  
+Il y a une réelle protection de l’intégrité des données via le protocole DNSSEC standardisé par l'IETF.  
+
+>  _**Séparer les services en deux zones bien distinctes :**_  
+
+Différencier DNS _**interne**_et _**externe**_: cela comprend donc deux noms de domaine _différents_.
+
+> _**Serveur SOA interne :**_  
+
+Son rôle est de fournir les mappings DNS pour les hôtes et les services internes de l’entreprise WoodyToys. Ce serveur de noms est uniquement accessible par le résolveur DNS interne (Proxy). 
+
+> _**Serveur SOA externe :**_  
+
+C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).  
+**Important** : Il va interdire la récursion !  
+**Evolution :** 
+* Transfert de zone vers un DNS secondaire ?  
+* Possibilité d’héberger SOA externe et résolveur externe sur un même serveur à l’aide de « views » (bind).  
+
+
+
+
 
 
 
