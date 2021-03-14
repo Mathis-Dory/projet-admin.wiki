@@ -212,7 +212,7 @@ Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour act
 - [ ] Exécuter cette commande au même répertoire : `dnssec-keygen –a HMAC-SHA512 –b 512 –n HOST tsig-saturne.mydmn.org-jupiter.mydmn.org`. `saturne` étant le serveur maître et `jupiter` étant l'esclave.
 - [ ] Deux fichiers vont alors être créés : `.key` et `.private`
 - [ ] Il y a ensuite la possibilité de modifier les deux fichiers afin que le *TSIG* soit configurer correctement.
-- [ ] Plus d'informations concernant la sécurité DNS : >[url](https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/)
+- [ ] Plus d'informations concernant la sécurité DNS : [*Plus d'infos*](https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/)
 
 
 
