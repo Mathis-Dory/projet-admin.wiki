@@ -137,7 +137,7 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 
 ## Comparatif des différents serveurs DNS : 
 |   | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
-|---|---|---|---|---| ---| --- |
+|---|---|---|---|---| ---| --- |--- |
 | **BIND** |   OUI |  OUI | OUI |OUI |  OUI |  OUI  | OUI  |
 | **Power DNS** |  OUI |  OUI |  OUI |OUI |  OUI |   OUI | OUI  |
 | **dbndns** | OUI  |  OUI |  OUI |NON | NON  |  OUI  | OUI  |
