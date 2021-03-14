@@ -39,16 +39,6 @@ Dans une requête DNS <b>itérative</b>, chaque requête DNS répond directement
 </p>
 </details>  
 
-<details>
-<summary> <b> Avantages à incorporer un résolveur DNS </b> </summary>
-Il est tout à fait possible de ne pas utiliser de résolveur mais alors les requêtes DNS seront bien plus lentes.
-<ul>
-<li>Ils maintiennent la liste des serveurs de noms racines.</li>
-<li>Possibilités d’utiliser un mécanisme de cache pour diminuer le nombre de requêtes.</li>
-</ul>
-</summary>
-</details>  
-
 ### _**Deux serveurs SOA (Start of Authority) : serveurs primaires :**_
 
 1. Un serveur SOA _**interne**_ sécurisé (exemple : domain.local)
