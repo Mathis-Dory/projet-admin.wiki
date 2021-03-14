@@ -194,13 +194,13 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
 
 
-> _**Le serveur DNS cache / forwarder interne : Proxy DNS :**_
+> _**Le serveur DNS cache / forwarder interne : Proxy DNS :**_  
 Il faut appliquer la même configuration que pour le résolveur externe MAIS :  
 
 - [ ] Pour la directive `allow-recursion` : uniquement étendre vers les machines internes (sécurité)
 - [ ] Pour la directive `listen-on` : configurer celle-ci afin que la machine écoute uniquement sur les interfaces internes
 
-> _**Configuration de la sécurité DNS :**_
+> _**Configuration de la sécurité DNS :**_  
 Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour activer le DNSSEC :  
 
 - [ ] `dnssec-enable yes;`
