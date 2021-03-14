@@ -110,6 +110,11 @@ Le protocole DNSSEC renforce l'authentification du DNS en utilisant des signatur
 L’authentification de l’origine des données permet au résolveur de vérifier cryptographiquement que les données qu’il a reçues proviennent bien de la zone qu’il pense être la source.  
 Il y a une réelle protection de l’intégrité des données via le protocole DNSSEC standardisé par l'IETF.  
 
+> _**TSIG :**_   
+
+C'est un protocole réseau qui permet une certaine sécurité des serveurs DNS.  
+Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.
+
 >  _**Séparer les services en deux zones bien distinctes :**_  
 
 Différencier DNS _**interne**_ et _**externe**_: cela comprend donc deux noms de domaine _différents_.
