@@ -141,11 +141,22 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 | **BIND** |   OUI |  OUI | OUI | OUI |  OUI | OUI | OUI |  OUI |  OUI  | OUI  |
 | **Power DNS** |  OUI | NON | Beta | OUI |  OUI |  OUI |OUI |  OUI |   OUI | OUI  |
 | **dbndns** | OUI | NON | OUI | OUI  |  OUI |  OUI |NON | NON  |  OUI  | OUI  |
-| **djbns** | OUI | NON | OUI | OUI  |  OUI |  OUI |PARTIAL |  NON | PARTIAL   | OUI |
+| **djbdns** | OUI | NON | OUI | OUI  |  OUI |  OUI |PARTIAL |  NON | PARTIAL   | OUI |
 | **Microsoft DNS** | NON| NON| NON| OUI  | OUI  | OUI | OUI  |  OUI |  OUI  | NON  |
 			
 ## Choix, descriptif précis et justification de la solution
-Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>. Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>. Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client. (etc.)
+Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Déf : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
+
+De plus, ce serveur est disponible sur la majorité des systèmes d'exploitation actuels (Linux, Windows, Mac-OS, BSD et Solaris). Contrairement aux autres serveurs DNS qui eux ne permettent pas leur implémentation sous Windows et / ou MacOS.  
+BIND permet la création de serveurs dit 'Authoritative' (SOA ou serveur primaire), 'Récursive' (Forwarder / cache, Résolveur) et des serveurs secondaires (copie conforme d'un serveur SOA).  
+
+Au niveau de la sécurité des serveurs DNS, BIND possède une large gamme d'outils. Ceux-ci  qui permet d'obtenir une sécurité accrue sur les différents serveurs DNS.
+Premièrement, BIND inclut _**DNSSEC**_ ou _'DNS Security'_. C'est un protocole qui renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique. Il y a donc une réelle protection des données via ce protocole de sécurité.    
+Deuxièmement, BIND inclut  le protocole réseau _**TSIG**_ (Signature de transaction). Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.  
+Pour finir l'utilisation de ces deux protocoles sera implémentée dans le projet.
+
+Le serveur BIND nous permet également de faire de l'IPv6, ce qui n'est pas le cas pour les serveurs _'djbdns'_. En outre, l'utilisation de l'IPv4 sera de mise pour ce projet actuel pour une raison d'une gestion plus facile des différentes adresses IP au sein du réseau.
+
 
 ## Eléments de configuration
 Pour installer la solution, voici les étapes qu'il faudra suivre :
