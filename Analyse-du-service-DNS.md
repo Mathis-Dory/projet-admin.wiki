@@ -112,7 +112,7 @@ Il y a une réelle protection de l’intégrité des données via le protocole D
 
 >  _**Séparer les services en deux zones bien distinctes :**_  
 
-Différencier DNS _**interne**_et _**externe**_: cela comprend donc deux noms de domaine _différents_.
+Différencier DNS _**interne**_ et _**externe**_: cela comprend donc deux noms de domaine _différents_.
 
 > _**Serveur SOA interne :**_  
 
@@ -128,12 +128,13 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 
 # Identification et comparaison des solutions possibles
 
-## Descriptif des solutions possibles
-* 
-* A. Solution Google Cloud : 2To pour 100 euros / an
-* B. Solution Cloud X : x To pour xx euros/an
-* C. Disque dur 1To + système backup : x euros
-* D. NAS de 1To : x euros
+## Descriptif des solutions possibles : les différents _serveurs DNS_ disponibles :
+* BIND (Berkley Internet Name Daemon)
+* PowerDNS 
+* dbndns 
+* djbdns
+* Microsoft DNS
+
 
 
 
