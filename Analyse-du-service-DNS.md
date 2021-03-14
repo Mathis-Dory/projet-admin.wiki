@@ -8,7 +8,7 @@ C’est pourquoi, il faut implémenter un plan d’adressage qui va déterminer 
 
 ***
 
-_**2. Infrastructure DNS publique:**_
+_**2. Infrastructure DNS :**_
 
 L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP/nom de domaine.
 
@@ -18,7 +18,7 @@ Celle-ci va également permettre à tous les employés de l’entreprise WoodyTo
 
 **Important :** il n’est pas demandé de gérer les services de résolution de noms ni du fournisseur d’accès, ni d’autres fournisseurs extérieurs.
 
-* _**Serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
+### _**Serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
  
 Celui-ci est le serveur qui interrogent directement les machines terminales comme les ordinateurs ainsi que les imprimantes. Ces machines terminales ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
   
@@ -34,12 +34,13 @@ Il va permettre de réaliser des requêtes récursives DNS à la place des clien
 <summary> <b>Différence entre une requête récursive et itérative</b> </summary>
 <p>
 Dans une recherche <b><i>récursive</i></b>, un serveur DNS continue d'interroger d'autres serveurs DNS jusqu'à ce qu'il ait une adresse IP à renvoyer au client.  
+
 Dans une requête DNS <b>itérative</b>, chaque requête DNS répond directement au client avec une adresse d'un autre serveur DNS à interroger, et le client continue d'interroger les serveurs DNS jusqu'à ce que l'un d'eux réponde avec l'adresse IP correcte pour le domaine concerné.  
 </p>
 </details>  
 
 <details>
-<summary> <b> Avantages à utiliser un résolveur DNS </b> </summary>
+<summary> <b> Avantages à incorporer un résolveur DNS </b> </summary>
 Il est tout à fait possible de ne pas utiliser de résolveur mais alors les requêtes DNS seront bien plus lentes.
 <ul>
 <li>Ils maintiennent la liste des serveurs de noms racines.</li>
@@ -47,6 +48,28 @@ Il est tout à fait possible de ne pas utiliser de résolveur mais alors les req
 </ul>
 </summary>
 </details>  
+
+### _**Deux serveurs SOA (Start of Authority) : serveurs primaires :**_
+
+1. Un serveur SOA _**interne**_ sécurisé (exemple : domain.local)
+2. Un serveur SOA _**externe**_ (exemple : .be).  
+
+Ces deux serveurs DNS possèdent deux noms de domaines différents.
+
+> _**Explications :**_  
+
+Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
+
+> _**Configuration à mettre en place :**_  
+
+* Création d’un fichier de zone _**forward**_. Une requête ‘forward’ retourne l’adresse IP d’un nom d’hôte. Les machines devant figurer dans ce fichier de zone sont le serveur SOA, le résolveur et le Proxy Web.  
+
+Chaque serveur DNS est responsable d'une zone. Si un client souhaite interroger un domaine spécifique, le serveur DNS recherchera les enregistrements correspondants dans les fichiers de zones, et procèdera successivement à des recherches dans les serveurs de niveaux inférieurs jusqu’à ce qu’il atteigne la cible.
+
+* Création d’un fichier de zone _**reverse**_. Même principe que la configuration forward.  
+Une requête ‘reverse’ retourne le nom d’hôte d’une adresse IP donnée. 
+
+
 
 
 
