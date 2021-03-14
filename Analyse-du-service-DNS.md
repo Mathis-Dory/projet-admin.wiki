@@ -145,7 +145,7 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 | **Microsoft DNS** | NON| NON| NON| OUI  | OUI  | OUI | OUI  |  OUI |  OUI  | NON  |
 			
 ## Choix, descriptif précis et justification de la solution
-Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Déf : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
+Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Explication : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
 
 De plus, ce serveur est disponible sur la majorité des systèmes d'exploitation actuels (Linux, Windows, Mac-OS, BSD et Solaris). Contrairement aux autres serveurs DNS qui eux ne permettent pas leur implémentation sous Windows et / ou MacOS.  
 BIND permet la création de serveurs dit 'Authoritative' (SOA ou serveur primaire), 'Récursive' (Forwarder / cache, Résolveur) et des serveurs secondaires (copie conforme d'un serveur SOA).  
@@ -155,15 +155,16 @@ Au niveau de la sécurité des serveurs DNS, BIND possède une large gamme d'out
 Premièrement, BIND inclut _**DNSSEC**_ ou _'DNS Security'_. C'est un protocole qui renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique. Il y a donc une réelle protection des données via ce protocole de sécurité.   
   
 Deuxièmement, BIND inclut  le protocole réseau _**TSIG**_ (Signature de transaction). Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.  
-Pour finir l'utilisation de ces deux protocoles sera implémentée dans le projet.
+Pour finir, l'utilisation de ces deux protocoles sera implémentée dans le projet actuel.
 
-Le serveur BIND nous permet également de faire de l'IPv6, ce qui n'est pas le cas pour les serveurs _'djbdns'_. En outre, l'utilisation de l'IPv4 sera de mise pour ce projet actuel pour une raison d'une gestion plus aisée des différentes adresses IP au sein du réseau.
+Le serveur BIND nous permet également de faire de l'IPv6, ce qui n'est pas le cas pour les serveurs _'djbdns'_. En outre, l'utilisation de l'IPv4 sera de mise pour ce projet actuel pour une raison d'une gestion plus aisée des différentes adresses IP au sein du réseau.  
 
+Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scolaire (EPHEC LLN). C'est pourquoi, l'utilisation d'un serveur DNS gratuit est obligatoire. Nous adopterons donc pour les serveurs BIND qui sont totalement gratuit au public. 
 
-
+***
 
 ## Eléments de configuration
-Pour installer la solution, voici les étapes qu'il faudra suivre :
+Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
 
 - [ ] Installer les disques durs dans les slots prévus.
 - [ ]  Connecter le NAS au réseau local et le démarrer. Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation.
