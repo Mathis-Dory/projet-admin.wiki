@@ -35,7 +35,7 @@ Lien de la documentation dovecot: https://doc.dovecot.org/
 Lien de la documentation postfix : http://x.guimard.free.fr/postfix/
 
 ## Eléments de configuration
-Pour installer Postfix, voici les étapes qu'il faudra suivre :
+### Pour installer Postfix, voici les étapes qu'il faudra suivre :
 - [ ] Ouvrir un terminal.
 - [ ]  Entrez _sudo apt install postfix_.
 - [ ]  Appuyez simplement sur la touche « entrée » lorsque le processus d'installation pose des questions
@@ -61,7 +61,7 @@ Non
 tous
 
 
-Pour installer Dovecot, voici les étapes qu'il faudra suivre :
+### Pour installer Dovecot, voici les étapes qu'il faudra suivre :
 
 - [ ] Ouvrir un terminal.
 - [ ]  Entrez _sudo apt install dovecot-imapd dovecot-pop3d_.
