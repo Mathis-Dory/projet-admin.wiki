@@ -2,5 +2,5 @@ Cette section affiche le schéma WoodyToys global et présente les éléments gl
 
 > _**Schéma réseau WoodyToys :**_
 
-![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau.png)
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_v0.png)
 
