@@ -201,9 +201,17 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 Il faut appliquer la même configuration que pour le résolveur externe MAIS :  
 
 - [ ] Pour la directive `allow-recursion` : uniquement étendre vers les machines internes (sécurité)
-- [ ] Pour la directive `listen-on` : configurer celle-ci afin que la machine écoute uniquement sur les interfaces internes
+- [ ] Pour la directive `listen-on` : configurer celle-ci afin que la machine écoute uniquement sur les IP internes
 
 ***
+
+> _**Les deux serveurs esclaves, dit secondaires : **_  
+
+On peut reprendre le même paramétrage que pour le serveur maître à quelques exceptions près. En commençant par le fichier /etc/named.conf :
+  
+- [ ] Remplacer l'adresse IP pour la directive `listen on` par sa propre IP (celle de la machine secondaire).
+Ensuite :  
+- [ ] Recopier les fichiers de configuration se trouvant dans le répertoire /var/named du SOA correspondant.
 
 > _**Configuration de la sécurité DNS :**_    
 
