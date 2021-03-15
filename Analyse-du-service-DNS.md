@@ -1,7 +1,7 @@
 
 # Besoins techniques
 
-_**2. Infrastructure DNS publique:**_
+_**1. Infrastructure DNS publique:**_
 
 L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP / nom de domaine.  
 
@@ -9,9 +9,7 @@ Celle-ci va également permettre à tous les employés de l’entreprise WoodyTo
 
 > _**Configuration à mettre en place :**_
 
-**Important :** il n’est pas demandé de gérer les services de résolution de noms ni du fournisseur d’accès, ni d’autres fournisseurs extérieurs.
-
-### _**Un résolveur DNS**_ :  
+### _**Un résolveur DNS externe**_ :  
  
 Celui-ci est le serveur qui interrogent directement les machines terminales. Celles-ci ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
   
