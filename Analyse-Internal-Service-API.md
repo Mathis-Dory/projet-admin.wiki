@@ -1,6 +1,9 @@
 # Technical Requirements
 There are four requirements needed to deploy a functioning internal API for the company.
 ## IP Addressing plan
+![Network Plan](https://media.discordapp.net/attachments/807200387538747453/821009154617376829/unknown.png)
+
+Before starting on planning the IP addresses, the requirement was to create the company's internal network plan. Once that was established, we had to create an IP address plan to map out how the IP addresses will be distributed across the network. 
 
 ## Access to internal and external APIs
 
