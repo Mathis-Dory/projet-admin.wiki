@@ -205,13 +205,15 @@ Il faut appliquer la même configuration que pour le résolveur externe MAIS :
 
 ***
 
-> _**Les deux serveurs esclaves, dit secondaires : **_  
+> _**Les deux serveurs esclaves, dit secondaires :**_  
 
 On peut reprendre le même paramétrage que pour le serveur maître à quelques exceptions près. En commençant par le fichier /etc/named.conf :
   
 - [ ] Remplacer l'adresse IP pour la directive `listen on` par sa propre IP (celle de la machine secondaire).
 Ensuite :  
 - [ ] Recopier les fichiers de configuration se trouvant dans le répertoire /var/named du SOA correspondant.
+
+***
 
 > _**Configuration de la sécurité DNS :**_    
 
