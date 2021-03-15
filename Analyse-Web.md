@@ -49,3 +49,14 @@ CONS
 With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
 
 ## Installation
+### Apache
+1) Before installing Apache, you must download the [Visual C++ 2008 Redistributable Package](https://aka.ms/vs/15/release/vc_redist.x64.exe) and it is recommended to restart the computer to ensure changes.
+2) Download the latest version of Apache using [this link](https://www.apachehaus.com/cgi-bin/download.plx).
+3) Open and extract the compressed Apache download.
+4) Open an "Administrator" command prompt/terminal.
+5) Change to the directory where you extracted the Apache download.
+6) Run the program ```httpd.exe```.
+7) You will likely notice a dialogue box from the Windows Firewall noting that some features are being blocked. If this appears, place a checkmark in “PrivateNetworks…” as well as “PublicNetworks…”, and then click “Allow access.”
+
+### NGINX
+
