@@ -71,9 +71,12 @@ Lien de la documentation postfix : http://x.guimard.free.fr/postfix/
 - [ ]  Modifiez le fichier `/etc/dovecot/conf.d/10-mail.conf`.
 - [ ]  Choisir `mail_location = mbox:~/mail:INBOX=/var/spool/mail/%u #` afin de choisir le format mbox qui est le format traditionnel UNIX.
 - [ ]  Modifiez `/etc/dovecot/conf.d/10-ssl.conf`.
-- [ ]  Ecrire `ssl = yes
-ssl_cert = </etc/ssl/certs/dovecot.pem
-ssl_key = </etc/ssl/private/dovecot.pem`.
+- [ ]  Ecrire `ssl = yes`
+
+`ssl_cert = </etc/ssl/certs/dovecot.pem`
+
+`ssl_key = </etc/ssl/private/dovecot.pem`.
+
 - [ ]  Redémarrez avec `sudo systemctl restart dovecot.service`.
 
 Configurer PostFix avec Dovecot : https://guide.ubuntu-fr.org/server/postfix.html
