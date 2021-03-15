@@ -152,7 +152,7 @@ Premièrement, BIND inclut _**DNSSEC**_ ou _'DNS Security'_. C'est un protocole 
 Deuxièmement, BIND inclut  le protocole réseau _**TSIG**_ (Signature de transaction). Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.  
 Pour finir, l'utilisation de ces deux protocoles sera implémentée dans le projet actuel.
 
-Le serveur BIND nous permet également de faire de l'IPv6, ce qui n'est pas le cas pour les serveurs _'djbdns'_. En outre, l'utilisation de l'IPv4 sera de mise pour ce projet actuel pour une raison d'une gestion plus aisée des différentes adresses IP au sein du réseau.  
+Le serveur BIND nous permet également de faire de l'IPv6, ce qui n'est pas le cas pour les serveurs _'djbdns'_. En outre, l'utilisation de l'IPv4 sera de mise pour ce projet actuel pour une raison d'une gestion plus aisée des différentes adresses IP au sein du réseau. De plus, lors d'une éventuelle évolution de l'infrastructure réseau, le passage d'IPv4 à IPv6 est toujours possible grâce à BIND.
 
 Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scolaire (EPHEC LLN). C'est pourquoi, l'utilisation d'un serveur DNS gratuit est obligatoire. Nous adopterons donc pour les serveurs BIND qui sont totalement gratuit au public. 
 
