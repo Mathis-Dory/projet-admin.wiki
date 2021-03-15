@@ -23,11 +23,11 @@ Il est également demandé de prévoir un système pour la visio-conférence et 
 
 
 ## Comparatif
-|   | Solution  | Prix par an  | Taille | Particularités | Protocoles|
-|---|---|---|---|---| --- |
-|  A |  Freeswitch|  Gratuit & Opensource | 8,05MB  | VOIP, vidéoconference avec chat et partage d'écran, connexion avec l'exterieur  | SIP, XMPP  |
-|   B|  Asterisk (freeBPX) | Gratuit & Opensource OU Propriétaire  | ???| Le plus courant et le plus utilisé, beacoup de documentation disponnible en anglais et français cependant la configuration reste plutôt complexe | IAX, SIP, H320, H323 |
-|   C|  3CX| Gratuit pendant 1 an puis 345€/ an  | ???| Basé sur Asterisk |  IAX, SIP, H320, H323 |
+|   | Solution  | Prix par an  | Taille | Particularités | Protocoles| OS |
+|---|---|---|---|---| --- | --- |
+|  A |  Freeswitch|  Gratuit & Opensource | 8,05MB  | VOIP, vidéoconference avec chat et partage d'écran, connexion avec l'exterieur  | SIP, XMPP  | Linux, MacOS, Windows, FreeBSD |
+|   B|  Asterisk (freeBPX) | Gratuit & Opensource OU Propriétaire  | ???| Le plus courant et le plus utilisé, beacoup de documentation disponnible en anglais et français cependant la configuration reste plutôt complexe | IAX, SIP, H320, H323 | Linux, MacOS, Windows, FreeBSD et bien d'autres |
+|   C|  3CX| Gratuit pendant 1 an puis 345€/ an  | ???| Basé sur Asterisk |  IAX, SIP, H320, H323 | Linux, Windows |
 
 			
 ## Choix, descriptif précis et justification de la solution
