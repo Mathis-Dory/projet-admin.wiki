@@ -19,7 +19,7 @@ Il est également demandé de prévoir un système pour la visio-conférence et 
 ## Descriptif des solutions possibles
 * A. Solution Freeswitch: services d'interconnexion des protocoles et serveur / PBX.
 * B. Solution Asterisk: Serveur / PBX.
-* C. Solution Trixbox: Basé sur Asterisk.
+* C. Solution 3CX: Basé sur Asterisk.
 
 
 ## Comparatif
@@ -27,11 +27,12 @@ Il est également demandé de prévoir un système pour la visio-conférence et 
 |---|---|---|---|---| --- |
 |  A |  Freeswitch|  Gratuit & Opensource | 8,05MB  | VOIP, vidéoconference avec chat et partage d'écran, connexion avec l'exterieur  | SIP, XMPP  |
 |   B|  Asterisk (freeBPX) | Gratuit & Opensource OU Propriétaire  | ???| Le plus courant et le plus utilisé, beacoup de documentation disponnible en anglais et français cependant la configuration reste plutôt complexe | IAX, SIP, H320, H323 |
-|   C|  Trixbox | Gratuit & Opensource  | ???| Basé sur Asterisk |  Mail Delivery Agent |
+|   C|  3CX| Gratuit pendant 1 an puis 345€/ an  | ???| Basé sur Asterisk |  IAX, SIP, H320, H323 |
 
 			
 ## Choix, descriptif précis et justification de la solution
-Nous avons décider de créer notre service VOIP en utilisant Asterisk car
+Nous avons décider de créer notre service VOIP en utilisant Asterisk car non seulement ce service est 100% gratuit mais en plus il est extrèmement répandu dans le monde d'UNIX. De plus bien que l'installation et la configuration de cette solution soit plutôt complexe, la nombreuse documentation est un gros point positif. Ce service a déjà fait ses preuves au sein des entreprises car elle possède une grande flexibilité et propose de nombreux services tel que une boite vocale ou des appels en conférence. Asterisk est encore régulièrement mis à jour ce qui ne motive une fois de plus à choisir cette solution plutôt qu'une autre car de nombreux services VOIP sont abandonnés tel que Trixbox. Asterisk peut être combiné avec FreePBX afin d'obtenir une interface graphique pour les utilisateurs. FreePBX se veut gratuit, opensource, intuitif, sécurisé, compatible avec de nombreux OS.
+
 ## Eléments de configuration
 ### Pour installer Asterisk, voici les étapes qu'il faudra suivre :
 
