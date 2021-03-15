@@ -205,7 +205,7 @@ Il faut appliquer la même configuration que pour le résolveur externe MAIS :
 
 ***
 
-> _**Les deux serveurs esclaves, dit secondaires :**_  
+> _**Configuration des deux serveurs esclaves / secondaires :**_  
 
 On peut reprendre le même paramétrage que pour le serveur maître à quelques exceptions près. En commençant par le fichier /etc/named.conf :
   
