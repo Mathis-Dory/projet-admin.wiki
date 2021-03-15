@@ -59,4 +59,8 @@ With all the possible solutions presented, the best one would depend on the plat
 7) You will likely notice a dialogue box from the Windows Firewall noting that some features are being blocked. If this appears, place a checkmark in “PrivateNetworks…” as well as “PublicNetworks…”, and then click “Allow access.”
 
 ### NGINX
-
+1) [Download](http://nginx.org/en/download.html) the latest mainline version of NGINX.
+2) Unpack the distribution.
+3) Open a command prompt.
+4) Change to the directory where you unpacked the distribution.
+5) Type ```start nginx``` to start the service.
