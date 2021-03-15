@@ -158,7 +158,12 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 
 ***
 
-## Eléments de configuration
+## Eléments de configuration  
+
+- [ ] Configurer toutes les machines du réseau et y assigner à chacune une adresse IP. Pour se faire, il faut se référer au schéma réseau !
+
+
+
 Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
 
 - [ ] Installer BIND9 via la commande `apt-get install bind9`  
