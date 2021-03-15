@@ -38,42 +38,42 @@ Lien de la documentation postfix : http://x.guimard.free.fr/postfix/
 ## Eléments de configuration
 ### Pour installer Postfix, voici les étapes qu'il faudra suivre :
 - [ ] Ouvrir un terminal.
-- [ ]  Entrez _sudo apt install postfix_.
+- [ ]  Entrez `sudo apt install postfix`.
 - [ ]  Appuyez simplement sur la touche « entrée » lorsque le processus d'installation pose des questions
-- [ ]  Entrez _sudo dpkg-reconfigure postfix_ afin de configurer Postfix.
+- [ ]  Entrez `sudo dpkg-reconfigure postfix` afin de configurer Postfix.
 - [ ]  Répondre aux questions en adaptant ce modèle:
 
-Site Web
+`Site Web`
 
-courriel.exemple.fr
+`courriel.exemple.fr`
 
-steve
+`steve`
 
-courriel.exemple.fr, localhost.localdomain, localhost
+`courriel.exemple.fr, localhost.localdomain, localhost`
 
-Non
+`Non`
 
-127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 192.168.0.0/24
+`127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 192.168.0.0/24`
 
-0
+`0`
 
-+
+`+`
 
-tous
+`tous`
 
 
 ### Pour installer Dovecot, voici les étapes qu'il faudra suivre :
 
 - [ ] Ouvrir un terminal.
-- [ ]  Entrez _sudo apt install dovecot-imapd dovecot-pop3d_.
-- [ ]  Le fichier de configuration se trouve dans _/etc/dovecot/dovecot.conf_.
-- [ ]  Sélectionnez les protocoles _protocols = pop3s imaps_ les protocoles pop3s et imaps utilisent SSL.
-- [ ]  Modifiez le fichier _/etc/dovecot/conf.d/10-mail.conf_.
-- [ ]  Choisir _mail_location = mbox:~/mail:INBOX=/var/spool/mail/%u #_ afin de choisir le format mbox qui est le format traditionnel UNIX.
-- [ ]  Modifiez _/etc/dovecot/conf.d/10-ssl.conf_.
-- [ ]  Ecrire _ssl = yes
+- [ ]  Entrez `sudo apt install dovecot-imapd dovecot-pop3d`.
+- [ ]  Le fichier de configuration se trouve dans `/etc/dovecot/dovecot.conf`.
+- [ ]  Sélectionnez les protocoles `protocols = pop3s imaps` les protocoles pop3s et imaps utilisent SSL.
+- [ ]  Modifiez le fichier `/etc/dovecot/conf.d/10-mail.conf`.
+- [ ]  Choisir `mail_location = mbox:~/mail:INBOX=/var/spool/mail/%u #` afin de choisir le format mbox qui est le format traditionnel UNIX.
+- [ ]  Modifiez `/etc/dovecot/conf.d/10-ssl.conf`.
+- [ ]  Ecrire `ssl = yes
 ssl_cert = </etc/ssl/certs/dovecot.pem
-ssl_key = </etc/ssl/private/dovecot.pem_.
-- [ ]  Redémarrez avec _sudo systemctl restart dovecot.service_.
+ssl_key = </etc/ssl/private/dovecot.pem`.
+- [ ]  Redémarrez avec `sudo systemctl restart dovecot.service`.
 
 Configurer PostFix avec Dovecot : https://guide.ubuntu-fr.org/server/postfix.html
