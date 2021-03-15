@@ -133,7 +133,7 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 | **djbdns** | OUI | NON | OUI | OUI  |  OUI |  OUI |PARTIAL |  NON | PARTIAL   | OUI |
 | **Microsoft DNS** | NON| NON| NON| OUI  | OUI  | OUI | OUI  |  OUI |  OUI  | NON  |  
 
-_Source :_ https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Platforms
+_Source :_ [_https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Platforms_](https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/)
 			
 ## Choix, descriptif précis et justification de la solution
 Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND9**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Explication : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
