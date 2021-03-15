@@ -217,7 +217,7 @@ Ensuite :
 
 > _**Configuration de la sécurité DNS :**_    
 
-Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour activer le _**DNSSEC**_ :  
+_**Configuration DNSSEC**_ : Insérer sur chaque serveur DNS les trois lignes de commandes suivantes pour l'activer :  
 
 - [ ] `dnssec-enable yes;`
 - [ ] `dnssec-validation yes;`
