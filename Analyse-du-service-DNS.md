@@ -24,12 +24,6 @@ Celui-ci est le serveur qui interrogent directement les machines terminales comm
   
 Il va permettre de réaliser des requêtes récursives DNS à la place des clients. Le résolveur en question va répondre aux requêtes récursives du client en envoyant des requêtes itératives aux différents serveurs DNS jusqu’à trouver une réponse.  
 
-- Dans le fichier config (.conf) :
-  - `« Allow-recursion »` doit dans ce cas-ci s’étendre à notre réseau. (Les IP sur les différents machines de notre réseau doivent au préalable être implémentées).
-  - `« Listen-on »` doit inclure toutes les interfaces (any).
-- Démarrer le serveur avec `<nom du fichier de .conf > -g `.
-- Vérifier que le serveur fonctionne correctement en faisant un ping vers Internet.
-
 <details>
 <summary> <b>Différence entre une requête récursive et itérative</b> </summary>
 <p>
