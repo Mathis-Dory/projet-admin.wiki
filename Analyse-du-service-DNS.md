@@ -140,7 +140,7 @@ C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).
 | **Microsoft DNS** | NON| NON| NON| OUI  | OUI  | OUI | OUI  |  OUI |  OUI  | NON  |
 			
 ## Choix, descriptif précis et justification de la solution
-Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Explication : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
+Suite à l'analyse, nous préconisons l'utilisation du serveur _**BIND9**_ (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Explication : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
 
 De plus, ce serveur est disponible sur la majorité des systèmes d'exploitation actuels (Linux, Windows, Mac-OS, BSD et Solaris). Contrairement aux autres serveurs DNS qui eux ne permettent pas leur implémentation sous Windows et / ou MacOS.  
 BIND permet la création de serveurs dit 'Authoritative' (SOA ou serveur primaire), 'Récursive' (Forwarder / cache, Résolveur) et des serveurs secondaires (copie conforme d'un serveur SOA).  
