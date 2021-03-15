@@ -1,14 +1,7 @@
 
 # Besoins techniques
 
-_**1. Plan d’adressage IP :**_  
-
-L’atelier, le hangar ainsi que le bureau sont reliés via une infrastructure IP.     
-C’est pourquoi, il faut implémenter un plan d’adressage qui va déterminer les adresses IP du réseau. Toutes les machines (Serveurs, ordinateurs, imprimantes, ...) de celui-ci vont devoir être liées à une adresse IP fixe. Il n'est donc pas demandé d'implémenter une attribution _IP dynamique_ (Dynamic Host Configuration Protocol).
-
-***
-
-_**2. Infrastructure DNS :**_
+_**2. Infrastructure DNS publique:**_
 
 L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP / nom de domaine.  
 
@@ -18,7 +11,7 @@ Celle-ci va également permettre à tous les employés de l’entreprise WoodyTo
 
 **Important :** il n’est pas demandé de gérer les services de résolution de noms ni du fournisseur d’accès, ni d’autres fournisseurs extérieurs.
 
-### _**Un serveur DNS cache / forwarder externe : résolveur DNS récursif**_ :  
+### _**Un résolveur DNS**_ :  
  
 Celui-ci est le serveur qui interrogent directement les machines terminales. Celles-ci ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
   
@@ -44,16 +37,8 @@ Ces deux serveurs DNS possèdent deux noms de domaines différents.
 
 Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
 
-> _**Configuration à mettre en place :**_  
 
-* Création d’un fichier de zone _**forward**_. Une requête ‘forward’ retourne l’adresse IP d’un nom d’hôte. Les machines devant figurer dans ce fichier de zone sont le serveur SOA, le résolveur et le Proxy Web.  
-
-Chaque serveur DNS est responsable d'une zone. Si un client souhaite interroger un domaine spécifique, le serveur DNS recherchera les enregistrements correspondants dans les fichiers de zones, et procèdera successivement à des recherches dans les serveurs de niveaux inférieurs jusqu’à ce qu’il atteigne la cible.
-
-* Création d’un fichier de zone _**reverse**_. Même principe que la configuration forward.  
-Une requête ‘reverse’ retourne le nom d’hôte d’une adresse IP donnée.  
-
-### _**Un serveur DNS cache / forwarder interne : Proxy DNS :**_  
+### _**Un serveur Proxy DNS :**_  
 Un _**Proxy DNS**_ est un type de serveur auquel l’on peut se connecter et qui falsifie la position géographique où se trouve l’ordinateur.  
 L’implémentation de celle-ci va permettre aux employés de l’entreprise WoodyToys de faire des recherches sur Internet en toute sécurité.
 
