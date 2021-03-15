@@ -1,10 +1,16 @@
-# Technical Requirements
+# Intro
 There are three websites that must be deployed:
 - Client management, stocks, client orders, and production - this is managed using an ERP tool only accessible in the internal network
 - A main public website that presents the company's products (www.woodytoys.be)
 - An order website only accessible to resellers (b2b.woodytoys.be)
 
-These sites are already created, with the homepage as a static site and the other two serving as dynamic sites using ERP and PHP/MySQL. Because of this, the company has asked us to deploy the websites using a dedicated web server that would handle both static and dynamic sites, as well as the web requests between them, and the database.
+These sites are already created, with the homepage as a static site and the other two serving as dynamic sites using ERP and PHP/MySQL. 
+
+# Technical Requirements
+The company has asked us to deploy the websites, and we have a few requirements before we are able to do so and implement the requested functionalities.
+- Establish one or two web servers that will handle the static and dynamic websites
+- Establish a database server for the all data that flows through the company network (client and reseller orders, contacts, employee information, production, delivery, etc.)
+- 
 
 # Identifying and Analyzing Possible Solutions
 ## Summary
