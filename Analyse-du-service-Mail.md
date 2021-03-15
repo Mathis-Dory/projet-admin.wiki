@@ -2,11 +2,17 @@
 # Besoins techniques
 Chaque employé doit posséder une adresse mail suivant le format _nom.prenom@woodytoys.be_.
 L'entreprise doit elle posséder 2 adresses génériques à savoir:
+
 * contact@woodytoys.be -> redirigé chez la secrétaire
 * b2b@woodytoys.be -> redirigé chez les commerciaux
 
 Les employés doivent pouvoir consulter leur courrier électronique ( service de stockage mail ) et en envoyer depuis un client mail classique donc hors web.
-Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors usine.
+Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors usine (On doit pouvoir joindre le serveur DNS de l'entreprise en externe).
+
+Nous allons donc devoir mettre en place 2 serveurs (Mail Transfert Agent & Mail Delivery Agent):
+
+* 1 serveur pour l'envoie des mails.
+* 1 serveur pour le stockage et réception des mails.
 
 # Identification et comparaison des solutions possibles
 ## Descriptif des solutions possibles
