@@ -78,13 +78,13 @@ Il s’agit d’une méthode d’enregistrement et d’évaluation des informati
 
 ***
 
-_**3. Gestion des identités des employés pour l’utilisation des services internes :**_  
+_**4. Gestion des identités des employés pour l’utilisation des services internes :**_  
 
 C’est un point important à implémenter. La sécurité des informations des employés au sein de l’entreprise est primordiale. 
 
 ***
 
-_**4. Sécurité DNS:**_  
+_**5. Sécurité DNS:**_  
 
 > _**DNSSEC :**_  
 
