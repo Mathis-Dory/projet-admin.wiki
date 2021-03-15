@@ -37,38 +37,38 @@ Nous avons décider de créer notre service VOIP en utilisant Asterisk car non s
 ### Pour installer Asterisk, voici les étapes qu'il faudra suivre :
 
 - [ ] Ouvrir un terminal.
-- [ ] Entrez _sudo apt update_ puis _sudo apt upgrade_ .
-- [ ] Installez les dépendances _sudo apt install build-essential libxml2-dev libncurses5-dev linux-headers-`uname -r` libsqlite3-dev libssl-dev libedit-dev uuid-dev libjansson-dev_.
+- [ ] Entrez `sudo apt update` puis `sudo apt upgrade` .
+- [ ] Installez les dépendances `sudo apt install build-essential libxml2-dev libncurses5-dev linux-headers-"uname -r" libsqlite3-dev libssl-dev libedit-dev uuid-dev libjansson-dev`.
 - [ ] Installez Asterisk avec:
 
- _mkdir /usr/src/asterisk_
+ `mkdir /usr/src/asterisk`
 
-_cd /usr/src/asterisk_
+`cd /usr/src/asterisk`
 
-_wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz_
+`wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz`
 
-_tar -xvzf asterisk-16-current.tar.gz_
+`tar -xvzf asterisk-16-current.tar.gz`
 
-_cd asterisk-16.0.1 _                         <--- Modifiez cette ligne en fonction de la version d'Asterisk
+`cd asterisk-16.0.1 `                         <--- Modifiez cette ligne en fonction de la version d'Asterisk
 
-_./configure --with-jansson-bundled_
+`./configure --with-jansson-bundled`
 
-_make menuselect_.
+`make menuselect`
 
 - [ ] Dans le menu qui s'affiche, allez dans Core Sound Package et cochez à l'aide de la touche Espace CORE-SOUNDS-FR-ULAW. Quittez en pressant la touche Echap. Allez ensuite dans Music On Hold File Packages, décochez MOH-OPSOUND-WAV et cochez MOH-OPSOUND-ULAW. Enfin, allez dans Extras Sound Packages et cochez EXTRA-SOUNDS-FR-ULAW.
 - [ ] Revenez à l'écran principal et appuyez sur Echap pour terminer et pressez S pour sauvegarder.
 - [ ] Entrez les commandes suivantes:
 
-_make_
+`make`
 
-_make install_
+`make install`
 
-_make samples_
+`make samples`
 
-_make config_
+`make config`
 
-- [ ] Lancez Asterisk : _/etc/init.d/asterisk start_.
--[ ] Lancez la console avec : _sudo asterisk -rvvvv_.
+- [ ] Lancez Asterisk : `/etc/init.d/asterisk start`.
+-[ ] Lancez la console avec : `sudo asterisk -rvvvv`.
 - [ ] Si vous avez l'erreur "Unable to connect to remote asterisk (does /var/run/asterisk.ctl exist?)", assurez-vous que vous avez bien démarré la console Asterisk en root.
 
 
