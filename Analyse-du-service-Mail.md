@@ -18,7 +18,7 @@ Ils doivent également pouvoir utiliser leurs mail lors d'un déplacement hors u
 ## Comparatif
 |   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation |
 |---|---|---|---|---| --- | --- |
-| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, doc en français | Mail Transfer Agent |
+| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, documentation en français | Mail Transfer Agent |
 |  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  | Mail Transfer Agent |
 |   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|  Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile | Mail Transfer Agent |
 |   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |  Mail Delivery Agent |
