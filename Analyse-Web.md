@@ -15,3 +15,37 @@ B. NGINX - a high-speed open source web server
 C. Microsoft IIS - Microsoft's dedicated web server
 
 ## Comparison
+### Apache
+PROS
+- No licensing fees (open source)
+- Flexible
+- High level of security
+- Strong community to provide backend support
+- Can run on any operating system
+
+CONS
+- Process-based
+
+### NGINX
+PROS
+- Open source
+- High speed
+- Can be used as a reverse-proxy server
+- Better in a VPS environment
+
+CONS
+- Less community support compared to Apache
+
+### Microsoft IIS
+PROS
+- Microsoft support
+- Access to .NET framework and ASPX scripts
+- Easy integration into other Microsoft services
+
+CONS
+- Less customizable
+
+## Solution
+With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
+
+## Installation
