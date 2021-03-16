@@ -7,10 +7,13 @@ There are three websites that must be deployed:
 These sites are already created, with the homepage as a static site and the other two serving as dynamic sites using ERP and PHP/MySQL. 
 
 # Technical Requirements
-The company has asked us to deploy the websites, and we have a few requirements before we are able to do so and implement the requested functionalities.
+In order to deploy the functions mentioned above, we have a few requirements:
 - Establish one or two web servers that will handle the static and dynamic websites
 - Establish a database server for the all data that flows through the company network (client and reseller orders, contacts, employee information, production, delivery, etc.)
-- 
+- Establish one or two web servers that will serve as reverse proxy for our network
+
+> **Reverse Proxy**
+We want to use at least one server that function as a reverse proxy in our network in order to balance the workload of the internal servers. It also helps optimize the efficiency of network's internal processes, and most importantly protect the network from outside attacks. However, we said we want to use at least one reverse proxy server - if our only proxy fails due to a malicious attack or a malfunction, it can cause our whole network to crash and shut down. Therefore, having at least two would solve the problem of having a single point of failure.
 
 # Identifying and Analyzing Possible Solutions
 ## Summary
@@ -21,35 +24,15 @@ B. NGINX - a high-speed open source web server
 C. Microsoft IIS - Microsoft's dedicated web server
 
 ## Comparison
-### Apache
-PROS
-- No licensing fees (open source)
-- Flexible
-- High level of security
-- Strong community to provide backend support
-- Can run on any operating system
+[{Apache vs NGINX}](https://serverguy.com/comparison/apache-vs-nginx/#:~:text=The%20main%20difference%20between%20Apache,multiple%20requests%20within%20one%20thread.)
 
-CONS
-- Process-based
+[{Apache vs NGINX vs IIS}](https://stackshare.io/stackups/apache-httpd-vs-microsoft-iis-vs-nginx)
 
-### NGINX
-PROS
-- Open source
-- High speed
-- Can be used as a reverse-proxy server
-- Better in a VPS environment
-
-CONS
-- Less community support compared to Apache
-
-### Microsoft IIS
-PROS
-- Microsoft support
-- Access to .NET framework and ASPX scripts
-- Easy integration into other Microsoft services
-
-CONS
-- Less customizable
+| Web Server | Basic Architecture                                                   | Performance                                                                                     | OS Support                                                          | Flexibility                                                | Security                              | Support                   |
+|------------|----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|------------------------------------------------------------|---------------------------------------|---------------------------|
+| Apache     | -Process-driven approach -Creates a new thread for each request      | -Serves static content using the file-based method -Processes dynamic content within the server | -all Unix systems including Linux & BSD -full support on MS-Windows | Customization of web server through dynamic modules        | Great Security                        | IRC, Stack Overflow, etc. |
+| NGINX      | -Event-driven approach  -Handles multiple requests within one thread | -Serves static resources without using PHP                                                      | -supports almost all Unix OS and Windows                            | Not flexible enough to support dynamic modules and loading | Better security with smaller codebase | IRC, Stack Overflow, etc. |
+| IIS        |                                                                      |                                                                                                 |                                                                     |                                                            |                                       |                           |
 
 ## Solution
 With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
