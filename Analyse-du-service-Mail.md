@@ -22,13 +22,21 @@ Nous allons donc devoir mettre en place 2 serveurs (Mail Transfert Agent & Mail 
 * D. Solution Dovecot : service développé plus récemment avec de bonnes performances et une bonne sécurité.
 * E. Solution Procmail : service largement utilisé dans les systèmes UNIX.
 ## Comparatif
-|   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation | Protocol utilisé |
-|---|---|---|---|---| --- | --- | --- |
-| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, documentation en français | Mail Transfer Agent | SMTP : 25 & 587 |
-|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  | Mail Transfer Agent | SMTP 25 |
-|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|  Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile | Mail Transfer Agent | SMTP 25 |
-|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |  Mail Delivery Agent | IMAP : 143, POP3 : 110, IMAPS : 993, POP3S : 993 |
-|   E|  Procmail| Gratuit & Opensource  | 226 KB| les mails sont redirigés vers Mail/user  | Stable mais n'est plus maintenu depuis 2001 |  Mail Delivery Agent | POP3 : 110 , IMAP : 143 |
+|   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation | Protocol utilisé | Source |
+|---|---|---|---|---| --- | --- | --- | --- |
+| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, documentation en français | Mail Transfer Agent | SMTP : 25 & 587 | https://fr.wikipedia.org/wiki/Postfix
+http://www.postfix.org/start.html
+https://dade2.net/7-best-linux-mail-servers/ |
+|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  | Mail Transfer Agent | SMTP 25 | https://dade2.net/7-best-linux-mail-servers/
+https://www.exim.org/
+
+|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|  Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile | Mail Transfer Agent | SMTP 25 | https://dade2.net/7-best-linux-mail-servers/
+https://fr.wikipedia.org/wiki/Sendmail |
+|   D|  Dovecot| Gratuit & Opensource  | 2,1 MB| Doveadm backup  | Hautes performances, admin friendly et bonne sécurité |  Mail Delivery Agent | IMAP : 143, POP3 : 110, IMAPS : 993, POP3S : 993 | https://www.dovecot.org/
+https://fr.wikipedia.org/wiki/Dovecot
+https://guide.ubuntu-fr.org/server/dovecot-server.html |
+|   E|  Procmail| Gratuit & Opensource  | 226 KB| les mails sont redirigés vers Mail/user  | Stable mais n'est plus maintenu depuis 2001 |  Mail Delivery Agent | POP3 : 110 , IMAP : 143 | https://fr.wikipedia.org/wiki/Procmail#:~:text=procmail%20est%20un%20agent%20de,%2C%20filtrer%20par%20exp%C3%A9diteur%2C%20etc
+http://www.linux-france.org/article/appli/procmail.html |
 			
 ## Choix, descriptif précis et justification de la solution
 En ce qui concerne le MTA nous allons partir sur Postfix car ce service est le plus répandu. De plus, la documentation en français nous sera d'une grande utilité surtout qu'il est connu pour être admin friendly. Le fait que le service soit géré par Google nous montre également un certains sérieux dans ce service et il nous assure une certaine qualité. Il est plus lourd que ses concurrents mais la différence n'est pas suffisament grande pour être un réel obstacle. De plus, PostFix est compatible avec le MDA choisi ci dessous.
