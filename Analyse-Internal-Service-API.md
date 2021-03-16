@@ -17,6 +17,8 @@ Before starting on planning the IP addresses, the requirement was to create the 
 ### Management of Employee Identity
 Protecting the company and its employees is important, so having an IDAM (Identity Access Manager) will help monitor and detect suspicious activity.
 
+
+
 ### Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
 
