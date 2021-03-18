@@ -151,6 +151,7 @@ Remarque :
 - [ ] Lancer le serveur avec la commande `named -g`
 - [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
 
+***
 
 > **Sources :**
 
