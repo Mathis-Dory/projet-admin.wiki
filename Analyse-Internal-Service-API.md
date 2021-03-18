@@ -1,15 +1,32 @@
 # Technical Requirements
 There are four requirements needed to deploy a functioning internal API for the company.
 ## IP Addressing plan
+
 ![Network Plan](https://media.discordapp.net/attachments/807200387538747453/821009154617376829/unknown.png)
 
-Before starting on planning the IP addresses, the requirement was to create the company's internal network plan. Once that was established, we had to create an IP address plan to map out how the IP addresses will be distributed across the network. 
+[{How to develop an IPv4 Address Plan}](https://afrinic.net/support/general-queries/how-to-develop-ipv4-addressing-plan#:~:text=An%20IP%20addressing%20plan%20is,that%20support%20the%20required%20services.)
 
-## Access to internal and external APIs
+Before starting on planning the IP addresses, the requirement was to create the company's internal network plan. Once that was established, we have to create an IP address plan to map out how the IP addresses will be distributed across the network. We are not required to handle IP address management, but only to set up the network.
+
+## Allowing access to internal and external services
+
+[{Internal vs External Services}](https://rapidapi.com/blog/internal-vs-external-apis/)
+
+[{API Gateway}](https://www.redhat.com/en/topics/api/what-does-an-api-gateway-do#:~:text=An%20API%20gateway%20is%20an,and%20return%20the%20appropriate%20result.)
+
+It is important for end-users in both the public and the company's private network to have access to all the services installed in the network. Because of this, there must be APIs that can handle internal services (e.g. DNS), handle external services (e.g. Web services), and allow access/transmit data between them. In order to connect all APIs, an API gateway must be used. 
 
 ## Web Traffic 
 
+[{Website Traffic Management Info}](https://queue-it.com/online-traffic-management/)
+
+Since this is a toy company, WoodyToys will have orders from both clients and resellers, and their order information will pass through the company network to production and delivery. We anticipate a large amount of network traffic passing through the company, and it is important for us to be able to monitor that data. If not, a malicious attack or a surplus of data can cause server outage. Having a traffic manager software is essential to monitor and protect the company network's health.
+
 ## Employee Identity
+
+[{Identity Management}](https://blog.ipswitch.com/4-basics-of-identity-access-management-idam-that-it-pros-should-know)
+
+Security is essential, especially for large companies who conduct business. It is important to retain data privacy and ensure that only certain employees have access to the data they are only permitted to access. Having an identity access manager will allow the company to monitor their employees and track suspicious activity.
 
 # Identifying and Analyzing Possible Solutions
 ## Summary
