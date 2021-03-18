@@ -30,13 +30,20 @@ Security is essential, especially for large companies who conduct business. It i
 
 # Identifying and Analyzing Possible Solutions
 ## Summary
+- Identity Access Manager (IDAM)
+- Network Traffic Manager
+- API Gateway
+- IP Addressing
 
-### Management of Employee Identity
+
+## Management of Employee Identity
 Protecting the company and its employees is important, so having an IDAM (Identity Access Manager) will help monitor and detect suspicious activity.
 
+**Comparison**
 
 
-### Network Traffic Control
+
+## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
 
-### IP Address Plan
+## IP Address Plan
