@@ -127,17 +127,20 @@ Pour installer les différents serveurs BIND, voici les étapes qu'il faudra sui
 - [ ] Vérifier le bon fonctionnement du SOA avec la commande `nslookup <query> <IP SOA>`.
 - [ ] Afin que tout le réseau ait accès à la zone, indiquer au résolveur qu'il peut forwarder les requêtes concernant la zone en question au serveur SOA.
 
-Ce qui doit se trouver dans le fichier de zone forward : 
+> Ce qui doit se trouver dans le fichier de zone forward : 
+
 - [ ] Resource Record NS (Named Server)
 - [ ] Resource Record MX (Mail eXchanger) 
 - [ ] Resource Record des sites web publics
 - [ ] Resource Record du VoIP
 
-Ce qui doit se trouver dans le fichier de zone reverse :
+> Ce qui doit se trouver dans le fichier de zone reverse :
+
 - [ ] NS
 - [ ] PTR (pointeur) : Un record PTR renvoie vers le nom du domaine.
 
-Remarque :
+> Remarque :
+
 - [ ] Le Named Server répond uniquement aux serveurs de sa zone !
 ***
 
