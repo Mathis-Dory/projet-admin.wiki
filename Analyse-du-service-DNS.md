@@ -151,6 +151,16 @@ Remarque :
 - [ ] Lancer le serveur avec la commande `named -g`
 - [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
 
-https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/
-https://www.ionos.fr/digitalguide/hebergement/aspects-techniques/enregistrement-ptr/
-https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Platforms
+
+> **Sources :**
+
+- https://www.it-connect.fr/chapitres/securiser-les-flux-dns-tsig-et-dnssec/
+- https://www.ionos.fr/digitalguide/hebergement/aspects-techniques/enregistrement-ptr/
+- https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Platforms
+- https://moodle.ephec.be/pluginfile.php/216825/mod_resource/content/0/Admin-Res-Sys-II_3_DNS.pdf
+- https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-20-fr#:~:text=Afin%20de%20comprendre%20les%20extensions,noms%20de%20domaine%20(%20DNS%20).
+- https://fr.wikipedia.org/wiki/TSIG
+- https://moodle.ephec.be/mod/book/view.php?id=129578
+- https://moodle.ephec.be/mod/book/view.php?id=85458
+- https://www.cloudflare.com/fr-fr/learning/dns/dns-records/dns-soa-record/
+- https://docs.microsoft.com/en-us/windows/win32/dns/managing-dns-resource-records#:~:text=A%20resource%20record%2C%20commonly%20referred,provide%20extended%20name%2Dresolution%20services.
