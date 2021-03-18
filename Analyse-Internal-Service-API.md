@@ -80,6 +80,18 @@ The software we will be using is Oracle's Identity Management. Oracle is an indu
 ## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
 
+[{Best NPM Software}](https://www.pcwdld.com/best-network-monitoring-tools-and-software)
+
+[{Solarwinds}](https://www.solarwinds.com/network-performance-monitor?CMP=BIZ-RVW-PCWDLD-SW_WW_X_PP_PPD_LIC_EN_SNMP_SW-NPM-LM__header)
+
+[{Datadog}](https://www.datadoghq.com/dg/monitor/network/gen/?utm_source=Advertisement&utm_medium=Advertisement&utm_campaign=PCWorld-NetworkMonitoring)
+
+| Network Performance Monitor | Features                                                                                                                                                                                                                                                                       | Cost                                                                                |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| SolarWinds NPM              | - Automatic detection of network devices and can be deployed within an hour - Highly customizable and simplified user interface - Easy-to-use performance dashboard - Real-time network and netflow monitoring for components and devices                                      | 30-day free trial, $1995/year (subscription)                                        |
+| Datadog NPM                 | - Specially designed for hybrid cloud environments - Can be extended through multiple APIs - Available on different platforms - Customizable interface                                                                                                                         | Free (up to five hosts), Pro($15/host, per month), Enterprise ($23/host, per month) |
+| PRTG Network Monitor        | - Advanced infrastructure management - All data (devices, systems, traffic, etc) can be easily displayed in a summarized hierarchical view - Can monitor IT infrastructure using technology (e.g. HTTP requests, REST APIs, SQL, etc) - Can monitor devices using a mobile app | Flexible pricing plan                                                               |
+
 ## IP Address Plan
 
 As the public IP address for the network has already been set, we will only concern ourselves with setting the addresses of the devices in our public network. 
