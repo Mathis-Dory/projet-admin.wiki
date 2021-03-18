@@ -1,7 +1,7 @@
 # Technical Requirements
 In order to deploy the functions mentioned above, we have a few requirements:
 - Establish one or two web servers that will handle the static and dynamic websites
-- Establish a database server for the all data that flows through the company network (client and reseller orders, contacts, employee information, production, delivery, etc.)
+- Establish a database server for all data that flows through the company network (client and reseller orders, contacts, employee information, production, delivery, etc.)
 - Establish one or two web servers that will serve as reverse proxy for our network
 
 > **Reverse Proxy**
@@ -32,7 +32,19 @@ C. Microsoft IIS - Microsoft's dedicated web server
 ## Solution
 With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
 
-## Installation
+***
+
+## Database Server
+
+For the database server, the scope statement indicates that the source code of the dynamic websites function with both PHP and MySQL. Therefore, we must use these tools in order to deploy our websites.
+
+
+# Installation
+Before installing all the required software, it is necessary to have these already set up:
+
+- [ ] Internal DNS
+- [ ] VPS
+
 ### Apache
 - [ ] Download the [Visual C++ 2008 Redistributable Package](https://aka.ms/vs/15/release/vc_redist.x64.exe)
 - [ ] Download the latest version of Apache using [this link](https://www.apachehaus.com/cgi-bin/download.plx).
@@ -42,13 +54,7 @@ With all the possible solutions presented, the best one would depend on the plat
 - [ ] [Download](http://nginx.org/en/download.html) the latest mainline version of NGINX.
 - [ ] Install NGINX using your terminal/command prompt.
 
-***
-
-## Database Server
-
-For the database server, the scope statement indicates that the source code of the dynamic websites function with both PHP and MySQL. Therefore, we must use these tools in order to deploy our websites.
-
-## Installation
+## MySQL/PHP
 
 - [ ] Ensure you have installed Apache and/or NGINX for your web servers.
 - [ ] Install MySQL.
