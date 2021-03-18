@@ -81,3 +81,31 @@ The software we will be using is Oracle's Identity Management. Oracle is an indu
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
 
 ## IP Address Plan
+
+As the public IP address for the network has already been set, we will only concern ourselves with setting the addresses of the devices in our public network. 
+
+### DMZ Zone {172.168.0.0}
+| Zone                   | IP Address  |
+|------------------------|-------------|
+| Web (B2B.woodytoys.be) | 172.168.0.1 |
+| Web (www.woodytoys.be) | 172.168.0.2 |
+| External SOA           | 172.168.0.3 |
+| Mail                   | 172.168.0.4 |
+| VoIP                   | 172.168.0.5 |
+
+### Internal Services Zone {172.168.1.0}
+| Zone              | IP Address  |
+|-------------------|-------------|
+| Database          | 172.168.1.1 |
+| Internal SOA      | 172.168.1.2 |
+| Internal resolver | 172.168.1.3 |
+| ERP-WEB           | 172.168.1.4 |
+
+### Enterprise {192.168.0.0}
+| Zone       | IP Address  |
+|------------|-------------|
+| Atelier    | 192.168.1.0 |
+| Direction  | 192.168.2.0 |
+| Commercial | 192.168.3.0 |
+| Accounting | 192.168.4.0 |
+| Secretary  | 192.168.5.0 |
