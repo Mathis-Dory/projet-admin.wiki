@@ -19,7 +19,7 @@ La zone interne du réseau est qualifiée de zone "sécurisée". On y retrouve t
 
 > _**Zone DMZ  : Demilitarized Zone :**_
 
-C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet, et qui n'ont pas besoin d'accéder au réseau interne (pas directement). Les différents services faisant parties de celle-ci sont :  
+C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet et de la zone interne du réseau. Les différents services faisant parties de celle-ci sont :  
 
 - Le _**SOA externe**_ est le serveur qui fait autorité sur la zone DMZ.
 - le _**serveur Mail**_ : Il va acheminer sur Internet des mails d'un expéditeur à un ou plusieurs destinataires selon les règles du protocole réseau SMTP. Il doit pouvoir être accédé depuis Internet et depuis la zone interne. 
