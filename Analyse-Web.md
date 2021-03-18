@@ -1,11 +1,3 @@
-# Intro
-There are three websites that must be deployed:
-- Client management, stocks, client orders, and production - this is managed using an ERP tool only accessible in the internal network
-- A main public website that presents the company's products (www.woodytoys.be)
-- An order website only accessible to resellers (b2b.woodytoys.be)
-
-These sites are already created, with the homepage as a static site and the other two serving as dynamic sites using ERP and PHP/MySQL. 
-
 # Technical Requirements
 In order to deploy the functions mentioned above, we have a few requirements:
 - Establish one or two web servers that will handle the static and dynamic websites
@@ -16,7 +8,8 @@ In order to deploy the functions mentioned above, we have a few requirements:
 We want to use at least one server that function as a reverse proxy in our network in order to balance the workload of the internal servers. It also helps optimize the efficiency of network's internal processes, and most importantly protect the network from outside attacks. However, we said we want to use at least one reverse proxy server - if our only proxy fails due to a malicious attack or a malfunction, it can cause our whole network to crash and shut down. Therefore, having at least two would solve the problem of having a single point of failure.
 
 # Identifying and Analyzing Possible Solutions
-## Summary
+
+## Web Server Summary
 A. Apache - the most common and well-known web server
 
 B. NGINX - a high-speed open source web server
@@ -48,3 +41,16 @@ With all the possible solutions presented, the best one would depend on the plat
 ### NGINX
 - [ ] [Download](http://nginx.org/en/download.html) the latest mainline version of NGINX.
 - [ ] Install NGINX using your terminal/command prompt.
+
+***
+
+## Database Server
+
+For the database server, the scope statement indicates that the source code of the dynamic websites function with both PHP and MySQL. Therefore, we must use these tools in order to deploy our websites.
+
+## Installation
+
+- [ ] Ensure you have installed Apache and/or NGINX for your web servers.
+- [ ] Install MySQL.
+- [ ] Install PHP.
+
