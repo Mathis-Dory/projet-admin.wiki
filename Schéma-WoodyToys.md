@@ -19,6 +19,9 @@ La zone interne du réseau est qualifiée de zone "sécurisée". On y retrouve t
 
 > _**Zone DMZ  : Demilitarized Zone :**_
 
+C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet, et qui n'ont pas besoin d'accéder au réseau interne (pas directement). Les différents services faisant parties de celle-ci sont :  
+
+- 
 
 
 
