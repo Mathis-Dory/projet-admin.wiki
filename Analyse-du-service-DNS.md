@@ -66,6 +66,15 @@ Il y a une réelle protection de l’intégrité des données via le protocole D
 Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.
 </details>
 
+<details>
+ <summary><b>IPv6</b></summary>
+ Si le type de serveur prend en charge l'adresse IPv6 alors la case sera marquée d'un 'OUI'.
+</details>
+
+<details>
+ <summary><b>IPv6</b></summary>
+ Lorsque le type de serveurs DNS est gratuit, la case sera marquée d'un 'OUI'.
+</details>
 
 |   | Linux | Windows | Mac-OS | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
 |---|---|---|---|---| ---| --- |--- |--- |--- | ---|
