@@ -20,7 +20,7 @@ C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce servic
 
 # Identification et comparaison des solutions possibles
 
-## Descriptif des solutions possibles : les différents _serveurs DNS_ disponibles :
+## Descriptif des solutions possibles :  
 * BIND (Berkley Internet Name Daemon)
 * PowerDNS 
 * dbndns 
