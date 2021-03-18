@@ -49,8 +49,10 @@ En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis s
 > _**Sécurité :**_
 Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
 
-Dernière précision, nous utilisons les containers _**Docker**_ afin d'implémenter nos différents services.
-Sources :
+Dernière précision, nous utilisons les containers _**Docker**_ afin d'implémenter nos différents services.  
+
+> _**Sources :**_
+
 - https://www.deltasight.fr/resolveur-dns-prive-grace-a-bind9/
 - https://blog.varonis.fr/dns-kezako/#:~:text=R%C3%A9solveur%20DNS%20r%C3%A9cursif%20%3A%20un%20r%C3%A9solveur,le%20r%C3%A9sultat%20de%20la%20requ%C3%AAte.&text=Le%20serveur%20de%20noms%20faisant%20autorit%C3%A9%20est%20l'autorit%C3%A9%20finale,les%20noms%20et%20adresses%20IP.
 - https://www.forcepoint.com/cyber-edu/firewall
