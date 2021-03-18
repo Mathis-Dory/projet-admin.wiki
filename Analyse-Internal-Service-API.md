@@ -39,9 +39,23 @@ Security is essential, especially for large companies who conduct business. It i
 ## Management of Employee Identity
 Protecting the company and its employees is important, so having an IDAM (Identity Access Manager) will help monitor and detect suspicious activity.
 
+[{OneIdentity}](https://www.oneidentity.com/solutions/identity-and-access-management/)
+
+[{Oracle}](https://www.oracle.com/be/middleware/technologies/identity-management/)
+
+[{SailPoint}](https://www.sailpoint.com/solutions/)
+
 **Comparison**
 
+| IDAM Tool    | Solutions                                                                                                                                                                                                                          | Support              | Cost                                                  |
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|-------------------------------------------------------|
+| One Identity | - Identity administration - Identity governance (making sure all employee permissions follow protocol) - Privileged access management (protecting and monitoring privileged accounts) - AD (Active Directory) Lifecycle Management | OneIdentity Forum    | Varies, must request a private meeting for discussion |
+| SailPoint    | Cloud-based AI-driven identity management:  - Provision access with confidence - Protect business assets at scale - Ensure compliance with certainty                                                                               | Online support / FAQ | Varies, must contact company for more information     |
+| Oracle       | - Oracle Identity Governance - Oracle Access Management - Oracle Unified Directory (all-in-one directory solution) - Oracle Internet Directory (built on the Oracle database, fully integrated with Oracle products)               | Online support       | Fusion Middleware free for download                   |
 
+The software we will be using is Oracle's Identity Management. Oracle is an industry-leading company, with its products used universally across all operating systems. Also, its features can be integrated with Oracle's other products, allowing for easy customization. Finally, its software is readily available, unlike other cloud-based technologies who require consultation; there are downsides to this - mainly requiring autonomous setup and configuration. However, this may be better than paying a subscription for a cloud-based service.
+
+- [ ] [Download](https://www.oracle.com/middleware/technologies/identity-management/downloads.html) the software.
 
 ## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
