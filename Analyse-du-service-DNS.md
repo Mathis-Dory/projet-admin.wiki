@@ -31,33 +31,39 @@ C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce servic
 
 > Explication de certains termes émis dans le tableau :
 <details>
- <summary>Linux, Windows et Mac-OS</summary>
+ <summary><b>Linux, Windows et Mac-OS<b/></summary>
  Linux, Windows et Mac-OS sont tous les trois des systèmes d'exploitation.<br>    
  Lorsque la case est 'OUI', cela veut dire que le type de serveur DNS correspondant prend en charge le système d'exploitation. Par exemple, _BIND9_ est disponible sur les trois systèmes d'exploitation.
 </details>
 
 <details>
- <summary>Authoritative</summary>
+ <summary><b>Authoritative</b></summary>
  Le terme authoritative fait référence à un serveur SOA. Le SOA (Start Of Authority) est un serveur qui fait autorité sur la zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour la zone correspondante. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
 </details>
 
 <details>
- <summary>Récursive</summary>
+ <summary><b>Récursive</b></summary>
  Si un serveur de noms ne peut pas répondre à une requête parce qu'il ne contient pas d'entrée pour l'hôte dans son cache DNS, il va donc interroger de manière récursive des serveurs de noms plus haut dans la hiérarchie (ex: "SOA"). Cela fait référence à une requête récursive ou une recherche récursive. Un serveur fournissant des requêtes récursives est connu sous le nom de "DNS récursif".
 </details>
 
 <details>
- <summary>Secondaire</summary>
+ <summary><b>Secondaire</b></summary>
  Un serveur secondaire est un serveur qui prendra le relais en cas de panne du serveur primaire. Il contient donc les mêmes informations de configuration que le serveur primaire SOA.
 </details>
 
 <details>
- <summary>DNSSEC</summary>
+ <summary><b>DNSSEC</b></summary>
  Implémentation d’une signature cryptographique des enregistrements DNS via ‘DNS Security’.<br>
 Le protocole DNSSEC renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique.<br>
 
 L’authentification de l’origine des données permet au résolveur de vérifier cryptographiquement que les données qu’il a reçues proviennent bien de la zone qu’il pense être la source. <br>
 Il y a une réelle protection de l’intégrité des données via le protocole DNSSEC standardisé par l'IETF.
+</details>
+
+<details>
+ <summary><b>TSIG</b></summary>
+ C'est un protocole réseau qui permet une certaine sécurité des serveurs DNS.<br>
+Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.
 </details>
 
 
