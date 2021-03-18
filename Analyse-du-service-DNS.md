@@ -1,11 +1,21 @@
+Responsable : Eliott Lepage  
 
 # Besoins techniques
+Les demandes fonctionnelles du client sont les suivantes :
+- Premièrement, il souhaite que les employés de l'entreprise aient un accès à l'extérieur du réseau.
+- De plus, le client souhaite implémenter un sous-domaine "ephec-ti.be" afin de permettre l'installation de deux sites WEB (B2B.woodytoys.be et www.woodytoys.be) et également d'un ERP WEB.
+  * Un portail WEB public présentant les produits (www.woodytoys.be)
+  * Un site de vente en ligne réservé aux revendeurs (b2b.woodytoys.be)
+- L'ERP-WEB sera uniquement accessible en interne (se référé au schéma réseau : )
+
+> _**Conclusion :**_  
+
+C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce service va permettre de répondre aux requêtes en provenance principalement d'Internet.
+
 
 _**1. Infrastructure DNS publique:**_
 
 L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP / nom de domaine.  
-
-Celle-ci va également permettre à tous les employés de l’entreprise WoodyToys d’accéder au WEB / Internet (`service interne`). De plus, l’infrastructure va accorder l’accès aux clients au site WEB de l’entreprise (`service externe`).  
 
 > _**Configuration à mettre en place :**_
 
