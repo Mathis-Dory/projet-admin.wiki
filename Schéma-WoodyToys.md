@@ -33,7 +33,19 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 
 ### Modélisation du schéma réseau PRATIQUE :  
 
-![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)  
 
+L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyToys.
+Nous pouvons remarquer que les différents services sont répartis sur les trois VPS. 
+Nous distinguons deux zones principales, l'Intranet qui comprend tous les services internes au réseau.
+En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents.  
 
+> _**Récapitulatif :**_   
+
+ - Le VPS de Eliott se charge du VoIP et des deux serveurs WEB (www.woodytoys.be et B2B.woodytoys.be).
+ - Le VPS de Gabrielle se charge du serveur Mail et du SOA externe du réseau.
+ - Le VPS de Mathis se charge des services internes au réseau de l'entreprise. 
+
+> _**Sécurité :**_
+Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
 
