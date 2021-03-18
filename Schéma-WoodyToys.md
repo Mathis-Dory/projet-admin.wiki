@@ -10,7 +10,7 @@ L'image ci-dessus représente le schéma réseau de l'entreprise WoodyToys qui c
 
 > _**Zone Interne :**_  
 
-La zone interne du réseau est qualifiée de zone "sécurisée". On y retrouve tous les services internes du réseau ainsi que les données confidentielles, sensibles. Les différents services faisant parties de celle-ci sont :  
+La zone interne du réseau est qualifiée de zone "sécurisée". On y retrouve tous les services internes du réseau ainsi que les données confidentielles, sensibles. 
 
 - Le _**SOA (Start Of Authority) interne**_ est un serveur qui fait autorité sur la zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour la zone correspondante. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS. 
 - Le _**résolveur interne**_. Son rôle est de répondre aux requêtes récursives en recherchant le serveur de noms faisant autorité ou un cache de DNS contenant le résultat de la requête en question. 
@@ -19,7 +19,7 @@ La zone interne du réseau est qualifiée de zone "sécurisée". On y retrouve t
 
 > _**Zone DMZ  : Demilitarized Zone :**_
 
-C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet et depuis la zone interne du réseau. Les différents services faisant parties de celle-ci sont :  
+C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet et depuis la zone interne du réseau.
 
 - Le _**SOA externe**_ est le serveur qui fait autorité sur la zone DMZ.
 - le _**serveur Mail**_ : Il va acheminer sur Internet des mails d'un expéditeur à un ou plusieurs destinataires selon les règles du protocole réseau SMTP. Il doit pouvoir être accédé depuis Internet et depuis la zone interne. 
