@@ -71,11 +71,6 @@ Il est utilisé pour fournir une forme d'authentification pour les mises à jour
  Si le type de serveur prend en charge l'adresse IPv6 alors la case sera marquée d'un 'OUI'.
 </details>
 
-<details>
- <summary><b>IPv6</b></summary>
- Lorsque le type de serveurs DNS est gratuit, la case sera marquée d'un 'OUI'.
-</details>
-
 |   | Linux | Windows | Mac-OS | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
 |---|---|---|---|---| ---| --- |--- |--- |--- | ---|
 | **BIND** |   OUI |  OUI | OUI | OUI |  OUI | OUI | OUI |  OUI |  OUI  | OUI  |
