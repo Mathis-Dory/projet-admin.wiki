@@ -36,7 +36,7 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 ![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)  
 
 L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyToys.
-Nous pouvons remarquer que les différents services sont répartis sur les trois VPS. 
+Nous pouvons remarquer que les différents services sont répartis sur les trois VPS.  
 Nous distinguons deux zones principales, l'Intranet qui comprend tous les services internes au réseau.
 En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents.  
 
