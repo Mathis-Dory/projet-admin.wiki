@@ -61,9 +61,21 @@ The software we will be using is Oracle's Identity Management. Oracle is an indu
 
 ## API Gateway
 
+[{Top API Gateway Platforms}](https://medium.com/young-app-platform/top-10-api-gateways-for-api-management-to-try-in-2020-2488d03c0952)
+
 [{Mulesoft AnyPoint Platform}](https://www.mulesoft.com/platform/enterprise-integration)
 
+[{Google Cloud Apigee}](https://cloud.google.com/apigee/)
+
+[{Axway Amplify}](https://www.axway.com/en/products/amplify-api-management-platform)
+
 **Comparison**
+
+| API Gateway                | Features/Principles                                                                                                                                                                                                                                                                                                                        | Cost                                  |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| Apigee API                 | - Google Cloud API Manager - Build and scale API programs with full lifecycle capabilities - AI-powered automation (ensure your APIs are always available and performing) - Deployment flexibility (choose where to host your APIs: on premise, cloud, or hybrid)                                                                          | Free trial, must contact for products |
+| Axway Amplify API          | - Automated discovery of all API assets across your IT environments for central control and monitoring - API providers can protect and monitor their assets while retaining independence to use any technology they wish - Trend investigation and predictive API analysis - Pre-built development policies that simplify developers' work | Free trial, must contact for products |
+| Mulesoft AnyPoint Platform | - Unified platform to monitor and manage all APIs - Design and build APIs and integrations - Can deploy APIs on any cloud - Real-time monitoring on all API activity - Automated security and layer protection                                                                                                                             | Free trial, must contact for products |
 
 ## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
