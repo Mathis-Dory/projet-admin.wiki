@@ -26,10 +26,11 @@ C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contie
 - Le _**serveur VoIP**_ : Il permet d'effectuer des appels via Internet. Il doit également pouvoir être accédé depuis Internet et depuis la zone interne.
 - Les deux _**serveurs WEB**_ (B2B.woodytoys.be et www.woodytoys.be). Ces deux serveurs détiennent les fichiers de configuration de leur site WEB correspondant. 
 
-> _**Zone Entreprise :**_
+> _**Zone Entreprise :**_  
 Cette zone est divisée en plusieurs sous-réseaux représentant les différentes parties "physiques" de l'entreprise.
 On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin le secrétariat.
 
+### Modélisation du schéma réseau PRATIQUE :
 
 
 
