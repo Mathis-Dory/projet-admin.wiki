@@ -12,100 +12,10 @@ Les demandes fonctionnelles du client sont les suivantes :
 
 C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce service va permettre de répondre aux requêtes en provenance principalement d'Internet.
 
-
-_**1. Infrastructure DNS publique:**_
-
-L’infrastructure de noms de domaine permet la conversion d’une adresse IP en nom ou domaine ou inversement. Cela consiste donc à configurer sur chaque poste de travail une association IP / nom de domaine.  
-
-> _**Configuration à mettre en place :**_
-
-### _**Un résolveur DNS externe**_ :  
- 
-Celui-ci est le serveur qui interrogent directement les machines terminales. Celles-ci ne parlent jamais directement aux serveurs faisant autorités (SOA : Start Of Authority).  
-  
-Il va permettre de réaliser des requêtes récursives DNS à la place des clients. Le résolveur en question va répondre aux requêtes récursives du client en envoyant des requêtes itératives aux différents serveurs DNS jusqu’à trouver une réponse.  
-
-<details>
-<summary> <b>Différence entre une requête récursive et itérative</b> </summary>
-<p>
-Dans une recherche <b><i>récursive</i></b>, un serveur DNS continue d'interroger d'autres serveurs DNS jusqu'à ce qu'il ait une adresse IP à renvoyer au client.  
-
-Dans une requête DNS <b>itérative</b>, chaque requête DNS répond directement au client avec une adresse d'un autre serveur DNS à interroger, et le client continue d'interroger les serveurs DNS jusqu'à ce que l'un d'eux réponde avec l'adresse IP correcte pour le domaine concerné.  
-</p>
-</details>  
-
-### _**Deux serveurs SOA (Start of Authority) : serveurs primaires :**_
-
-1. Un serveur SOA _**interne**_ sécurisé (exemple : domain.local)
-2. Un serveur SOA _**externe**_ (exemple : .be).  
-
-Ces deux serveurs DNS possèdent deux noms de domaines différents.
-
-> _**Explications :**_  
-
-Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
-
-
-### _**Un serveur Proxy DNS :**_  
-Un _**Proxy DNS**_ est un type de serveur auquel l’on peut se connecter et qui falsifie la position géographique où se trouve l’ordinateur.  
-L’implémentation de celle-ci va permettre aux employés de l’entreprise WoodyToys de faire des recherches sur Internet en toute sécurité.
-
-> _**Important**_ :  
-
-* L’accès au Web / Internet se fait uniquement via ce serveur : meilleure sécurité des informations personnelles des employés.  
-* Uniquement accès au domaine local via forward de la requête au _**SOA interne**_.  
-* Il faut bien vérifier qu’il ne répond qu’aux clients concernés par la zone. Comme il s’agit d’une zone interne, il ne faut pas répondre aux requêtes venant de l’extérieur. C'est le principe même d'un Proxy Web interne.  
-
-### _**Deux serveurs secondaires :**_ 
-
-Un serveur secondaire est un serveur qui prendra le relais en cas de panne du serveur primaire. Il contient donc les mêmes informations de configuration que le serveur primaire SOA.
-
-1. Serveur SOA secondaire interne
-2. Serveur SOA secondaire externe
-
-***
-
-_**3. Contrôle de trafic Web généré par les employés :**_  
-
-Il s’agit d’une méthode d’enregistrement et d’évaluation des informations concernant le trafic Web / Internet des employés de l'entreprise Woodytoys.
-
-***
-
-_**4. Gestion des identités des employés pour l’utilisation des services internes :**_  
-
-C’est un point important à implémenter. La sécurité des informations des employés au sein de l’entreprise est primordiale. 
-
-***
-
-_**5. Sécurité DNS:**_  
-
-> _**DNSSEC :**_  
-
-Implémentation d’une signature cryptographique des enregistrements DNS via ‘DNS Security’.  
-Le protocole DNSSEC renforce l'authentification du DNS en utilisant des signatures numériques basées sur la cryptographie à clé publique.  
-
-L’authentification de l’origine des données permet au résolveur de vérifier cryptographiquement que les données qu’il a reçues proviennent bien de la zone qu’il pense être la source.  
-Il y a une réelle protection de l’intégrité des données via le protocole DNSSEC standardisé par l'IETF.  
-
-> _**TSIG : Transaction Signature**_   
-
-C'est un protocole réseau qui permet une certaine sécurité des serveurs DNS.  
-Il est utilisé pour fournir une forme d'authentification pour les mises à jour dynamiques des bases de données DNS. Il peut également être utilisé entre serveurs pour les requêtes.
-
->  _**Séparer les services en deux zones bien distinctes :**_  
-
-Différencier DNS _**interne**_ et _**externe**_: cela comprend donc deux noms de domaine _différents_.
-
-> _**Serveur SOA interne :**_  
-
-Son rôle est de fournir les mappings DNS pour les hôtes et les services internes de l’entreprise WoodyToys. Ce serveur de noms est uniquement accessible par le résolveur DNS interne (Proxy). 
-
-> _**Serveur SOA externe :**_  
-
-C’est le serveur qui fait autorité pour le domaine externe (ex : domain.be).  
-**Important** : Il va interdire la récursion !  
-
-***
+ - Implémentation d'un _**SOA (Start of Authority) externe**_
+  * Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
+ - Mise en place d'un résolveur
+ - Mise en place de l'outil web : ERP-WEB
 
 
 # Identification et comparaison des solutions possibles
