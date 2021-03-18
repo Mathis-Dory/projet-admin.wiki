@@ -1,7 +1,7 @@
 Responsable : Eliott Lepage
 ### Modélisation du schéma réseau LOGIQUE:
 
-![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau.png)  
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_logique.png)  
 
 L'image ci-dessus représente le schéma réseau de l'entreprise WoodyToys qui comprend trois zones bien distinctes :  
 - Zone Interne (en bleu).  
