@@ -28,28 +28,23 @@ C. Microsoft IIS - Microsoft's dedicated web server
 
 [{Apache vs NGINX vs IIS}](https://stackshare.io/stackups/apache-httpd-vs-microsoft-iis-vs-nginx)
 
+[{Apache vs IIS}](http://www.differencebetween.net/technology/difference-between-iis-and-apache/)
+
 | Web Server | Basic Architecture                                                   | Performance                                                                                     | OS Support                                                          | Flexibility                                                | Security                              | Support                   |
 |------------|----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|------------------------------------------------------------|---------------------------------------|---------------------------|
-| Apache     | -Process-driven approach -Creates a new thread for each request      | -Serves static content using the file-based method -Processes dynamic content within the server | -all Unix systems including Linux & BSD -full support on MS-Windows | Customization of web server through dynamic modules        | Great Security                        | IRC, Stack Overflow, etc. |
-| NGINX      | -Event-driven approach  -Handles multiple requests within one thread | -Serves static resources without using PHP                                                      | -supports almost all Unix OS and Windows                            | Not flexible enough to support dynamic modules and loading | Better security with smaller codebase | IRC, Stack Overflow, etc. |
-| IIS        |                                                                      |                                                                                                 |                                                                     |                                                            |                                       |                           |
+| Apache     | Process-driven approach, creates a new thread for each request| Serves static content using the file-based method, processes dynamic content within the server | all Unix systems including Linux & BSD, with full support on MS-Windows | Customization of web server through dynamic modules        | Great security                        | IRC, Stack Overflow, etc. |
+| NGINX      | Event-driven approach, handles multiple requests within one thread | Serves static resources without using PHP                                                      | Supports almost all Unix OS and Windows                            | Not flexible enough to support dynamic modules and loading | Better security with smaller codebase | IRC, Stack Overflow, etc. |
+| IIS        |                                                                      |                                                                                                 | Windows-only system              |                                                            | Prone to security risks due to its operating system's popularity                        |                           |
 
 ## Solution
 With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
 
 ## Installation
 ### Apache
-1) Before installing Apache, you must download the [Visual C++ 2008 Redistributable Package](https://aka.ms/vs/15/release/vc_redist.x64.exe) and it is recommended to restart the computer to ensure changes.
-2) Download the latest version of Apache using [this link](https://www.apachehaus.com/cgi-bin/download.plx).
-3) Open and extract the compressed Apache download.
-4) Open an "Administrator" command prompt/terminal.
-5) Change to the directory where you extracted the Apache download.
-6) Run the program ```httpd.exe```.
-7) You will likely notice a dialogue box from the Windows Firewall noting that some features are being blocked. If this appears, place a checkmark in “PrivateNetworks…” as well as “PublicNetworks…”, and then click “Allow access.”
+- [ ] Download the [Visual C++ 2008 Redistributable Package](https://aka.ms/vs/15/release/vc_redist.x64.exe)
+- [ ] Download the latest version of Apache using [this link](https://www.apachehaus.com/cgi-bin/download.plx).
+- [ ] Install Apache using your terminal/command prompt and verify changes by restarting your computer.
 
 ### NGINX
-1) [Download](http://nginx.org/en/download.html) the latest mainline version of NGINX.
-2) Unpack the distribution.
-3) Open a command prompt.
-4) Change to the directory where you unpacked the distribution.
-5) Type ```start nginx``` to start the service.
+- [ ] [Download](http://nginx.org/en/download.html) the latest mainline version of NGINX.
+- [ ] Install NGINX using your terminal/command prompt.
