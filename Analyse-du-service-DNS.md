@@ -12,7 +12,7 @@ Les demandes fonctionnelles du client sont les suivantes :
 
 C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce service va permettre de répondre aux requêtes en provenance principalement d'Internet.
 
- - Implémentation d'un _**SOA (Start of Authority) externe**_
+ - Implémentation d'un _**SOA (Start of Authority) externe**_  
   * Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
  - Mise en place d'un résolveur
  - Mise en place de l'outil web : ERP-WEB
