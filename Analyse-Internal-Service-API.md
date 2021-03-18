@@ -77,6 +77,8 @@ The software we will be using is Oracle's Identity Management. Oracle is an indu
 | Axway Amplify API          | - Automated discovery of all API assets across your IT environments for central control and monitoring - API providers can protect and monitor their assets while retaining independence to use any technology they wish - Trend investigation and predictive API analysis - Pre-built development policies that simplify developers' work | Free trial, must contact for products |
 | Mulesoft AnyPoint Platform | - Unified platform to monitor and manage all APIs - Design and build APIs and integrations - Can deploy APIs on any cloud - Real-time monitoring on all API activity - Automated security and layer protection                                                                                                                             | Free trial, must contact for products |
 
+All the products mentioned here only have a free trial and requires subscription to continue their services. In this case we will use Google Cloud's Apigee API, for a number of reasons. Apigee is managed by Google, a technology conglomerate, so technical support is guaranteed. Second, being able to choose where to deploy the API is advantageous as we can plan ahead on how to maximize the efficiency of the network. Finally, automation is key to maintaining the security and performance of our API.
+
 ## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
 
@@ -90,7 +92,9 @@ To monitor web traffic and handle high traffic surge, a network control manager 
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | SolarWinds NPM              | - Automatic detection of network devices and can be deployed within an hour - Highly customizable and simplified user interface - Easy-to-use performance dashboard - Real-time network and netflow monitoring for components and devices                                      | 30-day free trial, $1995/year (subscription)                                        |
 | Datadog NPM                 | - Specially designed for hybrid cloud environments - Can be extended through multiple APIs - Available on different platforms - Customizable interface                                                                                                                         | Free (up to five hosts), Pro($15/host, per month), Enterprise ($23/host, per month) |
-| PRTG Network Monitor        | - Advanced infrastructure management - All data (devices, systems, traffic, etc) can be easily displayed in a summarized hierarchical view - Can monitor IT infrastructure using technology (e.g. HTTP requests, REST APIs, SQL, etc) - Can monitor devices using a mobile app | Flexible pricing plan                                                               |
+| PRTG Network Monitor        | - Advanced infrastructure management - All data (devices, systems, traffic, etc) can be easily displayed in a summarized hierarchical view - Can monitor IT infrastructure using technology (e.g. HTTP requests, REST APIs, SQL, etc) - Can monitor devices using a mobile app | Flexible pricing plan    
+
+As with the API Gateway, all the products mentioned here have monthly subscriptions to have continuous access to their features. Having said that, Datadog provides a gateway to their services by offering a free subscription. Also, a customizable interface and extensive API integration allows us to change the NPM to our needs.
 
 ## IP Address Plan
 
