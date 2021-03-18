@@ -33,7 +33,7 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 
 ### Modélisation du schéma réseau PRATIQUE :  
 
-![alt tag]https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)
 
 
 
