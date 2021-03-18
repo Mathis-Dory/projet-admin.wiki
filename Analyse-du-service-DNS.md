@@ -31,9 +31,9 @@ C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce servic
 
 > Explication de certains termes émis dans le tableau :
 <details>
- <summary>Linux, Windows et Mac-OS</summary>
- Linux, Windows et Mac-OS sont tous les trois des systèmes d'exploitation.  
-Lorsque la case est _'OUI'_, cela veut dire que le type de serveur DNS correspondant prend en charge le système d'exploitation. Par exemple, _BIND9_ est disponible sur les trois systèmes d'exploitation.
+ <summary>**Linux, Windows et Mac-OS**</summary>
+ Linux, Windows et Mac-OS sont tous les trois des systèmes d'exploitation.    
+ Lorsque la case est 'OUI', cela veut dire que le type de serveur DNS correspondant prend en charge le système d'exploitation. Par exemple, _BIND9_ est disponible sur les trois systèmes d'exploitation.
 </details>
 
 |   | Linux | Windows | Mac-OS | Authoritative  | Récursive  | Secondaire | DNSSEC | TSIG | IPv6 | Gratuit |
