@@ -102,8 +102,6 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 
 ## Eléments de configuration  
 
-Pour installer les différents serveurs BIND, voici les étapes qu'il faudra suivre :
-
 - [ ] Installer BIND9 via la commande `apt-get install bind9`
 - [ ] Créer un container *Docker* afin d'héberger le service DNS
 
