@@ -55,7 +55,15 @@ Protecting the company and its employees is important, so having an IDAM (Identi
 
 The software we will be using is Oracle's Identity Management. Oracle is an industry-leading company, with its products used universally across all operating systems. Also, its features can be integrated with Oracle's other products, allowing for easy customization. Finally, its software is readily available, unlike other cloud-based technologies who require consultation; there are downsides to this - mainly requiring autonomous setup and configuration. However, this may be better than paying a subscription for a cloud-based service.
 
+### Installation
+- [ ] Ensure you have your database set up.
 - [ ] [Download](https://www.oracle.com/middleware/technologies/identity-management/downloads.html) the software.
+
+## API Gateway
+
+[{Mulesoft AnyPoint Platform}](https://www.mulesoft.com/platform/enterprise-integration)
+
+**Comparison**
 
 ## Network Traffic Control
 To monitor web traffic and handle high traffic surge, a network control manager must be installed.
