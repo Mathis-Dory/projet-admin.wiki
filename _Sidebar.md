@@ -15,7 +15,7 @@
 # MAIL
 
 ***
-* [Anaylyse Mail](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail)
+* [Analyse Mail](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail)
 
 
 # VOIP
