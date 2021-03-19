@@ -1,5 +1,5 @@
 Responsable : Eliott Lepage
-### Modélisation du schéma réseau LOGIQUE:
+### Schéma réseau LOGIQUE:
 
 ![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_logique.png)  
 
@@ -31,7 +31,7 @@ C'est la zone isolée du réseau interne par un firewall. Ce sous-réseau contie
 Cette zone est divisée en plusieurs sous-réseaux représentant les différentes parties "physiques" de l'entreprise.
 On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin le secrétariat.
 
-### Modélisation du schéma réseau PRATIQUE :  
+### Schéma réseau PRATIQUE :  
 
 ![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)  
 
