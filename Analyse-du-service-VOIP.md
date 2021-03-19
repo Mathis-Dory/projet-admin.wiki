@@ -11,7 +11,7 @@ Premièrement, les clients pourront contacter le bureau de la secrétaire à l'a
 
 Finalement, les employés doivent tous posséder leur propre boîte vocale.
 
-Attention au fait que WoodyToys est sur le point de racheter une entreprise concurrente. Il faut donc que les 2 réseaux téléphoniques soit accesibles en minimisant les changements dans le plan d'adressage.
+Attention au fait que WoodyToys est sur le point de racheter une entreprise concurrente. Il faut donc que les 2 réseaux téléphoniques soient accesibles en minimisant les changements dans le plan d'adressage.
 
 Il est également demandé de prévoir un système pour la visio-conférence et un système de passerelles SIP vers la téléphonie classique.
 
