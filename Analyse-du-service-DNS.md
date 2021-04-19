@@ -3,10 +3,9 @@ Responsable : Eliott Lepage
 # Besoins techniques
 Les demandes fonctionnelles du client sont les suivantes :
 - Premièrement, il souhaite que les employés de l'entreprise aient un accès à l'extérieur du réseau.
-- De plus, le client souhaite implémenter un sous-domaine "ephec-ti.be" afin de permettre l'installation de deux sites WEB (B2B.woodytoys.be et www.woodytoys.be) et également d'un ERP WEB.
+- De plus, le client souhaite implémenter un sous-domaine "ephec-ti.be" afin de permettre l'installation de deux sites WEB (B2B.woodytoys.be et www.woodytoys.be).
   * Un portail WEB public présentant les produits (www.woodytoys.be)
   * Un site de vente en ligne réservé aux revendeurs (b2b.woodytoys.be)
-- L'ERP-WEB sera uniquement accessible en interne (se référé au schéma réseau : )
 
 > _**Conclusion :**_  
 
@@ -14,8 +13,6 @@ C'est pourquoi, l'implémentation d'un service DNS externe est requis. Ce servic
 
 - Implémentation d'un **SOA (Start of Authority) externe**
   * Le SOA fait autorité sur sa zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour une zone donnée. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.  
-- Mise en place d'un **résolveur**
-- Mise en place de l'outil web : **ERP-WEB**
 
 
 # Identification et comparaison des solutions possibles
@@ -141,16 +138,6 @@ Pour conclure, ce projet *d'Administration Systèmes* fait partie du cadre scola
 
 - [ ] Le Named Server répond uniquement aux serveurs de sa zone !
 ***
-
-> _**Pour le serveur résolveur DNS externe:**_  
-
-- [ ] Aller au répertoire `/etc/bind/`
-- [ ] Editer le fichier named.conf avec nano ou vi
-- [ ] Pour la directive `allow-recursion` : étendre vers les machines externes et Internet
-- [ ] Pour la directive `listen-on` : configurer celle-ci afin que cela écoute sur toutes les interfaces
-- [ ] Création des fichiers de zones
-- [ ] Lancer le serveur avec la commande `named -g`
-- [ ] Tester le résolveur depuis le SOA externe avec la commande `dig @<IP bind> www.google.com`
 
 ***
 
