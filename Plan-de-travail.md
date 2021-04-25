@@ -26,3 +26,5 @@ Ce qui doit être réalisé et validé par le professeur :
 - Documentation service interne _(3 *)_
 - Sécurisation Mail _(3 *)_
 
+> _**Semaine du 10 avril 2021 :**_ 
+- Finir de réaliser ce qui n'a pas pu être terminé 
