@@ -20,7 +20,7 @@ Ce qui a déjà été réalisé et approuvé par le professeur :
 
 ------------------------------------------------------------------------------ 
 
-> Semaine du 03 avril 2021 :**_
+> _**Semaine du 03 avril 2021 :**_
 - Documentation service interne _(3 *)_
 - Sécurisation Mail _(3 *)_
 
