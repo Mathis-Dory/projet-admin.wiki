@@ -3,8 +3,9 @@
 ## Plan de travail : Eliott Lepage  
 
 Ce qui a déjà été réalisé et approuvé par le professeur : 
-* Analyse DNS _(2 *)_
+* Analyse DNS _(2 *)_  
 
+----------------------------------------------------------------------------
 Ce qui doit être réalisé et validé par le professeur : 
 > _**Semaine du 19 avril 2021 :**_
 - Réalisation du plan de travail jusqu'à la fin de l'année
