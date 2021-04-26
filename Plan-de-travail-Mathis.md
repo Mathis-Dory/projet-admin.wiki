@@ -29,9 +29,9 @@ Total en advanced: 4* sur 25* = 16 %
 | Semaine du 26/4 - 30/4 | Semaine du 3/5 - 7/5 | Semaine du 10/5 - 14/5 |
 | ------------- | ------------- | ------------- |
 | Evaluations |	Evaluations |	Evaluations |
-Documentation web, Maitriser les aspects théoriques | Sécurisation web, Sécurisation services internes | Documentation prototype, Config VOIP |
+Documentation web, Maitriser aspects théoriques | Sécurisation web, Sécurisation services internes,  Maitriser les aspects théoriques  | Documentation prototype, Config VOIP |
 | Entrevues | Entrevues 	Entrevues
-Démonstration DNS publique, Démonstration sécurisation services internes, Maitriser aspects théoriques | Démonstration sécurisation web, Maitriser aspects théoriques| Démonstration VOIP |		
+Démonstration DNS publique | Démonstration sécurisation web , Démonstration sécurisation services internes| Démonstration VOIP |		
 | Objectif 28% | Objectif 60% | Objectif 100% |
 
 # Conclusion 
