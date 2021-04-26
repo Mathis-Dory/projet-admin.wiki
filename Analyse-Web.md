@@ -30,10 +30,10 @@ C. Microsoft IIS - Microsoft's dedicated web server
 | IIS        |  Request-processing approach, listening for HTTP requests before creating worker processes to handle the request | Faster than Apache, consumes less CPU and handles more requests per second (note: this works best on Windows) | Windows-only system | Customizable because of Microsoft's .NET framework and ASPX, but limited in its scope | Prone to security risks due to its operating system's popularity | Microsoft Tech Support, Stack Overflow, etc.                           |
 
 ## Solution
-With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use a combination of both Apache and NGINX services. NGINX will sit in front of Apache as a reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, Apache will receive proxy requests from NGINX and will return the rendered page for NGINX to send to the client.
+With all the possible solutions presented, the best one would depend on the platform being used and the main services to be implemented. In this case, we will use only services provided by NGINX. NGINX will act as both the main server and as its reverse proxy, allowing it handle all client requests and also taking advantage of its high processing speed and ability to manage multiple connections. For static content, the files are served directly at client end. While for dynamic end, NGINX will both process requests and return the rendered page to the client.
 
-### Why Apache?
-Apache is the most popular and widely-used web server available today. It is fast and highly flexible using a process-driven approach. There is massive technical support within the online community due to its popularity and its ubiquity on all operating systems and platforms. It is highly customizable through the use of dynamic modules. Finally, it has numerous security features. 
+### Why NGINX?
+NGINX uses an event-driven approach instead of a process-driven approach, which will help communicate data faster between the company and the clients. It also serves static resources to the client without using PHP. It supports almost all variations of Unix OS and Windows, and it has better security due to its smaller codebase.
 
 ***
 
@@ -52,8 +52,7 @@ Before installing all the required software, it is necessary to have these alrea
 - [ ] Ensure that the DNS service is functional.
 - [ ] Create HTML, CSS, and Javascript files for both static and dynamic sites.
 - [ ] Create a database for your dynamic websites.
-- [ ] Download Apache as your main web server.
-- [ ] Download NGINX to act as your reverse proxy.
+- [ ] Download NGINX to act as your main server and reverse proxy.
 - [ ] Attribute your index page to www.woodytoys.be.
 - [ ] Attribute your merchandise page to b2b.woodytoys.be.
 - [ ] Verify that both your static and dynamic pages can be viewed from the company network and from the internet.
