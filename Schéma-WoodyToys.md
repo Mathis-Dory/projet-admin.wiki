@@ -1,7 +1,7 @@
 Responsable : Eliott Lepage
 ### Schéma réseau LOGIQUE:
 
-![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Version_finale.png)  
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_v3.png)  
 
 L'image ci-dessus représente le schéma réseau de l'entreprise WoodyToys qui comprend trois zones bien distinctes :  
 - Zone Interne (en bleu).  
