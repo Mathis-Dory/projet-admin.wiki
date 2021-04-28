@@ -55,13 +55,13 @@ Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
 Dernière précision, nous utilisons les containers _**Docker**_ afin d'implémenter nos différents services.  
 
 
-### Configuration transposable :**_
+## Configuration transposable :**_
 
 Les configurations apportées lors de ce projet seront facilement transposable vers une quelconque réelle entreprise. Cette transposabilité exige tout de même quelques précautions à prendre au niveau des configurations et de la structure des fichiers. Il y aura surement des problèmes lors de celle-ci car nous restons tout de même des étudiants et non des professionnels. Nous travaillons uniquement avec des containers Docker et des VPS mais lorsque cette transposabilité va se faire sur du vrai matériel, il est vrai qu'il y aura certains problèmes qui vont survenir.
 
 Pour conclure, il serait tout à fait possible de transposer les fichiers de configurations vers une entreprise quelconque. Ceux-ci sont accessible sur notre repository GitHub. Chaque service fait référence à un fichier bien spécifique, cela facilite donc la compréhension des différents fichiers de configuration. Lien vers celui-ci : https://github.com/Mathis-Dory/projet-admin
 
-> _**Sources :**_
+## Sources :
 
 - https://www.deltasight.fr/resolveur-dns-prive-grace-a-bind9/
 - https://blog.varonis.fr/dns-kezako/#:~:text=R%C3%A9solveur%20DNS%20r%C3%A9cursif%20%3A%20un%20r%C3%A9solveur,le%20r%C3%A9sultat%20de%20la%20requ%C3%AAte.&text=Le%20serveur%20de%20noms%20faisant%20autorit%C3%A9%20est%20l'autorit%C3%A9%20finale,les%20noms%20et%20adresses%20IP.
