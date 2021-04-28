@@ -55,7 +55,7 @@ Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
 Dernière précision, nous utilisons les containers _**Docker**_ afin d'implémenter nos différents services.  
 
 
-## Configuration transposable :**_
+## Configuration transposable :
 
 Les configurations apportées lors de ce projet seront facilement transposable vers une quelconque réelle entreprise. Cette transposabilité exige tout de même quelques précautions à prendre au niveau des configurations et de la structure des fichiers. Il y aura surement des problèmes lors de celle-ci car nous restons tout de même des étudiants et non des professionnels. Nous travaillons uniquement avec des containers Docker et des VPS mais lorsque cette transposabilité va se faire sur du vrai matériel, il est vrai qu'il y aura certains problèmes qui vont survenir.
 
