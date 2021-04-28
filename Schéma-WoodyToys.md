@@ -55,11 +55,11 @@ Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
 Dernière précision, nous utilisons les containers _**Docker**_ afin d'implémenter nos différents services.  
 
 
-> _**Configuration transposable :**_
+### Configuration transposable :**_
 
 Les configurations apportées lors de ce projet seront facilement transposable vers une quelconque réelle entreprise. Cette transposabilité exige tout de même quelques précautions à prendre au niveau des configurations et de la structure des fichiers. Il y aura surement des problèmes lors de celle-ci car nous restons tout de même des étudiants et non des professionnels. Nous travaillons uniquement avec des containers Docker et des VPS mais lorsque cette transposabilité va se faire sur du vrai matériel, il est vrai qu'il y aura certains problèmes qui vont survenir.
 
-Pour conclure, il serait tout à fait possible de transposer les fichiers de configurations vers une entreprise quelconque. Ceux-ci sont accessible sur notre repository GitHub. Chaque service fait référence à un fichier bien spécifique, cela facilite donc la compréhension des différents fichiers de configuration. Lien vers celui-ci : 
+Pour conclure, il serait tout à fait possible de transposer les fichiers de configurations vers une entreprise quelconque. Ceux-ci sont accessible sur notre repository GitHub. Chaque service fait référence à un fichier bien spécifique, cela facilite donc la compréhension des différents fichiers de configuration. Lien vers celui-ci : https://github.com/Mathis-Dory/projet-admin
 
 > _**Sources :**_
 
