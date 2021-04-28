@@ -36,15 +36,18 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 ![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_pratique_v3.png)  
 
 L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyToys.
-Nous pouvons remarquer que les différents services sont répartis sur les trois VPS.  
+Nous pouvons remarquer que les différents services sont répartis sur trois VPS.  
 Nous distinguons deux zones principales, l'Intranet qui comprend tous les services internes au réseau.
 En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents.  
 
 > _**Récapitulatif :**_   
 
- - Le VPS de Eliott se charge du VoIP et des deux serveurs WEB (www.woodytoys.be et B2B.woodytoys.be).
- - Le VPS de Gabrielle se charge du serveur Mail et du SOA externe du réseau.
- - Le VPS de Mathis se charge des services internes au réseau de l'entreprise. 
+ - Le VPS de Gabrielle se charge de la zone DMZ. Cette zone est isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet et depuis la zone interne du réseau. C'est pourquoi on a décidé d'inclure le serveur Mail et le SOA externe dans ce VPS.
+ - Le VPS de Mathis se charge des services internes au réseau de l'entreprise. Cette zone est qualifiée de zone "sécurisée". On peut y retrouver différents services (SOA interne, résolveur DNS, l'ERP WEB et enfin la base de données) ainsi que les VLAN des différents postes utilisateurs. 
+ - Le VPS de Eliott se retrouve dans la zone DMZ (Demilitarized Zone). Il contient trois services : le VoIP et les deux serveurs WEB (www.woodytoys.be et B2B.woodytoys.be). Comme mentionné précédemment, cette zone est dédiée à isoler les machines étant susceptibles d'être accédées depuis Internet.
+
+Les ports exposés par les VPS sont indiqués sur le schéma ci-dessus.
+
 
 > _**Sécurité :**_
 Chaque VPS est sécurisé avec Fail2Ban et UFW (Uncomplicated Firewall).
