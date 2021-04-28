@@ -33,7 +33,7 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 
 ### Schéma réseau PRATIQUE :  
 
-![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_r%C3%A9seau_pratique.png)  
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Sch%C3%A9ma_pratique_v3.png)  
 
 L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyToys.
 Nous pouvons remarquer que les différents services sont répartis sur les trois VPS.  
