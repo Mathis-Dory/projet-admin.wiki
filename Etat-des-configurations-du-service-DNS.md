@@ -46,3 +46,9 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 
 # Organisation des fichiers
  Les fichiers de configurations se trouvent dans le répertoire `/etc/bind`.
+
+- Fichier `named.conf.options` contient la configuration générale du service bind9. 
+- Fichier `named.conf.local` contient l'enregistrement de la zone l1-2.ephec-ti.be.
+- Fichier `named.conf.default-zones` contient les enregistrements des zones par défaut comme localhost.
+- Fichier `db.l1-2.ephec-ti.be` contient les RR de la zone l1-2.ephec-ti.be.
+- Fichier `named.conf` permet d'include les fichiers ci-dessus.
