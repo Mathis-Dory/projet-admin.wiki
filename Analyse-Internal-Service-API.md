@@ -4,7 +4,7 @@ There are a few requirements needed to deploy a functioning internal API for the
 
 ![Network Plan](https://media.discordapp.net/attachments/807200387538747453/821009154617376829/unknown.png)
 
-Before starting on planning the IP addresses, the requirement was to create the company's internal network plan. Once that was established, we have to create an IP address plan to map out how the IP addresses will be distributed across the network. We are not required to handle IP address management, but only to set up the network. In this case, we can set up a DHCP service to handle all IP addresses.
+Before starting on planning the IP addresses, the requirement was to create the company's internal network plan. Once that was established, we have to create an IP address plan to map out how the IP addresses will be distributed across the network. We are not required to handle IP address management, but only to set up the network.
 
 ## Allowing access to internal and external services
 
@@ -26,15 +26,21 @@ Security is essential, especially for large companies who conduct business. It i
 ## Summary
 - DNS server (for DNS resolver and internal SOA)
 - Web server
-- DHCP (for IP address management)
 - Database server
+- IP Address Plan
 
 ## DNS Server
-Analysis of the web server can be found [here](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS).
+Analysis of the DNS server can be found [here](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS).
 
 As mentioned in the DNS analysis, we will use BIND9 as it is the most used DNS server on the web, and can be found on most operating systems today. Also, it has both DNSSEC (a DNS reinforcement protocol) and TSIG (transaction signature), and it allows the configuration of IPv6.
 
-## 
+## Web Server
+Analysis of the Web server can be found [here](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-Web).
+
+As mentioned in the Web analysis, we will use NGINX as it has a faster data transmission between server and client, and it is more secure due to its smaller code base.
+
+## Database server
+We will be using MySQL as it is the most popular database server on the internet. Its open-source code allows a wide range of support. It is ideal for both small and large applications. And it is fast, reliable and easy to use.
 
 ## IP Address Plan
 
@@ -65,3 +71,25 @@ As the public IP address for the network has already been set, we will only conc
 | Commercial | 192.168.3.0 |
 | Accounting | 192.168.4.0 |
 | Secretary  | 192.168.5.0 |
+
+# Installation
+
+## DNS Server
+- [ ] Install BIND9
+
+### DNS Resolver
+- [ ] Configure files for DNS Resolver
+- [ ] Configure named.conf.options file for DNS Resolver
+- [ ] Create resolver with a corresponding Dockerfile
+
+### Internal SOA
+- [ ] Configure files for Internal SOA
+- [ ] Create necessary configuration files
+- [ ] Create a "zoning" file for Internal SOA Zone
+- [ ] Create a reverse zoning file for Internal SOA Zone
+- [ ] Make sure that the internal zone cannot be accessed from the outside
+- [ ] Create Internal SOA with a corresponding Dockerfile
+
+## MySQL
+- [ ] Install MySQL
+- [ ] Configure main database for the server
