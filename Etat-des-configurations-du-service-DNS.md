@@ -52,3 +52,14 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 - Fichier `named.conf.default-zones` contient les enregistrements des zones par défaut comme localhost.
 - Fichier `db.l1-2.ephec-ti.be` contient les RR de la zone l1-2.ephec-ti.be.
 - Fichier `named.conf` permet d'include les fichiers ci-dessus.
+
+
+# Checklist de validation
+
+- Ouvrir un terminal sur le VPS responsable du service DNS.
+- Tapez `docker container ls -all` afin de voir si le container est `running`.
+   + Si le status est `exited`, il faut démarrer le container avec `docker start`. En cas de problèmes tapez `docker logs` et vérifiez les logs. 
+- Si le container est `running` tapez `docker ps` et vérifiez que la commande `/usr/bin/named -g` soit en status `up` et écoute sur le port 53 de TCP et UDP.
+   + Si ce n'est pas le cas, assurez vous d'avoir correctement configurer le service, le dockerfile et d'avoir tapez la commande `docker run -tdp 53:53/udp -v config:/etc/bind <image>` lors de la création du container.
+
+- Ouvrir un terminal sur une autre machine.
