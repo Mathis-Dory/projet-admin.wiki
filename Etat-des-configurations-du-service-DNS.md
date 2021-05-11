@@ -61,5 +61,11 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
    + Si le status est `exited`, il faut démarrer le container avec `docker start`. En cas de problèmes tapez `docker logs` et vérifiez les logs. 
 - Si le container est `running` tapez `docker ps` et vérifiez que la commande `/usr/bin/named -g` soit en status `up` et écoute sur le port 53 de TCP et UDP.
    + Si ce n'est pas le cas, assurez vous d'avoir correctement configurer le service, le dockerfile et d'avoir tapez la commande `docker run -tdp 53:53/udp -v config:/etc/bind <image>` lors de la création du container.
-
 - Ouvrir un terminal sur une autre machine.
+- Installer dig avec `apt-get install dnsutils`.
+- Tapez `dig @135.125.101.213 -t SOA l1-2.ephec-ti.be` afin de vérifier le SOA et regardez si le champ `ANSWER` est à 1 dans la réponse.
+- Répétez l'opération pour le NS avec  `dig @135.125.101.213 -t NS l1-2.ephec-ti.be`.
+- Répétez l'opération pour le serveur web avec `dig @135.125.101.213  www.l1-2.ephec-ti.be`. Pour les serveurs b2b et intranet, le champ `ANSWER` doit être à 2 car il s'agit de CNAME de www lorsque l'on tape `dig @135.125.101.213  intranet.l1-2.ephec-ti.be` et `dig @135.125.101.213  b2b.l1-2.ephec-ti.be`.
+- Testez le serveur mail avec `dig @135.125.101.213 -t MX l1-2.ephec-ti.be`.
+- Finalement testez le VOIP avec `dig @135.125.101.213  SRV _sip._udp.l1-2.ephec-ti.be`.
+- Si l'un des dig ne fonctionne pas, regardez les logs du container docker.
