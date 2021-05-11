@@ -68,4 +68,4 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 - Répétez l'opération pour le serveur web avec `dig @135.125.101.213  www.l1-2.ephec-ti.be`. Pour les serveurs b2b et intranet, le champ `ANSWER` doit être à 2 car il s'agit de CNAME de www lorsque l'on tape `dig @135.125.101.213  intranet.l1-2.ephec-ti.be` et `dig @135.125.101.213  b2b.l1-2.ephec-ti.be`.
 - Testez le serveur mail avec `dig @135.125.101.213 -t MX l1-2.ephec-ti.be`.
 - Finalement testez le VOIP avec `dig @135.125.101.213  SRV _sip._udp.l1-2.ephec-ti.be`.
-- Si l'un des dig ne fonctionne pas, regardez les logs du container docker.
+- Si l'un des dig ne fonctionne pas, regardez les logs du container docker et corriger les erreurs.
