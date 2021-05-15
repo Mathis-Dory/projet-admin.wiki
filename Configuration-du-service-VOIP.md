@@ -1,5 +1,5 @@
 # Etat de fonctionnement
-Toutes les fonctionnalités ont été configurées sur base du [to do](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS#eléments-de-configuration).
+Toutes les fonctionnalités ont été configurées sur base du [to do]https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP).
 
 ### Voici les fonctionnalités qui fonctionnent :
 
