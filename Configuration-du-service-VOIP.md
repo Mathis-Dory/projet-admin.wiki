@@ -1,71 +1,77 @@
 # Etat de fonctionnement
-Toutes les fonctionnalités ont été configurées sur base du [to do]https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP).
+Toutes les fonctionnalités ont été configurées sur base du [to do](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP#eléments-de-configuration).
 
 ### Voici les fonctionnalités qui fonctionnent :
 
+* Les appels vers le directeur sont bien renvoyés chez la secrétaire qui peut décider de transférer ou non.
+* Tout le monde possède une voicemail.
+* Tout les numéros sont joignables.
+* Lors d'un appel vers les comptables, nous sommes bien en file d'attende jusqu'à ce que un comptable réponde.
+
+### Etapes de configuration
 * Création d'un Dockerfile
      + Donner la version d'Ubuntu
-     + Installer bind9
-     + Définir le répertoire utilisé
-     + Définir un volume
-     + Copier les fichiers utilisés par bind9 dans le répertoire
-     + Lancer le service bind9
+     + Installer les dépendances
+     + Définir le répertoire actuel
+     + Installer Asterisk
+     + Copier les fichiers utilisés par Asterisk dans le répertoire
+     + Exposer les ports utilisés par le service ( RTP, SIP, IAX )
+     + Lancer Asterisk
 
-* Installation de bind9
-     + `RUN apt-get update`
-     + `RUN apt-get install -y bind9`
-     + `RUN apt-get install -y bind9utils`
-* Modification du fichier named.conf.options
-     + `dnssec-validation auto;`
-     + `auth-nxdomain no;`
-     + `allow-query {any; };`
-     + `allow-recursion {none; };`
-     + `listen-on {any; };`
-     + `listen-on-v6 { any; };`
-     + `recursion no;`
-* Création du fichier db.l1-2.ephec-ti.be
-     + Ajout du NS `ns	IN	A	135.125.101.213`
-     + Ajout du serveur mail `mail	IN	A	135.125.101.213`
-     + Ajout du serveur web `wwww	IN	A	135.125.101.244`
-     + Ajout du serveur VOIP `sip	IN	A	135.125.101.244`
-* Modification du fichier named.conf.local
-     + Ajout de la zone `zone "l1-2.ephec-ti.be`
-* Implémentation sur le VPS
-     + Sur la machine locale
-          - `docker build -t dns .`
-          - `docker tag dns mathisdory/projet-admin-2:dns`
-          - Push l'image sur DockerHub
-     + Sur le VPS
-          - `docker pull mathisdory/projet-admin-2:dns`
-          - `docker run -tdp 53:53 -v config:/etc/bind <image>`
+* Installation de Asterisk
+     + `RUN cd /usr/src/asterisk`
+     + `RUN wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz`
+     + `RUN tar -xvzf asterisk-16-current.tar.gz`
+     + `RUN cd asterisk-16.18.0 && ./configure --with-jansson-bundled && make && make install && make samples && make config`
 
+* Modification du fichier `sip.conf` pour la configuration réseau et générale. Parmi les réglages les plus importants, on peut retrouver les suivants:
+     + On définit la langue sur français `language=fr`.
+     + On autorise les appels externes `allowguest=yes`.
+     + On identifie l'ip du serveur `localnet=135.125.101.244`.
+     + On définit le port SIP `bindport = 5060`.
+     + On autorise la vidéo `videosupport=yes`.
+     + On définit les codecs utilisés `allow=alaw` pour l'Europe et `allow=ulaw` pour l'Amérique.
 
-### Ne fonctionnent pas :
+* Modification du fichier `users.conf` pour la création des utilisateurs.
+     + Création d'une template qui s'appliquera à tout les utilisateurs. La template est signalée par un `!`.
+     + Création des utilisateurs sur base de leur numéro SIP voir [Dialplan](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP#plan-de-numérotation).
+     + On attribue un nom, un username, un mot de passe, une mailbox et un contexte aux utilisateurs.
 
-* Compatibilité IPV6
+* Modification du fichier `extensions.conf` pour créer les autorisations.
+     + On définit le contexte pour définir les personnes pouvant communiquer ensemble.
+     + On définit les extensions pour que lorsque l'on tape un numéro, on soit redirigé.
+     + On définit un ordre de priorité dans les actions ( Dial, Voicemail, Hangup ).
+     + On définit qui a le droit d'appeler qui.
 
-# Organisation des fichiers
- Les fichiers de configurations se trouvent dans le répertoire `/etc/bind`.
+* Modification du fichier `voicemail.conf`.
+     + Définir les paramètres généraux de la voicemail.
+     + On attribue chaque voicemail à un numéro SIP, un mot de passe, un utilisateur et une adresse mail.
 
-- Fichier `named.conf.options` contient la configuration générale du service bind9. 
-- Fichier `named.conf.local` contient l'enregistrement de la zone l1-2.ephec-ti.be.
-- Fichier `named.conf.default-zones` contient les enregistrements des zones par défaut comme localhost.
-- Fichier `db.l1-2.ephec-ti.be` contient les RR de la zone l1-2.ephec-ti.be.
-- Fichier `named.conf` permet d'include les fichiers ci-dessus.
+* Modification du fichier `logger.conf` pour gérer les paramètres des logs.
+     + On change le format des dates `dateformat=%F %T`.
+     + On définit quels logs ont veut afficher.
+     
+* Modification du fichier `rtp.conf`.
+     + On définit le premier port RTP et le dernier port RTP avec un step de 10.
 
+* Modification du fichier `features.conf` pour permettre le transfert.
+     + #1 pour rediriger un appel
+     + *2 pour se rediriger
 
-# Checklist de validation
+* Modification du fichier `queues.conf` pour permettre de créer une file d'attende pour les comptables.
+     + On définit une stratégie d'appel.
+     + On modifie quelques paramètres généraux.
+     + On définit les numéros pour lesquels on veut créer une file.
 
-- Ouvrir un terminal sur le VPS responsable du service DNS.
-- Tapez `docker container ls -all` afin de voir si le container est `running`.
-   + Si le status est `exited`, il faut démarrer le container avec `docker start`. En cas de problèmes tapez `docker logs` et vérifiez les logs. 
-- Si le container est `running` tapez `docker ps` et vérifiez que la commande `/usr/bin/named -g` soit en status `up` et écoute sur le port 53 de TCP et UDP.
-   + Si ce n'est pas le cas, assurez vous d'avoir correctement configurer le service, le dockerfile et d'avoir tapez la commande `docker run -tdp 53:53/udp -v config:/etc/bind <image>` lors de la création du container.
-- Ouvrir un terminal sur une autre machine.
-- Installer dig avec `apt-get install dnsutils`.
-- Tapez `dig @135.125.101.213 -t SOA l1-2.ephec-ti.be` afin de vérifier le SOA et regardez si le champ `ANSWER` est à 1 dans la réponse.
-- Répétez l'opération pour le NS avec  `dig @135.125.101.213 -t NS l1-2.ephec-ti.be`.
-- Répétez l'opération pour le serveur web avec `dig @135.125.101.213  www.l1-2.ephec-ti.be`. Pour les serveurs b2b et intranet, le champ `ANSWER` doit être à 2 car il s'agit de CNAME de www lorsque l'on tape `dig @135.125.101.213  intranet.l1-2.ephec-ti.be` et `dig @135.125.101.213  b2b.l1-2.ephec-ti.be`.
-- Testez le serveur mail avec `dig @135.125.101.213 -t MX l1-2.ephec-ti.be`.
-- Finalement testez le VOIP avec `dig @135.125.101.213  SRV _sip._udp.l1-2.ephec-ti.be`.
-- Si l'un des dig ne fonctionne pas, regardez les logs du container docker et corrigez les erreurs.
+### Organisation des fichiers
+ Les fichiers de configurations se trouvent dans le répertoire `/etc/asterisk`.
+
+- Fichier `sip.conf` contient les paramètres réseaux et quelques paramètres généraux.
+- Fichier `users.conf` contient la liste des utilisateurs avec leurs numéros.
+- Fichier `extensions.conf` contient les permissions d'appels.
+- Fichier `rtp.conf` contient la configuration pour le protocole RTP.
+- Fichier `features.conf` contient la configuration des transferts d'appels.
+- Fichier `queues.conf` contient la configuration des files d'attendes pour certains numéros.
+- Fichier `voicemail.conf` contient la configurations et paramètres des voicemail.
+- Fichier `logger.conf` contient les paramètres des logs.
+
