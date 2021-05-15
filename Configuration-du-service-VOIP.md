@@ -6,7 +6,13 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 * Les appels vers le directeur sont bien renvoyés chez la secrétaire qui peut décider de transférer ou non.
 * Tout le monde possède une voicemail.
 * Tout les numéros sont joignables.
-* Lors d'un appel vers les comptables, nous sommes bien en file d'attende jusqu'à ce que un comptable réponde.
+* Lors d'un appel vers les comptables, on nous place en file d'attende et on fait sonner les 2 bureaux.
+* Les appels vers l'extérieur fonctionnent.
+* Les appels depuis l'extérieur renvoient chez la secrétaire.
+
+### Voici les fonctionnalités qui ne fonctionnent pas :
+
+* Lorsque l'on appel les comptables, si c'est le bureau 2 qui décroche, la voix ne passe pas.
 
 ### Etapes de configuration
 * Création d'un Dockerfile
