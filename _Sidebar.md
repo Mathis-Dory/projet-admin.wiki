@@ -28,6 +28,7 @@
 
 ***
 * [Analyse VOIP](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP)
+* [Configuration VOIP](https://github.com/Mathis-Dory/projet-admin/wiki/Configuration-du-service-VOIP)
 
 # SERVICES INTERNES
 * [Analyse Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-Internal-Service-API)
