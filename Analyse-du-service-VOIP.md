@@ -64,7 +64,7 @@ Le plan ci-dessous devra être mis en place afin d'identifier les différents d�
 | Commercial en exterieur | 320 |
 | Hangar | 410 |
 | Atelier | 420 |
-| Boite vocal | 500 |
+| Boite vocal | X99 |
 
 
 Configuration d'Asterisk en français: https://doc.ubuntu-fr.org/asterisk
