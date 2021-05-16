@@ -11,7 +11,7 @@
 * [Analyse DNS](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS)
 * [Configuration DNS](https://github.com/Mathis-Dory/projet-admin/wiki/Etat-des-configurations-du-service-DNS)
 * [Documentation DNS](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-du-service-DNS)
-* [Sécurisation DNS](https://github.com/Mathis-Dory/projet-admin/wiki/S%C3%A9curisation-du-service-DNS7)
+* [Sécurisation DNS](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-DNS)
 
 # WEB
 
