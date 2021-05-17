@@ -133,7 +133,7 @@ EXPOSE 19000-19090/udp`.
             - '4569:4569/udp'
             - '19000-19090:19000-19090/udp'`.
      + Le docker-compose peut être retrouvé [ici](https://github.com/Mathis-Dory/projet-admin/blob/main/VOIP/docker-compose.yml).
-* Une fois ces étapes faites, nous devons envoyer nos fichiers sur le VPS soit via le dockerhub (voir l'utilisation simple de Docker [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Etat-des-configurations-du-service-DNS#utilisation-simple-de-docker) ou alors via un transfert sftp.
+* Une fois ces étapes faites, nous devons envoyer nos fichiers sur le VPS soit via le dockerhub (voir l'utilisation simple de Docker [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Etat-des-configurations-du-service-DNS#utilisation-simple-de-docker) ) ou alors via un transfert sftp.
 * Une fois les fichiers sur le VPS, nous n'avons plus besoin de faire un `docker run`. Il suffit simplement de taper la commande `docker-compose build`. Attention à être dans le répertoire du docker-compose.
 * Une fois cela fait, il suffit de taper `docker-compose up` pour lancer le container ( un -d peut être ajouté pour le lancer en deamon ) ou `docker-compose down` pour l'arrêter.
 
