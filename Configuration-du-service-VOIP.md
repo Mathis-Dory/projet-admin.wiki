@@ -12,7 +12,7 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 
 ### Voici les fonctionnalités qui ne fonctionnent pas :
 
-* Lorsque l'on appel les comptables, si c'est le bureau 2 qui décroche, la voix ne passe pas.
+* Un rappel vers l'historique est impossible, il faut retaper manuellement l'adresse.
 
 ### Etapes de configuration
 * Création d'un Dockerfile
