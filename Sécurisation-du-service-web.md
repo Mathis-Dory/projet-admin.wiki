@@ -37,7 +37,7 @@ Sur base du top 10 OWASP qui est disponible [ici](https://owasp.org/www-project-
 | Solution | Faille | Explications |
 | --- | --- | --- |
 | Surveillance des logs et maintenance du serveur | A9, A10 | Tenir à jour son serveur est le meilleur moyen de prévenir des fails et de minimiser les risques |
-| EASPI | A1, A2, A4, A7 | API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes en protégeant par exemple les formulaires des injections |
+|ESAPI | A1, A2, A4, A7 | API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes en protégeant par exemple les formulaires des injections |
 | ModSecurity | La plupart des fails du top 10 OWASP | Est un WAF ( Web Application Firewall) qui permet de protéger un serveur Apache/Ngnix de nombreuses attaques reprises dans le top 10 OWASP |
 | Fail2Ban | A2, A6 | Fail2Ban permet de d'analyser les logs et en cas de flood de bloquer une adresse IP. Il protège donc des attaques de type force brut |
 | Certbot | A2, A3, A6, A8 | Certbot est une entité de certification qui permet de chiffré les communications au seins du serveur afin de protéger les données sensibles |
