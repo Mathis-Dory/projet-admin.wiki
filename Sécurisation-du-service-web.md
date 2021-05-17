@@ -42,12 +42,12 @@ Sur base du top 10 OWASP qui est disponible [ici](https://owasp.org/www-project-
 | Fail2Ban | A2, A6 | Fail2Ban permet de d'analyser les logs et en cas de flood de bloquer une adresse IP. Il protège donc des attaques de type force brut |
 | Certbot | A2, A3, A6, A8 | Certbot est une entité de certification qui permet de chiffré les communications au seins du serveur afin de protéger les données sensibles |
 | Anti DDOS | A4, A8, A9 | Notre VPS est hébergé chez OVH qui propose par défaut une protection anti DDOS |
+| Protection des ports | A6 mais engendrer un accès vers d'autres failles | Il faut faire attention à ne pas exposer des ports sensibles car l'exploitation de ports non sécurisés peut entrainer une faille et ouvrir une porte au pirate vers un accès administrateur par exemple |
+| Sauvegarde de backups | Toutes les failles | Faire des backups est le meilleur moyen d'assurer une intégrité des données en cas de problèmes |
 
 ## Choix des contre-mesures et justification.
 
-| ESAPI | MODSECURITY | FAIL2BAN | OpenSSL | Faire des backups | Certbot |
-| --- | --- | --- | --- | --- | --- |
-|API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes | WAF permettant de filtrer les requêtes | Fail2Ban est un outil qui permet de sécuriser les connexions au serveur web | OpenSSL permet de chiffrer les données en transit sur le serveur est permet donc d'obtenir un certificat SSL pour HTTPS | Faire des backups est un bon moyen d'assurer l'intégrité des informations en cas de piratages informatiques| Permet la création d'un certificat HTTPS |
+
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
 Notre service web est en grande partie sécurisé par les contre-mesures mise en place voir le [tableau](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#choix-des-contre-mesures-et-justification) ci dessus. Cependant, en informatique rien n'est sécurisé à 100%. Il faut donc rester vigilant et surveiller les logs du serveur web afin de prévenir toute attaques ou tentatives d'attaques. 
