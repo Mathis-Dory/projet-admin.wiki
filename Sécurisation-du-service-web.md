@@ -44,10 +44,12 @@ Sur base du top 10 OWASP qui est disponible [ici](https://owasp.org/www-project-
 | Anti DDOS | A4, A8, A9 | Notre VPS est hébergé chez OVH qui propose par défaut une protection anti DDOS |
 | Protection des ports | A6 mais engendrer un accès vers d'autres failles | Il faut faire attention à ne pas exposer des ports sensibles car l'exploitation de ports non sécurisés peut entrainer une faille et ouvrir une porte au pirate vers un accès administrateur par exemple |
 | Sauvegarde de backups | Toutes les failles | Faire des backups est le meilleur moyen d'assurer une intégrité des données en cas de problèmes |
-
+| Verification des droits des utilisateurs | A5 | Il faut faire attention à ne pas accorder des droits trop puissants aux utilisateurs afin que ceux-ci ne les utilisent pas de manière malveillante |
+| UFW | A6 | Uncomplicated Firewall est un firewall permettant notamment de protéger les ports des serveurs |
 ## Choix des contre-mesures et justification.
 
+Dans le cadre du projet, nous allons utiliser Certbot pour le certificat HTTPS étant donné qu'il est gratuit et très simple d'utilisation. Le fait de crypter les échanges est une solution qui protège de la plupart des failles OWASP. De plus, nous allons mettre en place UFW afin de protéger les ports. Un fail2Ban est également une bonne option afin de vérifier les logs et protéger des attaques flood. Nous allons également configurer les permissions utilisateurs afin de nous assurer que les utilisateurs n'aient pas accès à des fichiers sensibles. En ce qui concerne les formulaires, nous allons aussi les sécuriser afin d'éviter les attaques de types injections. Pour cela, nous allons devoir modifier le code PHP en ajoutant des vérifications dans les formulaire.
 
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
-Notre service web est en grande partie sécurisé par les contre-mesures mise en place voir le [tableau](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#choix-des-contre-mesures-et-justification) ci dessus. Cependant, en informatique rien n'est sécurisé à 100%. Il faut donc rester vigilant et surveiller les logs du serveur web afin de prévenir toute attaques ou tentatives d'attaques. 
+Notre service web est protégé par la plupart des failles OWASP. Cependant, nous pourrions encore renforcer la sécurité en utilisant par exemple l'API ESAPI pour nous assurer que notre code est bien protégé des injections. Nous devrions également mettre en place un système de backups automatique et utiliser un WAF tel que ModSecurity pour maximiser la sécurité de notre service web. Nous nous trouvons le cadre d'un projet et il n'y aura donc plus de suite à notre serveur. Dans la réalité, nous devrions surveiller les logs et nous occuper de la maintenance afin de tenir nos applications à jour.
