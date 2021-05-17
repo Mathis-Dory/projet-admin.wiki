@@ -34,13 +34,14 @@ Sur base du top 10 OWASP qui est disponible [ici](https://owasp.org/www-project-
 
 ## Contre-mesures contrant les risques identifiés
 
-| Solution | Fail | Explications |
+| Solution | Faille | Explications |
 | --- | --- | --- |
 | Surveillance des logs et maintenance du serveur | A9, A10 | Tenir à jour son serveur est le meilleur moyen de prévenir des fails et de minimiser les risques |
 | EASPI | A1, A2, A4, A7 | API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes en protégeant par exemple les formulaires des injections |
-| ModSecurity | 
-
-Il faut également protéger les formulaires afin d'éviter les attaques de types injections. Il est également possible de forcer les utilisateurs à utiliser des mots de passe forts et imposer un délai de connexion dans le cas d'un trop gros nombre de tentatives échouées afin d'éviter des attaques force brut sur l'authentification. Il est également suggéré d'utiliser l'authentification à double facteur. Il faut également imposer un délai de validité aux jetons de connexions et éviter d'exposer les id de connexions dans les urls. Un certificat SSL/TLS permet également de chiffrer les données en transit et permet donc d'éviter d'exposer les données sensibles. Il faut également vérifier que les en-têtes HTTP proviennent de notre serveur et pas d'un autre endroit afin d'empêcher les attaques par détournement de cliques ou les failles XSS. L'utilisation d'un WAF (Web Application Firewall) peut également nettement améliorer la sécurité de notre serveur. Étant donné que notre serveur web se trouve sur un VPS OVH, nous possédons par défaut une couverture anti-DDOS fournie par OVH.
+| ModSecurity | La plupart des fails du top 10 OWASP | Est un WAF ( Web Application Firewall) qui permet de protéger un serveur Apache/Ngnix de nombreuses attaques reprises dans le top 10 OWASP |
+| Fail2Ban | A2, A6 | Fail2Ban permet de d'analyser les logs et en cas de flood de bloquer une adresse IP. Il protège donc des attaques de type force brut |
+| Certbot | A2, A3, A6, A8 | Certbot est une entité de certification qui permet de chiffré les communications au seins du serveur afin de protéger les données sensibles |
+| Anti DDOS | A4, A8, A9 | Notre VPS est hébergé chez OVH qui propose par défaut une protection anti DDOS |
 
 ## Choix des contre-mesures et justification.
 
