@@ -13,6 +13,7 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 ### Voici les fonctionnalités qui ne fonctionnent pas :
 
 * Un rappel vers l'historique est impossible, il faut retaper manuellement l'adresse.
+* Un push vers DockerHub est impossible et provoque une erreur lors de la commande `RUN cd asterisk-16.18.0` malgré que la version soit correcte.
 
 ### Etapes de configuration
 * Création d'un Dockerfile
