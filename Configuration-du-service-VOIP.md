@@ -1,4 +1,4 @@
-# Etat de fonctionnement
+# État de fonctionnement
 Toutes les fonctionnalités ont été configurées sur base du [to do](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-VOIP#eléments-de-configuration).
 
 ### Voici les fonctionnalités qui fonctionnent :
@@ -80,4 +80,60 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 - Fichier `queues.conf` contient la configuration des files d'attendes pour certains numéros.
 - Fichier `voicemail.conf` contient la configurations et paramètres des voicemail.
 - Fichier `logger.conf` contient les paramètres des logs.
+
+# Utilisation de docker-compose
+
+Pour la configuration du service VOIP, j'ai utilisé l'outil docker-compose dont voici la configuration:
+
+* Il faut tout d'abord crée un Dockerfile.
+     + Installation d'Ubuntu avec `FROM ubuntu:20.04`.
+     + Installation des dépendances pour le service Asterisk avec `RUN apt update && apt upgrade -y `, `RUN apt install iputils-ping -y `, `RUN apt install net-tools -y`, `RUN apt install dnsutils -y`, `RUN apt-get install wget -y`, `RUN apt install -y apt-utils \
+  build-essential \
+  wget \
+  openssl \
+  libxml2-dev \
+  libncurses5-dev \
+  uuid-dev \
+  sqlite3 \
+  libsqlite3-dev \
+  pkg-config \
+  libjansson-dev \
+  libedit-dev \
+  libssl-dev`.
+     + On se place dans le répertoire courant avec `WORKDIR /usr/src/asterisk`.
+     + On lance l'installation d'Asterisk avec `RUN cd /usr/src/asterisk
+RUN wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz
+RUN tar -xvzf asterisk-16-current.tar.gz
+RUN cd asterisk-16.18.0 && ./configure --with-jansson-bundled && make && make install && make samples && make config`.
+     + Une fois cela fait, il nous reste plus qu'a copier nos fichiers de configuration avec `COPY config/sip.conf /etc/asterisk
+COPY config/rtp.conf /etc/asterisk
+COPY config/users.conf /etc/asterisk
+COPY config/extensions.conf /etc/asterisk
+COPY config/voicemail.conf /etc/asterisk
+COPY config/features.conf /etc/asterisk
+COPY config/queues.conf /etc/asterisk
+COPY config/logger.conf /etc/asterisk`.
+     + Comme dans le Dockfile du DNS, nous devons à présent exposer les ports utilisés avec `EXPOSE 5060/tcp
+EXPOSE 5060/udp
+EXPOSE 4569/udp
+EXPOSE 4569/tcp
+EXPOSE 19000-19090/udp`.
+     + Finalement lancer Asterisk avec `CMD ["asterisk","-f"]`.
+     + Le Dockerfile peut être retrouvé [ici](https://github.com/Mathis-Dory/projet-admin/blob/main/VOIP/Dockerfile).
+* Une fois cela fait, nous devons crée un fichier docker-compose.yml.
+     + Ce fichier contient tout d'abord la version de docker-compose `version: '3.8'`.
+     + Nous devons ensuite lister les services que nous voulons lancer avec notre docker-compose, dans ce cas-ci VOIP. 
+`services:
+    voip:`.
+     + Nous demandons de build l'image avec `build: .`.
+     + Nous allons ensuite lui indiquer sur quels ports nous voulons lancer le container avec ` ports:
+            - '5060:5060/tcp'
+            - '4569:4569/tcp'
+            - '5060:5060/udp'
+            - '4569:4569/udp'
+            - '19000-19090:19000-19090/udp'`.
+     + Le docker-compose peut être retrouvé [ici](https://github.com/Mathis-Dory/projet-admin/blob/main/VOIP/docker-compose.yml).
+* Une fois ces étapes faites, nous devons envoyer nos fichiers sur le VPS soit via le dockerhub (voir l'utilisation simple de Docker [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Etat-des-configurations-du-service-DNS#utilisation-simple-de-docker) ou alors via un transfert sftp.
+* Une fois les fichiers sur le VPS, nous n'avons plus besoin de faire un `docker run`. Il suffit simplement de taper la commande `docker-compose build`. Attention à être dans le répertoire du docker-compose.
+* Une fois cela fait, il suffit de taper `docker-compose up` pour lancer le container ( un -d peut être ajouté pour le lancer en deamon ) ou `docker-compose down` pour l'arrêter.
 
