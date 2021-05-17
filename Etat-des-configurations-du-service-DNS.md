@@ -81,3 +81,12 @@ Le service DNS publique a été mis en place avec Docker. Voici les différentes
      + Il faut ensuite copier nos fichiers de configuration dans le repertoire courant avec l'instruction `COPY` suivi du chemin local de notre fichier suivi du chemin dans le répertoire courant de l'image Docker. Ce qui donne `COPY config/named.conf /etc/bind/named.conf`.
      + Nous exposons les ports utilisé par notre service, dans notre cas le port 53 avec `EXPOSE 53/tcp`, `EXPOSE 53/udp`.
      + Il reste ensuite à lancer le service bind9 avec `CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"].`
+* Une fois le Dockerfile crée, il faut maintenant construire l'image grâce à la commande `docker build -t dns .`. Attention à bien être dans le dossier du Dockerfile à ce moment là.
+* Grâce à la commande `docker images`, nous pouvons maintenant voir différentes informations par rapport à notre image.
+* Nous allons désormais push notre image sur DockerHub mais avant ça nous devons donner un tag à cette image.
+* La commande `docker tag dns mathisdory/projet-admin-2:dns` permet de renommer le tag de l'image avec le chemin vers notre repositorie sur DockerHub. mathisdory étant le propriétaire du repositorie, projet-admin-2 étant le nom du repositorie et :dns étant le nom que nous voulons donner au tag.
+* Nous pouvons désormais push l'image sur DockerHub avec la commande `docker push mathisdory/projet-admin-2:dns`.
+* Une fois cela fait, nous pouvons pull l'image sur notre VPS avec la commande `docker pull mathisdory/projet-admin-2:dns`.
+* Lorsque l'image est téléchargée, il faut maintenant lancer un container avec la commande `docker run -tdp 53:53/udp -v config:/etc/bind <image>` avec `<image>` étant l'id de l'image que nous avons récupéré avec `docker images`.
+* Il est possible de voir si le container est arrêté ou lancé avec `docker container ls --all`.
+* Pour stopper un container il suffit d'utiliser la commande `docker stop` suivi du nom du container et pour relancer un container il faut utiliser `docker start` toujours suivi du nom du container. 
