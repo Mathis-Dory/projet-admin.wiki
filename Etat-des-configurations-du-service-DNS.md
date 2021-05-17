@@ -89,4 +89,39 @@ Le service DNS publique a été mis en place avec Docker. Voici les différentes
 * Une fois cela fait, nous pouvons pull l'image sur notre VPS avec la commande `docker pull mathisdory/projet-admin-2:dns`.
 * Lorsque l'image est téléchargée, il faut maintenant lancer un container avec la commande `docker run -tdp 53:53/udp -v config:/etc/bind <image>` avec `<image>` étant l'id de l'image que nous avons récupéré avec `docker images`.
 * Il est possible de voir si le container est arrêté ou lancé avec `docker container ls --all`.
-* Pour stopper un container il suffit d'utiliser la commande `docker stop` suivi du nom du container et pour relancer un container il faut utiliser `docker start` toujours suivi du nom du container. 
+* Pour stopper un container il suffit d'utiliser la commande `docker stop` suivi du nom du container et pour relancer un container il faut utiliser `docker start` toujours suivi du nom du container.
+
+# Installation d'un système de monitoring pour le service DNS
+
+Afin de surveiller l'état de notre DNS, j'ai installé sur le VPS responsable du DNS le logiciel Nagios. Ce logiciel très populaire est utilisé par de nombreuses grandes boites tels que Cisco, AirBNB, PayPal et bien d'autres. Il a l'avantage d'être simple à installer, il possède une version gratuite et est disponible en plusieurs langues notamment le français.
+
+## Installation
+
+Pour installer Nagios, je me suis rendu sur le site officiel afin de télécharger une version pour notre VPS sous Debian [ici](https://assets.nagios.com/downloads/nagiosxi/docs/Installing-Nagios-XI-Manually-on-Linux.pdf). 
+
+* Étape 1: se rendre dans le dossier tmp `cd /tmp`.
+* Étape 2: télécharger Nagios avec `wget https://assets.nagios.com/downloads/nagiosxi/xi-latest.tar.gz`.
+* Étape 3: extraire le fichier `tar xzf xi-latest.tar.gz`.
+* Étape 4: se rendre dans le dossier `cd nagiosxi`.
+* Étape 5: lancer l'installation avec `sudo ./fullinstall`.
+* Étape 6: se rendre sur le panel d'administration `http://<server_address>/nagiosxi`.
+* Étape 7: configurer Nagios et créer un compte administrateur.
+
+## Configuration
+
+Une fois loggé en tant qu'administrateur, il faut à présent configurer une surveillance pour notre serveur DNS.
+
+* Étape 1: se rendre sur l'onglet tableau de bord.
+* Étape 2: dans l'onglet tâche administrative, il faut cliquer sur `Configurer votre installation de surveillance`.
+* Étape 3: cliquez sur `maintenant commencer à surveiller`.
+* Étape 4: choisir l'option `DNS Query`.
+* Étape 5: entrer le FQDN, ici `l1-2.ephec-ti.be.`.
+* Étape 6: suivre les étapes de configurations.
+* Étape 7 : se rendre sur la page `maison`.
+* Étape 8 : se rendre sur l'onglet `état du service`.
+
+Dans cet onglet, vous pouvez retrouver différentes informations concernant le status du service. En cas de problème, un mail sera envoyé à l'adresse spécifiée lors de la configuration.
+
+## Screen du monitoring
+
+   
