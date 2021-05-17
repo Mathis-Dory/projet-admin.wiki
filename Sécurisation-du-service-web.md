@@ -40,7 +40,7 @@ Premièrement, l'un des meilleurs moyen de sécuriser son application est de la 
 
 | ESAPI | MODSECURITY | FAIL2BAN | OpenSSL | Faire des backups | Certbot |
 | --- | --- | --- | --- | --- | --- |
-|API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes | WAF permettant de filtrer les requêtes | Fail2Ban est un outil qui permet de sécuriser les connexions au serveur web | OpenSSL permet de chiffrer les données en transit sur le serveur est permet donc d'obtenir un certificat SSL pour HTTPS | Faire des backups est un bon moyen d'assurer l'intégrité des informations en cas de piratages informatiques|
+|API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes | WAF permettant de filtrer les requêtes | Fail2Ban est un outil qui permet de sécuriser les connexions au serveur web | OpenSSL permet de chiffrer les données en transit sur le serveur est permet donc d'obtenir un certificat SSL pour HTTPS | Faire des backups est un bon moyen d'assurer l'intégrité des informations en cas de piratages informatiques| Permet la création d'un certificat HTTPS |
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
 Notre service web est en grande partie sécurisé par les contre-mesures mise en place voir le [tableau](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#choix-des-contre-mesures-et-justification) ci dessus. Cependant, en informatique rien n'est sécurisé à 100%. Il faut donc rester vigilant et surveiller les logs du serveur web afin de prévenir toute attaques ou tentatives d'attaques. 
