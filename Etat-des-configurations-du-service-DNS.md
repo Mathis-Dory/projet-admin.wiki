@@ -69,3 +69,15 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 - Testez le serveur mail avec `dig @135.125.101.213 -t MX l1-2.ephec-ti.be`.
 - Finalement testez le VOIP avec `dig @135.125.101.213  SRV _sip._udp.l1-2.ephec-ti.be`.
 - Si l'un des dig ne fonctionne pas, regardez les logs du container docker et corrigez les erreurs.
+
+# Utilisation simple de Docker
+
+Le service DNS publique a été mis en place avec Docker. Voici les différentes étapes réalisées : 
+* Création d'un Dockerfile
+     + Il faut tout d'abord installer la dernière version d'Ubuntu avec `FROM ubuntu:20.04`.
+     + Il faut ensuite installer l'outil bind9 avec ses dépendance avec `RUN apt-get update`, `RUN apt-get install -y bind9`, `RUN apt-get install -y bind9utils`.
+     + Nous nous plaçons dans le bon répertoire avec `WORKDIR /etc/bind`.
+     + On monte un volume pour empêcher les modifications ultérieures et enregistrer les données dans le répertoire courant avec `VOLUME ["/etc/bind"]`.
+     + Il faut ensuite copier nos fichiers de configuration dans le repertoire courant avec l'instruction `COPY` suivi du chemin local de notre fichier suivi du chemin dans le répertoire courant de l'image Docker. Ce qui donne `COPY config/named.conf /etc/bind/named.conf`.
+     + Nous exposons les ports utilisé par notre service, dans notre cas le port 53 avec `EXPOSE 53/tcp`, `EXPOSE 53/udp`.
+     + Il reste ensuite à lancer le service bind9 avec `CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"].`
