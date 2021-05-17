@@ -38,8 +38,8 @@ Premièrement, l'un des meilleurs moyen de sécuriser son application est de la 
 
 ## Choix des contre-mesures et justification.
 
-| ESAPI | MODSECURITY | FAIL2BAN | OpenSSL | Faire des backups |
-| --- | --- | --- | --- | --- |
+| ESAPI | MODSECURITY | FAIL2BAN | OpenSSL | Faire des backups | Certbot |
+| --- | --- | --- | --- | --- | --- |
 |API développée par OWASP permettant aux développeurs de tester la sécurité de leurs codes | WAF permettant de filtrer les requêtes | Fail2Ban est un outil qui permet de sécuriser les connexions au serveur web | OpenSSL permet de chiffrer les données en transit sur le serveur est permet donc d'obtenir un certificat SSL pour HTTPS | Faire des backups est un bon moyen d'assurer l'intégrité des informations en cas de piratages informatiques|
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
