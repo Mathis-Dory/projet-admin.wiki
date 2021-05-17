@@ -124,6 +124,6 @@ Dans cet onglet, vous pouvez retrouver différentes informations concernant le s
 
 ## Screen du monitoring
 
-![Image du tableau de monitoring](https://github.com/Mathis-Dory/projet-admin/blob/main/Capture%20d’écran%202021-05-17%20à%2017.10.31.png)
+![Image du tableau de monitoring](https://github.com/Mathis-Dory/projet-admin/blob/main/Capture%20d’écran%202021-05-17%20à%2017.10.31.png?raw=true)
 
    
