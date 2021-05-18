@@ -39,8 +39,7 @@ L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyT
 Nous pouvons remarquer que les différents services sont répartis sur trois VPS.  
 Nous distinguons deux zones principales, l'Intranet qui comprend tous les services internes au réseau.
 En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents.  
-
-Le choix de diviser les services sur deux VPS différents pour la zone DMZ est la suivante :   
+   
 La répartition sur les différents VPS tient compte des services qui doivent uniquement être accessibles en interne et ceux qui doivent être accessible à la fois en interne et en externe. Pour ce qui est des VPS de Eliott et Gabrielle, les différents services ont été répartis selon une question d'uniformité. Il faut tout de même souligner le fait que les services WEB ainsi que la base de données doivent se retrouver sur le même VPS (VPS Eliott).
 
 > _**Récapitulatif :**_   
