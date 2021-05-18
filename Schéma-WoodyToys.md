@@ -38,15 +38,15 @@ On retrouve l'atelier, la direction, les commerciaux, la comptabilité et enfin 
 L'image ci-dessus représente le schéma réseau pratique de l'entreprise WoodyToys.
 Nous pouvons remarquer que les différents services sont répartis sur trois VPS.  
 Nous distinguons deux zones principales, l'Intranet qui comprend tous les services internes au réseau.
-En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents. Le choix du fait de diviser les services sur deux VPS différents pour la zone DMZ est la suivante : C'est une question d'organisation et de gestion des services au sein des VPS. Le fait de les mettre sur plusieurs VPS facilite la configuration et la gestion des différents services. 
-(La base de données a été implémentée dans le VPS de Eliott et non dans le VPS de Gabrielle car celle-ci doit être accessible pour le serveur web.)
+En ce qui concerne la deuxième zone, la zone DMZ, les services sont répartis sur deux VPS différents.  
 
-afin de séparer ceux qui doivent être accessibles uniquement en interne et ceux qui doivent être accessibles à la fois à l'intérieur et à l'extérieur
+Le choix du fait de diviser les services sur deux VPS différents pour la zone DMZ est la suivante : 
+La répartition sur les différents VPS tient compte des services services qui doivent uniquement être accessibles en interne et ceux qui doivent être accessible à la fois en interne et en externe. Pour ce qui est des VPS de Eliott et Gabrielle, les différents services ont été répartis selon une question d'uniformité. Il faut tout de même souligner le fait que les services WEB ainsi que la base de données doivent se retrouver sur le même VPS (VPS Eliott).
 
 > _**Récapitulatif :**_   
 
  - Le VPS de Gabrielle se charge de la zone DMZ. Cette zone est isolée du réseau interne par un firewall. Ce sous-réseau contient les machines étant susceptibles d'être accédées depuis Internet et depuis la zone interne du réseau. C'est pourquoi on a décidé d'inclure le serveur Mail et le SOA externe dans ce VPS.
- - Le VPS de Mathis se charge des services internes au réseau de l'entreprise. Cette zone est qualifiée de zone "sécurisée". On peut y retrouver différents services (SOA interne, résolveur DNS, l'ERP WEB et enfin la base de données) ainsi que les VLAN des différents postes utilisateurs (L'atelier, la direction, le commercial, l'administration et enfin le secrétariat.
+ - Le VPS de Mathis se charge des services internes au réseau de l'entreprise. Cette zone est qualifiée de zone "sécurisée". On peut y retrouver différents services (SOA interne, résolveur DNS, l'ERP WEB et enfin la base de données) ainsi que les différents postes utilisateurs (L'atelier, la direction, le commercial, l'administration et enfin le secrétariat).
  - Le VPS de Eliott se retrouve dans la zone DMZ (Demilitarized Zone). Il contient trois services : le VoIP, les deux serveurs WEB (www.woodytoys.be et B2B.woodytoys.be) et la base de données du site WEB. Comme mentionné précédemment, cette zone est dédiée à isoler les machines étant susceptibles d'être accédées depuis Internet.
 
 Les ports exposés par les VPS sont indiqués sur le schéma ci-dessus.
