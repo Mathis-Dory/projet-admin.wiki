@@ -33,6 +33,7 @@
 
 # SERVICES INTERNES
 * [Analyse Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-Internal-Service-API)
+* [Sécurisation Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-des-services-internes)
 ***
 
 
