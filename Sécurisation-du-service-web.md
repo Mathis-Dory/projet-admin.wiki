@@ -53,3 +53,24 @@ Dans le cadre du projet, nous allons utiliser Certbot pour le certificat HTTPS �
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
 Notre service web est protégé par la plupart des failles OWASP. Cependant, nous pourrions encore renforcer la sécurité en utilisant par exemple l'API ESAPI pour nous assurer que notre code est bien protégé des injections. Nous devrions également mettre en place un système de backups automatique et utiliser un WAF tel que ModSecurity pour maximiser la sécurité de notre service web. Nous nous trouvons le cadre d'un projet et il n'y aura donc plus de suite à notre serveur. Dans la réalité, nous devrions surveiller les logs et nous occuper de la maintenance afin de tenir nos applications à jour.
+
+## Étapes de sécurisation
+
+* Certbot
+     + Se rendre dans le container Nginx.
+     + Installer Certbot `apt install python3-certbot-nginx`.
+     + Tester la configuration Nginx avec `nginx -t`.
+     + Installer le certificat HTTPS pour le web public et le b2b `certbot --nginx -d b2b.l1-2.ephec-ti.be -d www.l1-2.ephec-ti.be`.
+     + Répondre aux différentes questions.
+     + Choisir l'option numéro 2 pour le Webroot.
+
+* UFW
+     + Se rendre dans le VPS
+     + Installer UFW `sudo apt-get install ufw`.
+     + Vérifier le status avec `sudo ufw status`.
+     + Activer UFW avec `sudo ufw enable`.
+     + Afficher les règles avec `sudo ufw status verbose`.
+     + On autorise le traffic sortant avec `sudo ufw default allow outgoing` et on interdit le traffic entrant avec `sudo ufw default deny incoming`.
+     + On autorise le port 22 en TCP et UDP pour SSH `sudo ufw allow 22`.
+     + On autorise le port 443 pour HTTPS avec `sudo ufw allow 443`.
+     + On autorise le port HTTP 80 avec `sudo ufw allow 80`.
