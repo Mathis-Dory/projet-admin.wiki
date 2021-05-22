@@ -77,3 +77,16 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
      + On n'autorise pas le port 3306 de la db MySQl avec `sudo ufw deny 3306`.
      + Ne pas oublier de réactiver les règles avec `sudo ufw enable`.
      + La configuration peut être modifiée afin de correspondre avec les autres services ( ex: sudo ufw allow 5060 pour autoriser SIP pour le VOIP ).
+
+* Fail2ban
+     + Se rendre sur le VPS.
+     + Installer Fail2Ban `sudo apt-get install fail2ban`.
+     + `systemctl status fail2ban` pour voir le status de fail2ban.
+     + `systemctl enable fail2ban` pour un lancement automatique de fail2ban.
+     + `systemctl start fail2ban` pour lancer fail2ban.
+     + Le fichier de configuration de trouve dans `/etc/fail2ban/jail.conf`.
+
+* Sécurisation des formulaires
+     + Afin de sécuriser les formulaires, nous devons directement nous rendre dans les fichiers de code.
+     + Se rendre dans le container avec `docker exec -ti nginx /bin/bash`.
+     + Se rendre dans `/var/www`.
