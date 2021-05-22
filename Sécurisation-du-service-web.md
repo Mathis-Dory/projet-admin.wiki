@@ -89,4 +89,6 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
 * Sécurisation des formulaires
      + Afin de sécuriser les formulaires, nous devons directement nous rendre dans les fichiers de code.
      + Se rendre dans le container avec `docker exec -ti nginx /bin/bash`.
-     + Se rendre dans `/var/www`.
+     + Se rendre dans `/var/www/b2b` et ouvrir le fichier `index.php`.
+     + Nous allons rajouter htmlentities() devant chaque variable PHP faisant référence à un input ( ex : htmlentities($POST["article"]) ). Cela permet d'éviter les failles XSS.
+     + Si nous avions utilisé une requête `SELECT * FROM b2bboutique` qui en plus, utilisait une condition dépendante de l'input des formulaires, nous aurions du ajouter `$mysqli->real_escape_string()` devant les variables faisant référence à un input afin de nous protéger des injections SQL.
