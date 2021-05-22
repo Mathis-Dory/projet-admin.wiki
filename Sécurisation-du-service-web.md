@@ -75,4 +75,4 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
      + On autorise le port 443 pour HTTPS avec `sudo ufw allow 443`.
      + On autorise le port HTTP 80 avec `sudo ufw allow 80`.
      + Ne pas oublier de réactiver les règles avec `sudo ufw enable`.
-     + La configuration peut être modifié afin de correspondre avec les autres services ( ex: sudo ufw allow 5060 pour autoriser SIP pour le VOIP ).
+     + La configuration peut être modifiée afin de correspondre avec les autres services ( ex: sudo ufw allow 5060 pour autoriser SIP pour le VOIP ).
