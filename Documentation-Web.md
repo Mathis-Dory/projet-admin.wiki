@@ -21,6 +21,11 @@ Ils ont organisés de la manière suivante :
 ## Procédure en cas d'ajout d'une nouvelle page web
 * Créer une page web et placer là dans le dossier correspondant au bon site dans le dossier `sites`
 * Se rendre dans le fichier conf du site correspondant
+* Ajouter la localisation du fichier en se basant sur les exemples déjà présents ( ex: ` location = /test.html {
+            root /var/www/b2b/;
+            internal;
+    }
+`
 
 # Troubleshooting
 ## Procédures et collecte d'information
