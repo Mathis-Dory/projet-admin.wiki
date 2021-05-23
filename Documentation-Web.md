@@ -35,6 +35,7 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 * Logs : les logs se trouvent dans le container docker `/var/log/nginx/error.log` et `/var/log/nginx/access.log`/
 * Des logs peuvent aussi être accessible avec la commande `docker logs <nom du container>`
 * Procédure de test 1 : Vérifier la configuration du serveur Nginx avec `nginx -t`
+* Procédure de test 2 : Vérifier le code PHP / HTML
 
 ## Erreurs fréquentes
 
