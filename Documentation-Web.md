@@ -26,15 +26,15 @@ Ils ont organisés de la manière suivante :
             internal;
     }
 `
+* Ne pas oublier de faire le COPY dans le Dockerfile
 
 # Troubleshooting
 ## Procédures et collecte d'information
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
 
-* Logs : Fichiers /X/Y/logs.log
-* Procédure de test 1 : Taper la commande "...." pour tester la joignabilité du service. Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.
-* Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY. Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.
+* Logs : les logs se trouvent dans le container docker `/var/log/nginx/error.log` et `/var/log/nginx/access.log`/
+* Des logs peuvent aussi être accessible avec la commande `docker logs <nom du container>`
+* Procédure de test 1 : Vérifier la configuration du serveur Nginx avec `nginx -t`
+
 ## Erreurs fréquentes
-* Oubli de la configuration des ports UDP => le service n'est pas joignable
-* Permissions incorrectes sur le fichier XXX => La page demandée ne s'affiche pas
-* ...
+
