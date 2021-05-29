@@ -13,21 +13,21 @@ Pour le SOA interne et le résolveur les risques sont les suivants:
 
 ## Contre-mesures contrant les risques identifiés
 
-Les contre mesures de l'ERP-WEB et de la base de données sont pareilles à celles du service web. Nous pouvons les retrouver [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#contre-mesures-contrant-les-risques-identifiés).
+Les contre-mesures de l'ERP-WEB et de la base de données sont pareilles à celles du service web. Nous pouvons les retrouver [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#contre-mesures-contrant-les-risques-identifiés).
 
-Voici le tableau des contre mesures pour le SOA interne et le résolveur:
+Contre-mesures additionnels pour les services internes par rapport à celles du web public:
 
 | Solution | Faille | Explications |
 | --- | --- | --- |
-|DNSSEC | Attaques MITM | DNSSEC permet de signer les données DNS afin de s'assurer de l'authenticité de celles-ci |
+| Masquer la version de bind | Tout types | En cybersécurité, moins on donne d'information au mieux c'est. Nous allons donc masquer la version de bind9 afin que les pirates ne puissent pas se renseigner sur les failles existantes |
 | Anti DDOS OVH | Deny of Service | OVH propose par défaut une anti DDOS pour les VPS |
-| DOT | Attaques MITM | Dns Over TLS permet de crypter les données DNS afin de les rendre illisible |
-| Dns Over HTTPS | Attaques MITM | Alternative à DOT mais utilise le protocole HTTPS à la place |
+| Isolation des services internes en dehors de la DMZ | MITM | Le fait d'isoler nos services internes permet de les rendre "invisibles" aux yeux de l'internet public et de configurer des restrictions au niveau des requêtes |
+| Mise en place d'un firewall | DDOS, MITM | Le firewall peut nous permettre d'approuver ou rejeter des requêtes afin de mieux contrôler le flux de notre zone interne |
 
 ## Choix des contre-mesures et justification.
 
-Nous allons mettre en place un certificat HTTPS pour l'ERP web en utilisant CertBot ainsi qu'un firewall tel que UFW afin de ne pas exposer les ports de la base de données. Fail2ban va également nous être utile pour éviter les attaques flood et pour vérifier les logs. Pour le SOA interne et le résolveur, nous utiliserons DNSSEC car il est extrêmement populaire et permet de s'assurer de la validité des requêtes DNS ainsi que DOT afin de les chiffrer. Par défaut l'anti DDOS d'OVH est activé.
+Nous allons mettre en place un certificat HTTPS pour l'ERP web en utilisant CertBot ainsi qu'un firewall tel que UFW afin de ne pas exposer les ports de la base de données. Fail2ban va également nous être utile pour éviter les attaques flood et pour vérifier les logs. Pour le SOA interne et le résolveur, nous allons définir quels requêtes sont autorisées et nous allons également cacher la version de bind9. Par défaut l'anti DDOS d'OVH est activé.
 
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
-Nous ne connaissons pas les limites du système anti DDOS d'OVH mais une grosse attaque pourrait sans doute faire tomber ce système. Des backups de l'intranet devrait également être réalisée afin d'assurer une intégrité des données en cas de problème. ModSecurity peut également être utile pour l'intranet et des maintenances régulières sont nécessaires pour une bonne optimisation de la sécurité.
+Nous ne connaissons pas les limites du système anti DDOS d'OVH mais une grosse attaque pourrait sans doute faire tomber ce système. Des backups de l'intranet devrait également être réalisée afin d'assurer une intégrité des données en cas de problème. ModSecurity peut également être utile pour l'intranet et des maintenances régulières sont nécessaires pour une bonne optimisation de la sécurité. Il faudrait également chiffrer les requêtes DNS et les authentifier à l'aide de DNSSEC et DOT (DNS OVER TLS) mais cela se fait dans le DNS public.
