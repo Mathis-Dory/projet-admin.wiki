@@ -47,3 +47,45 @@ OPTIONNEL:  Ajoutez l'utilisateur aux administrateurs avec `sudo usermod -a -G s
 * Le services VOIP présent sur le VPS d'Eliott possède un dossier qui lui est attribué sous le nom de `VOIP` car pour une raison inconnue, son déploiement sur dockerhub est impossible. Ce dossier se trouve pour le moment dans le repertoire de l'utilisateur `debian`.
 
 # Déploiement des services
+
+## VPS d'Eliott
+
+Ce VPS contient les services suivants:
+* Service WEB
+* Service VOIP
+### Service WEB
+Pour déployer le service web, il faut:
+* se rendre dans le dossier de l'utilisateur correspondant ( actuellement `debian` mais par la suite `eliott`)
+* télécharger l'image docker avec `docker pull mathisdory/projet-admin-2:nginx`
+* voir l'id de l'image `docker images`
+* lancer le container `docker run --name nginx -p 80:80 -p 443:443 -d idImage`
+* s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+### Service VOIP
+Pour déployer le service voip, il faut:
+* importer le dossier `VOIP` présent dans la section `code` de Github et le placer dans l'utilisateur `mathis`.
+* rentrer dans le dossier avec `cd VOIP`
+* taper `docker-compose build`
+* taper `docker-compose up -d` pour lancer le container
+* s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+## VPS de Gabrielle
+
+Ce VPS contient les services suivants:
+* Service Mail
+* Service DNS
+### Service Mail ( Pas encore implémenté )
+### Service DNS
+Pour déployer le service dns, il faut:
+* se rendre dans le dossier de l'utilisateur correspondant ( actuellement `debian` mais par la suite `mathis`)
+* télécharger l'image docker avec `docker pull mathisdory/projet-admin-2:dns`
+* il s'agit d'une image avec architecture MACOS M1 ARM, il faut donc effectuer les étapes suivantes pour la faire fonctionner sur l'architecture X86 du VPS:
+     + taper `sudo apt-get install qemu binfmt-support qemu-user-static`
+     + taper `docker run --rm --privileged multiarch/qemu-user-static --reset -p yes`
+     + taper `docker run --rm -t arm64v8/ubuntu uname -m`
+* voir l'id de l'image `docker images`
+* lancer le container avec `docker run -tdp 53:53/udp -v config:/etc/bind idImage`
+* s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+## VPS de Mathis
+Ce VPS contient les services suivant:
+* Services internes
+### Services internes ( Pas encore implémenté )
+ 
