@@ -28,6 +28,12 @@ Ils ont organisés de la manière suivante :
 `
 * Ne pas oublier de faire le COPY dans le Dockerfile
 
+## Procédure en cas d'ajout d'un nouveau site
+
+* Créer un nouveau fichier de configuration dans le dossier `conf` avec le nom du site.
+* Écrire une configuration en se basant sur une déjà réalisée et en modifiant ce qui doit l'être.
+* Renseigner le domain sur site dans le DNS en utilisant un `CNAME`.
+* Ne pas oublier de l'ajouter dans le Dockerfile.
 # Troubleshooting
 ## Procédures et collecte d'information
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
