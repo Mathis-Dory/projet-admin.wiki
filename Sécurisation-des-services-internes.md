@@ -31,3 +31,40 @@ Nous allons mettre en place un certificat HTTPS pour l'ERP web en utilisant Cert
 ## Identification des risques résiduels (non-couverts par des contre-mesures)
 
 Nous ne connaissons pas les limites du système anti DDOS d'OVH mais une grosse attaque pourrait sans doute faire tomber ce système. Des backups de l'intranet devrait également être réalisée afin d'assurer une intégrité des données en cas de problème. ModSecurity peut également être utile pour l'intranet et des maintenances régulières sont nécessaires pour une bonne optimisation de la sécurité. Il faudrait également chiffrer les requêtes DNS et les authentifier à l'aide de DNSSEC et DOT (DNS OVER TLS) mais cela se fait dans le DNS public.
+
+## Étapes de sécurisation
+
+* Certbot
+     + Se rendre dans le container Nginx.
+     + Installer Certbot `apt install python3-certbot-nginx`.
+     + Tester la configuration Nginx avec `nginx -t`.
+     + Installer le certificat HTTPS pour l'intranet `certbot --nginx -d intranet.l1-2.ephec-ti.be`.
+     + Répondre aux différentes questions.
+     + Choisir l'option numéro 2 pour le Webroot.
+
+* UFW (normalement déjà configuré via le web public)
+     + La configuration peut être retrouvée [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#Étapes-de-sécurisation)
+     + S'assurer que le port 3306 de la base de données a bien été sécurisée.
+
+* Fail2Ban (normalement déjà configuré via le web public)
+      + La configuration peut être retrouvée [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web#Étapes-de-sécurisation)
+
+* Cacher la version de bind9
+     + Se rendre dans le container du DNS public.
+     + Se rendre dans `/etc/bind/`.
+     + Modifier le fichier `named.conf.options`.
+     + Rajouter la ligne suivante `version "unknown";`
+     + Relancer le container.
+
+* Filtrer les requêtes DNS (Mise en place des ACL (Access List)
+     + Se rendre dans le container du DNS.
+     + Se rendre dans `/etc/bind/`.
+     + Modifier le fichier named.conf.local.
+     + Rajouter les ACL des services de la zone interne `acl internals {
+  135.125.101.225;
+  135.125.101.244;
+  135.125.101.213;
+  localhost;
+};`
+     + Pour la `view internal`, ajouter la ligne `match-clients { internals; };` et `allow-recursion { internals; };`.
+   
