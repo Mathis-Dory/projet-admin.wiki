@@ -67,4 +67,4 @@ Nous ne connaissons pas les limites du système anti DDOS d'OVH mais une grosse 
   localhost;
 };`
      + Pour la `view internal`, ajouter la ligne `match-clients { internals; };` et `allow-recursion { internals; };`.
-   
+     + Relancer le container.
