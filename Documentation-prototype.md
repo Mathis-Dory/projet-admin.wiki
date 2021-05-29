@@ -8,6 +8,7 @@
 
 ## Installation et upgrade
 Une fois sur le VPS, la première chose à faire et de le mettre à jour avec `sudo apt update && sudo apt upgrade -y` (il est possible qu'un reboot soit nécessaire `sudo reboot`).
+VIM pour être utile pour la modification de fichier donc tapez `sudo apt-install vim`.
 
 ## Gestion des utilisateurs
 
