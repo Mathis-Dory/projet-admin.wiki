@@ -39,3 +39,5 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 
 ## Erreurs fréquentes
 
+* Erreurs de syntaxe dans le code PHP.
+* Erreur de location dans les fichiers `.conf`, il faut bien indiquer l'emplacement exact des fichiers `.html / .php` (dans notre cas `/var/www/`).
