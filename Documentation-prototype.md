@@ -17,7 +17,7 @@ L'utilisateur par défaut fourni par OVH n'est pas optimal à la gestion du VPS 
 ### Création d'un user
 1) ajout d'un utilisateur `sudo useradd -m -d /home/username -s /bin/bash username`
 2) on lui donne un mot de passe `passwd username`
-### Création d'un clé SSH
+### Création d'une clé SSH
 
 * Sur Linux et MACOS
      + Il suffit d'ouvrir un terminal et taper la commande suivante `ssh-keygen -t rsa -b 4096`.
