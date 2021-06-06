@@ -68,7 +68,7 @@ Pour déployer le service voip, il faut:
 * taper `docker-compose build`
 * taper `docker-compose up -d` pour lancer le container
 * s'assurer du bon fonctionnement du container avec `docker container ls --all`.
-* il est également possible de télécharger l'image avec `docker pull mathisdory/projet-admin-2:voip` mais nous aurons le même problème concernant l'incompatibilité architecture de l'image ARM avec X86. Pour plus d'informations voir le déploiement du service DNS.
+* il est également possible de télécharger l'image avec `docker pull mathisdory/projet-admin-2:voip` mais nous aurons le même problème concernant l'incompatibilité architecture de l'image ARM avec X86. Pour plus d'informations voir le déploiement du service DNS [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-prototype#service-dns).
 ## VPS de Gabrielle
 
 Ce VPS contient les services suivants:
