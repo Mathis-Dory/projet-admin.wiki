@@ -42,7 +42,7 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
 
 ### Ne fonctionnent pas :
 
-* Compatibilité IPV6
+* Compatibilité IPV6 du web
 
 # Organisation des fichiers
  Les fichiers de configurations se trouvent dans le répertoire `/etc/bind`.
