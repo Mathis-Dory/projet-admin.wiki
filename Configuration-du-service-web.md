@@ -23,11 +23,12 @@ La configuration du service WEB comprend l'implémentation de deux pages web (ne
 ### Configurations
 
 1. Cette directive va créer une image nginx sur base du Dockerfile ([ url ](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/Dockerfile))    
-`docker build -t nginx .`  
-2a. Cette commande va 
-`docker run --name nginx -p 80:80 -p 443:443 -d nginx (local)` 
- 
-`docker run --name nginx -p 80:80 -p 443:443 -d mathisdory/projet-admin-2:nginx (vps)` 
+`docker build -t nginx .`   
+2. Cette commande va   
+`docker run --name nginx -p 80:80 -p 443:443 -d nginx (local)`  
+2. Cette commande va
+`docker run --name nginx -p 80:80 -p 443:443 -d mathisdory/projet-admin-2:nginx (vps)`   
+3. Cette commande va 
 `docker tag nginx mathisdory/projet-admin-2:nginx`  
 
 
