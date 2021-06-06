@@ -14,10 +14,20 @@ _Documentation sur la sécurité : [http://nginx.org/en/security_advisories.html
 
 ## Étapes de la configuration du service WEB
 La configuration du service WEB comprend l'implémentation de deux pages web (ne tenant pas compte des pages d'erreurs 40x et 50x)
-+ Le site statique : [https://www.l1-2.ephec-ti.be/](https://www.l1-2.ephec-ti.be/)
++ Le site statique sert de site vitrine pour les clients : [https://www.l1-2.ephec-ti.be/](https://www.l1-2.ephec-ti.be/) : 
 ![site_statique.png](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/site_statique.png)
+
 + Le site de vente en ligne réservés aux revendeurs (B2B) : [https://b2b.l1-2.ephec-ti.be/](https://b2b.l1-2.ephec-ti.be/)
 ![site_b2b.png](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/site_b2b.png)
 
-### Configuration du site statique
+### Configurations
+
+1. Cette directive va créer une image nginx sur base du Dockerfile ([ url ](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/Dockerfile))    
+`docker build -t nginx .`  
+2a. Cette commande va 
+`docker run --name nginx -p 80:80 -p 443:443 -d nginx (local)` 
+ 
+`docker run --name nginx -p 80:80 -p 443:443 -d mathisdory/projet-admin-2:nginx (vps)` 
+`docker tag nginx mathisdory/projet-admin-2:nginx`  
+
 
