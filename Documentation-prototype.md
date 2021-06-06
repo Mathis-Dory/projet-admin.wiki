@@ -68,17 +68,24 @@ Pour déployer le service voip, il faut:
 * taper `docker-compose build`
 * taper `docker-compose up -d` pour lancer le container
 * s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+* il est également possible de télécharger l'image avec `docker pull mathisdory/projet-admin-2:voip` mais nous aurons le même problème concernant l'incompatibilité architecture de l'image ARM avec X86. Pour plus d'informations voir le déploiement du service DNS.
 ## VPS de Gabrielle
 
 Ce VPS contient les services suivants:
 * Service Mail
 * Service DNS
-### Service Mail ( Pas encore implémenté )
+### Service Mail
+Pour déployer le service mail, il faut:
+* se rendre dans le dossier de l'utilisateur correspondant ( actuellement `debian` mais par la suite `Gabrielle`)
+* télécharger l'image docker avec `docker pull mathisdory/projet-admin-2:mail`
+* voir l'id de l'image `docker images`
+* lancer le container avec `docker run -d -p 25:25 idImage`
+* s'assurer du bon fonctionnement du container avec `docker container ls --all`.
 ### Service DNS
 Pour déployer le service dns, il faut:
 * se rendre dans le dossier de l'utilisateur correspondant ( actuellement `debian` mais par la suite `mathis`)
 * télécharger l'image docker avec `docker pull mathisdory/projet-admin-2:dns`
-* il s'agit d'une image avec architecture MACOS M1 ARM, il faut donc effectuer les étapes suivantes pour la faire fonctionner sur l'architecture X86 du VPS:
+* il s'agit d'une image avec architecture MACOS M1 ARM, il faut donc effectuer les étapes suivantes pour la faire fonctionner sur l'architecture X86 du VPS ou alors build directement sur le tps en envoyant les fichiers via SFTP:
      + taper `sudo apt-get install qemu binfmt-support qemu-user-static`
      + taper `docker run --rm --privileged multiarch/qemu-user-static --reset -p yes`
      + taper `docker run --rm -t arm64v8/ubuntu uname -m`
