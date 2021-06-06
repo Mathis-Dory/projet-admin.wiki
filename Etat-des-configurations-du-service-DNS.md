@@ -39,10 +39,8 @@ Toutes les fonctionnalités ont été configurées sur base du [to do](https://g
           - `docker pull mathisdory/projet-admin-2:dns`
           - `docker run -tdp 53:53 -v config:/etc/bind <image>`
 
-
-### Ne fonctionnent pas :
-
-* Compatibilité IPV6 du web
+* IPV6
+     + Ajoute des resources record AAAA dans le fichier db.l1-2.ephec-ti.be
 
 # Organisation des fichiers
  Les fichiers de configurations se trouvent dans le répertoire `/etc/bind`.
