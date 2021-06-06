@@ -17,6 +17,7 @@
 
 ***
 * [Analyse Web](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-Web)
+* [Configuration Web](https://github.com/Mathis-Dory/projet-admin/wiki/Configuration-du-service-web)
 * [Documentation Web](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-Web)
 * [Sécurisation Web](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-du-service-web)
 
