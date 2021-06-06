@@ -15,7 +15,9 @@ _Documentation sur la sécurité : [http://nginx.org/en/security_advisories.html
 ## Étapes de la configuration du service WEB
 La configuration du service WEB comprend l'implémentation de deux pages web (ne tenant pas compte des pages d'erreurs 40x et 50x)
 + Le site statique : [https://www.l1-2.ephec-ti.be/](https://www.l1-2.ephec-ti.be/)
+![site_statique.png](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/site_statique.png)
 + Le site de vente en ligne réservés aux revendeurs (B2B) : [https://b2b.l1-2.ephec-ti.be/](https://b2b.l1-2.ephec-ti.be/)
+![site_b2b.png](https://github.com/Mathis-Dory/projet-admin/blob/main/WEB/site_b2b.png)
 
 ### Configuration du site statique
 
