@@ -36,29 +36,31 @@ La configuration du service WEB comprend l'implémentation de deux pages web (ne
 - i => interactive
 - t => tty = pseudo terminal
 
-_**Remarque**_ : Afin de connaître l'adresse IP du container nginx ou du container MySQL:  
-`sudo docker network inspect bridge``  
-=> Nous pouvons trouver des informations utiles comme : "MacAddress", "IPv4Address", "IPv6Address".  
-On peut également utiliser la commande : `sudo docker inspect [nom du container] | grep IPAddress`  
+_**Remarque**_ : Afin de connaître l'adresse IP du container nginx ou du container MySQL:   
+`sudo docker network inspect bridge`   
+=> Nous pouvons trouver des informations utiles comme : "MacAddress", "IPv4Address", "IPv6Address".   
+On peut également utiliser la commande : `sudo docker inspect [nom du container] | grep IPAddress`    
 
-### Configurations de la base de données MySQL
+### Configurations de la base de données MySQL  
 
-1. Création de la base de données MYSQL  
-`docker pull mysql:latest`
+1. Création de la base de données MYSQL   
+`docker pull mysql:latest`  
 
-2. La commande docker run crée un container docker à partir d'une image donnée, dans ce cas ci l'image MySQL  
-`sudo docker run --name mysqlb2b -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:latest`
+2. La commande docker run crée un container docker à partir d'une image donnée, dans ce cas ci l'image MySQL   
+`sudo docker run --name mysqlb2b -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:latest`  
 
 3. Afin de rentrer dans le container, on tape la commande suivante  
-`sudo docker exec -ti mysqlb2b bash`
+`sudo docker exec -ti mysqlb2b bash`  
 
 4. Lorsque cela est terminé, on va créer une base de données et y insérer les données souhaitées :    
 `ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2b'; ` : Cette commande va modifier le mot de passe pour l'utilisateur root.   
-`CREATE DATABASE b2b CHARACTER SET 'utf8';` : Cette instruction va crée une base de données appelée b2b.  
+`CREATE DATABASE b2b CHARACTER SET 'utf8';` : Cette instruction va crée une base de données appelée b2b.   
 
 5. `SHOW DATABASES;`  
+
 Cette commande permet de changer de base de données, dans ce cas-ci il n'y a que une base de données crée.   
 6. `USE b2b;`  
+
 Création d'une table dans la base de données b2b :   
 7. `CREATE TABLE b2bboutique (ID int not null auto_increment, ARTICLE varchar(30) not null, DESCRIPTION varchar(100) not null, PRIX DECIMAL(5,2) not null, primary key(ID));`  
 On va insérer des données dans la table b2bboutique  
