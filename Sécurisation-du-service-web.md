@@ -101,3 +101,5 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
 
 * Permissions d'accès à la DB
     + la connexion en tant que `root` à la db depuis le container nginx doit être refusée mais autorisé l'utilisateur `admin`.
+    + Il faut se connecter au container de la db.
+    + Modifier le user `root` afin de n'autoriser qu'une connexion en localhost, cela permettra de refuser tout autre connexion par exemple, celle depuis le container nginx `ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2b`.
