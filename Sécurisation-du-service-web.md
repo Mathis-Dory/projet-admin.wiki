@@ -98,3 +98,6 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
      + Changer le propriétaire root des dossiers et fichiers `/var/www` par web ( il faut avoir crée le user web ), avec la commande `chown -R web:web /var/www/`.
      + Faire la même chose pour les dossiers et fichiers `/etc/nginx`.
      + Réduire les permissions accordées avec `chmod -R 555 web /var/www` pour n'autoriser que la lecture et l'execution.
+
+* Permissions d'accès à la DB
+    + la connexion en tant que `root` à la db depuis le container nginx doit être refusée mais autorisé l'utilisateur `admin`.
