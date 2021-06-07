@@ -64,6 +64,7 @@ Pour déployer le service web, il faut:
 ### Service VOIP
 Pour déployer le service voip, il faut:
 * importer le dossier `VOIP` présent dans la section `code` de Github et le placer dans l'utilisateur `mathis`.
+* installer docker-compose, retrouver la doc [ici](https://docs.docker.com/compose/install/).
 * rentrer dans le dossier avec `cd VOIP`
 * taper `docker-compose build`
 * taper `docker-compose up -d` pour lancer le container
