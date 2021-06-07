@@ -92,3 +92,9 @@ Notre service web est protégé par la plupart des failles OWASP. Cependant, nou
      + Se rendre dans `/var/www/b2b` et ouvrir le fichier `index.php`.
      + Nous allons rajouter htmlentities() devant chaque variable PHP faisant référence à un input ( ex : htmlentities($POST["article"]) ). Cela permet d'éviter les failles XSS.
      + Si nous avions utilisé une requête `SELECT * FROM b2bboutique` qui en plus, utilisait une condition dépendante de l'input des formulaires, nous aurions du ajouter `$mysqli->real_escape_string()` devant les variables faisant référence à un input afin de nous protéger des injections SQL.
+
+* Permissions des fichiers
+     + Se rendre dans le container docker.
+     + Changer le propriétaire root des dossiers et fichiers `/var/www` par web ( il faut avoir crée le user web ), avec la commande `chown -R web:web /var/www/`.
+     + Faire la même chose pour les dossiers et fichiers `/etc/nginx`.
+     + Réduire les permissions accordées avec `chmod -R 555 web /var/www` pour n'autoriser que la lecture et l'execution.
