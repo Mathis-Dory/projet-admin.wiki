@@ -58,10 +58,11 @@ Dernière précision, nous utilisons les containers _**Docker**_ afin d'impléme
 
 
 ## Configuration transposable :
+Afin de rendre la portabilité possible pour ce projet, il doit être configuré de la manière la plus proche possible de celle d'un réseau dans la vie réelle. Afin de transposer les configurations sur une quelconque autre machine, nous avons utilisé des Dockerfile et Docker-compose.
+Par contre, des soucis de compatibilité peuvent avoir lieux. 
+Si l'entreprise en question souhaite utiliser des adresses IP différentes que celles configurées dans ce projet, il va falloir les changer afin de permettre une liaison correcte. Il faut également préciser que chaque service (Web, DNS, Mail, ...) se trouve sur un docker différent et que le VoIP a été configuré avec un docker-compose. Le reste des fichiers de configuration ainsi que les fichiers sources des pages web sont transposables, aucune modification ne doit être apportée afin que ceux-ci soient compatibles.
 
-Les configurations apportées lors de ce projet seront facilement transposable vers une quelconque réelle entreprise. Cette transposabilité exige tout de même quelques précautions à prendre au niveau des configurations et de la structure des fichiers. Il y aura surement des problèmes lors de celle-ci car nous restons tout de même des étudiants et non des professionnels. Nous travaillons uniquement avec des containers Docker et des VPS mais lorsque cette transposabilité va se faire sur du vrai matériel, il est vrai qu'il y aura certains problèmes qui vont survenir.
-
-Pour conclure, il serait tout à fait possible de transposer les fichiers de configurations vers une entreprise quelconque. Ceux-ci sont accessible sur notre repository GitHub. Chaque service fait référence à un fichier bien spécifique, cela facilite donc la compréhension des différents fichiers de configuration. Lien vers celui-ci : https://github.com/Mathis-Dory/projet-admin
+Pour conclure, il serait possible de transposer les fichiers de configurations vers une entreprise quelconque. Ceux-ci sont accessible sur notre repository GitHub. Chaque service fait référence à un fichier bien spécifique, cela facilite donc la compréhension des différents fichiers de configuration. Lien vers celui-ci : [https://github.com/Mathis-Dory/projet-admin](https://github.com/clementinesacre/AdminReseauxII)
 
 ## Sources :
 
