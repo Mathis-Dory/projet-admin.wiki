@@ -45,5 +45,10 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 
 ## Erreurs fréquentes
 
-* Erreurs de syntaxe dans le code PHP.
-* Erreur de location dans les fichiers `.conf`, il faut bien indiquer l'emplacement exact des fichiers `.html / .php` (dans notre cas `/var/www/`).
+* Erreurs de syntaxe dans le code PHP:
+     + Il faut vérifier les logs dans le fichier `/var/log/nginx/error.log` et `/var/log/php7.4-fpm.log`.
+* Erreur 500:
+     + Vérifier les logs dans le `/var/log/nginx/error.log`.
+     + Vérifier que le container tourne avec `docker ps`.
+* Erreur de localisation dans les fichiers `.conf`:
+     + Il faut bien indiquer l'emplacement exact des fichiers `.html / .php` (dans notre cas `/var/www/`).
