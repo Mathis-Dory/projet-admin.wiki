@@ -61,6 +61,7 @@ Pour déployer le service web, il faut:
 * voir l'id de l'image `docker images`
 * lancer le container `docker run --name nginx -p 80:80 -p 443:443 -d idImage`
 * s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+* Ajouter le nom de domaine dans les enregistrements dns.
 ### Service VOIP
 Pour déployer le service voip, il faut:
 * importer le dossier `VOIP` présent dans la section `code` de Github et le placer dans l'utilisateur `mathis`.
@@ -70,6 +71,7 @@ Pour déployer le service voip, il faut:
 * taper `docker-compose up -d` pour lancer le container
 * s'assurer du bon fonctionnement du container avec `docker container ls --all`.
 * il est également possible de télécharger l'image avec `docker pull mathisdory/projet-admin-2:voip` mais nous aurons le même problème concernant l'incompatibilité architecture de l'image ARM avec X86. Pour plus d'informations voir le déploiement du service DNS [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-prototype#service-dns).
+* Si nécessaire rentrer dans le container et modifier les ip du fichier `sip.conf` et rajouter l'ip du vps dans les enregistrements DNS.
 ## VPS de Gabrielle
 
 Ce VPS contient les services suivants:
@@ -93,6 +95,7 @@ Pour déployer le service dns, il faut:
 * voir l'id de l'image `docker images`
 * lancer le container avec `docker run -tdp 53:53/udp -v config:/etc/bind idImage`
 * s'assurer du bon fonctionnement du container avec `docker container ls --all`.
+* Si nécessaire rentrer dans le container et modifier les ip du fichier `db.l1-2.ephec-ti.be`.
 ## VPS de Mathis
 Ce VPS contient les services suivant:
 * Services internes
