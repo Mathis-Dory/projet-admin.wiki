@@ -176,7 +176,7 @@ Différentes commandes permettent de faire du troubleshooting pour le service DN
 * Configurer le firewall pour permettre l'accès au port 53.
   * Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
 * Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
-* Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".", ";", ...)
+* Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
 
 
 
