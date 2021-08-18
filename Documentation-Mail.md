@@ -117,3 +117,8 @@ Lorsque cette commande est exécutée, il faut ajouter l'utilisateur au fichier 
 ```
 
 La dernière étape consiste à exécuter une série de commandes afin de mettre à jour le système (afin d'éviter que les configurations précédentes ne soient pas prises en compte) : 
+```
+postmap /etc/postfix/nom_table
+service postfix restart
+```
+La commande **`postmap`** permet de mettre à jour les changements effectués dans la table (ne pas l'oublier !). 
