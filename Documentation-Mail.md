@@ -47,12 +47,27 @@
     ├── 20-imap.conf
     ├── 20-managesieve.conf
     ├── ...
+    ├── auth-sql.conf.ext
     ├── z-evolinux-defaults.conf
     └── ...
+├── dovecot-sql.conf.ext
+└── ...
 ```
 
 * La configuration principale de Dovecot se trouve dans le fichier **`/etc/dovecot/dovecot.conf`** qui inclut de nombreux fichiers séparés dans /etc/dovecot/conf.d/*.conf.  
 
 * **`conf.d`** est un répertoire qui inclut les fichiers de configurations du serveur Dovecot (IMAP et POP3). 
+
+* Le fichier **`10-auth.conf`** fait référence à la configuration des utilisateurs mail (base de données).
+
+* Le fichier **`10-mail.conf`** permet la gestion des mails des utilisateurs.
+
+* Le fichier **`10-master.conf`** définit les protocoles qui doivent être utilisés.
+
+* Le fichier **`10-ssl.conf`** définit les paramètres de sécurité SSL. 
+
+* Le fichier **`auth-sql.conf.ext`** précise l'utilisation d'une quelconque base de données. 
+
+* Le fichier **`dovecot-sql.conf.ext`** fait référence aux informations de connexion à la base de données. 
 
 * Le fichier **`/etc/dovecot/conf.d/z-evolinux-defaults.conf`** contient la configuration de base que nous pouvons retrouver sur : _[https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)_
