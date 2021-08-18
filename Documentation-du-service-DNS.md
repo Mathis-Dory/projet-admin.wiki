@@ -4,7 +4,9 @@ Suite à l'analyse DNS, le choix du serveur a été porté pour BIND9 (Berkley I
 
 Plus d'information sur l'analyse DNS : [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS#choix-descriptif-pr%C3%A9cis-et-justification-de-la-solution).  
 
-## Arborescence SOA externe
+## Organisation des configurations
+
+### Arborescence SOA externe
 ```
 /
 ├── config 
