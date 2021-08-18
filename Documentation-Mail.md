@@ -138,9 +138,9 @@ userdel -r <nom d'utilisateur>
 
 Pour plus d'information concernant la commande **`userdel`** : [https://linux.die.net/man/8/userdel](https://linux.die.net/man/8/userdel).
 
-### Troubleshooting
+## Troubleshooting
 
-## Rechercher des signes évidents liés à certains problèmes
+### Rechercher des signes évidents liés à certains problèmes
 
 Lorsque Postfix utilise un système de journalisation, c'est-à-dire un enregistrement dans des '_fichiers locaux_' ou '_logs_',  la première chose à faire est d'aller inspecter ces fichiers afin de retrouver une potentielle erreur. Pour le serveur mail : **`/var/log/maillog`** et **`/var/log/mail`**.
 
