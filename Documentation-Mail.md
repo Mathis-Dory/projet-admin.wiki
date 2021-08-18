@@ -1,3 +1,9 @@
+### Introduction 
+> Petite précision : la configuration mail n'a pas été faite ou du moins non terminée (responsable configuration mail : Gabrielle Cruz).
+
+Comme convenu dans l'Analyse Mail, le choix s'est porté vers l'utilisation du serveur de messagerie électronique **`Postfix`** et le serveur IMAP et POP3 **`Dovecot`**.  
+Plus d'information sur l'Analyse mail : [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail#choix-descriptif-pr%C3%A9cis-et-justification-de-la-solution).
+
 ## Arborescence Postfix
 ```
 /dmz/mail/postfix
