@@ -80,11 +80,24 @@ Afin de mettre à jour Postfix, il faut suivre les différentes commandes ci-des
 * **`apt-get install --only-upgrade postfix`** : permet de mettre à jour le service Postfix (uniquement). 
 * **`service postfix start`** : cette commande permet de démarrer le service Postfix.
 
+Nous pouvons également utiliser les commandes ci-dessous : 
+
+```
+sudo apt-get update
+sudo apt-get upgrade postfix
+```
+
 #### Maintenance Dovecot
 
 Les commandes afin de mettre à jour le service Dovecot sont semblables à celles de Postfix : 
 
 * **`service dovecot stop`** : afin de stopper le service Dovecot.
 * **`apt-get install --only-upgrade dovecot`** : permet de mettre à jour le service Dovecot (uniquement). 
-* **`service dovecot start`** : cette commande permet de démarrer le service Dovecot.
+* **`service dovecot start`** : cette commande permet de démarrer le service Dovecot.  
 
+Nous pouvons également utiliser les commandes ci-dessous : 
+
+```
+sudo apt-get update
+sudo apt-get upgrade dovecot
+```
