@@ -52,6 +52,7 @@ _sip._udp.l1-2.ephec-ti.be.    SRV 0 0 5060 sip
 ```
 
 **`db.l1-2.ephec-ti.be`** fait référence au fichier de zone relié directement au fichier de configuration. Un fichier zone est un fichier en texte brut stocké dans un serveur DNS qui contient la représentation réelle de la zone et contient tous les enregistrements pour chaque domaine de la zone. Nous pouvons retrouver plusieurs enregistrements dans ce fichier : A, AAAA, CNAME, MX, SOA, NS, ...  
+Autre explication du fichier de zone : Le fichier de zone va reprendre tous les services du réseaux ayant besoin d'un accès distant et les traduire en nom de domaine.  
 Pour d'avantages d'informations concernant les enregistrements DNS : [https://www.cloudflare.com/fr-fr/learning/dns/dns-records/](https://www.cloudflare.com/fr-fr/learning/dns/dns-records/).
 
 * **`named.conf`**
@@ -129,9 +130,18 @@ zone "l1-2.ephec-ti.be"{
 };  
 ```
 
-* Pour ajouter, supprimer ou modifier une **`RR`** (Ressource Record) il faut se rendre dans le fichier **`db.l1-2.ephec-ti.be`**. 
+* Pour ajouter, supprimer ou modifier une **`RR`** (Ressource Record) il faut se rendre dans le fichier db.l1-2.ephec-ti.be`**. 
 
+**Remarque importante** : lorsque certaines modifications ont été apportées aux fichiers de configuration se trouvant dans le répertoire **`/conf/`**, il faut impérativement exécuter cette série de commandes afin d'observer les changements.
 
+```
+named -g
+```
+**ou**
+```
+docker stop <nom du conteneur>
+docker start <nom du conteneur>
+```
 
 
 
