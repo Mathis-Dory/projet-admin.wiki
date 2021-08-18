@@ -190,6 +190,18 @@ Il est tout à fait possible que certains fournisseurs internet bloque le port 2
 * Les tests d'envois de mails vers une boite Hotmail sont fortement déconseillés. En effet, le serveur va bien recevoir les mails mais ne va pas les afficher à l'écran. Il est préférable d'utiliser Gmail afin d'effectuer des tests.
 
 ### Sources : 
-http://www.postfix.org/DEBUG_README.html
+ - https://antoinepernot.fr/articles/installation-mail
+ - https://doc.ubuntu-fr.org/postfix
+ - https://fr.wikipedia.org/wiki/Postfix
+ - https://ubuntu.com/server/docs/mail-dovecot
+ - https://postfix.traduc.org/index.php/QSHAPE_README.html
+ - https://www.docenligne.com/documentation/vider-les-files-dattentes-postfix.html
+ - https://doc.dovecot.org/configuration_manual/quick_configuration/
+ - http://okki666.free.fr/docmaster/articles/linux074.htm
+ - https://postfix.traduc.org/index.php/OVERVIEW.html
+ - http://manpages.ubuntu.com/manpages/trusty/fr/man8/userdel.8.html
+ - http://www.postfix.org/DEBUG_README.html
+ - https://wiki.evolix.org/HowtoDovecot
+ - https://linux.die.net/man/8/userdel
 
 
