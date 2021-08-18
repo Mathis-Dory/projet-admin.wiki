@@ -1,4 +1,4 @@
-#### Arborescence Postfix
+## Arborescence Postfix
 ```
 /dmz/mail/postfix
 ├── etc  
@@ -29,7 +29,7 @@
 * Les logs se trouve dans le fichier : **`/var/log/maillog`**. Postfix enregistre tous les échecs et succès dans ce même fichier. 
 
 
-#### Arborescence Dovecot (IMAP et POP3)
+## Arborescence Dovecot (IMAP et POP3)
 
 ```
 /dmz/mail/dovecot
@@ -72,7 +72,7 @@
 
 * Le fichier **`/etc/dovecot/conf.d/z-evolinux-defaults.conf`** contient la configuration de base que nous pouvons retrouver sur : _[https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)_.
 
-#### Maintenance Postfix
+## Maintenance Postfix
 
 Afin de mettre à jour Postfix, il faut suivre les différentes commandes ci-dessous : 
 
@@ -87,7 +87,7 @@ sudo apt-get update
 sudo apt-get upgrade postfix
 ```
 
-#### Maintenance Dovecot
+## Maintenance Dovecot
 
 Les commandes afin de mettre à jour le service Dovecot sont semblables à celles de Postfix : 
 
