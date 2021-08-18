@@ -1,1 +1,30 @@
-cdede
+#### Arborescence
+```
+/
+├── etc  
+│   └── postfix  
+│       ├── main.cf  
+│       └── master.cf  
+└── var  
+    ├── spool  
+    │   ├── postfix  
+    │   └── mail  
+    └── log  
+        └── maillog
+```
+* **`main.cf`** fait référence au fichier de configuration du serveur Postfix. Il contient plusieurs paramètres dont la plupart restent à leurs valeurs par défaut. 
+
+* Les files d'attente sont groupées dans le répertoire : **`/var/spool/postfix/`**. Lorsqu'un message entre dans le système de messagerie Postfix, le premier point d'arrêt du message est la file d'attente. Postfix utilise quatre files d'attente différentes :  
+  - `maildrop` : reçoit les messages postés localement (depuis l'hôte lui-même).
+  - `incoming` : reçoit aussi bien les messages postés localement que ceux qui arrivent du réseau.
+  - `active` : est la file d'attente qui contient les messages en cours d'envoi.
+  - `deferred` : contient les messages qui, pour une raison ou une autre, n'ont pas pu être envoyés.
+
+  Le contenu de la file d'attente peut être consulté avec la commande `mailq` ou `postqueue`. 
+
+* Les boîtes de messagerie mbox sont stockées dans **`/var/spool/mail/`**. `mailbox` est la file d'attente des messages destinés aux utilisateurs locaux. 
+
+* Les logs se trouve dans le fichier : **`/var/log/maillog`**. Postfix enregistre tous les échecs et succès dans ce même fichier. 
+
+
+
