@@ -101,3 +101,19 @@ Nous pouvons également utiliser les commandes ci-dessous :
 sudo apt-get update
 sudo apt-get upgrade dovecot
 ```
+
+## Ajout et suppression utilisateur 
+
+### Ajout d'un nouvel utilisateur
+En cas d'utilisation d'utilisateurs UNIX (ceux-ci ont des droits limités, c'est à dire que certaines commandes leurs sont interdites et n'ont pas accès à certaines parties du système, c'est une mesure de sécurité à prendre !) ; La ligne de commande est la suivante : 
+
+``` 
+adduser <nom de l'utilisateur>
+```
+
+Lorsque cette commande est exécutée, il faut ajouter l'utilisateur au fichier reprenant la liste des utilisateurs. Il faut insérer cette ligne de code : 
+```
+<nom> @l1-2.ephec-ti.be <nom>
+```
+
+La dernière étape consiste à exécuter une série de commandes afin de mettre à jour le système (afin d'éviter que les configurations précédentes ne soient pas prises en compte) : 
