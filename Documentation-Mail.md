@@ -148,13 +148,13 @@ Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose �
 grep '(warning|error|fatal|panic):' /some/log/file | more
 ```
 
-- panic indique un problème dans le logiciel lui-même que seul un programmeur peut résoudre. Postfix ne peut pas continuer tant que cela n'est pas résolu.
+- **`panic`** indique un problème dans le logiciel lui-même que seul le programmeur peut résoudre. Postfix ne peut pas continuer tant que cela n'est pas résolu.
 
-- fatal est le résultat de fichiers manquants, d'autorisations incorrectes, de paramètres de fichier de configuration incorrects que vous pouvez corriger. Postfix ne peut pas continuer tant que cela n'est pas résolu.
+- **`fatal`** est le résultat de fichiers manquants, autorisations incorrectes, de paramètres de fichier de configuration incorrects qu'il est possible de corriger.
 
-- error signale une condition d'erreur. Pour des raisons de sécurité, un processus Postfix se terminera lorsque plus de 13 d'entre eux se produisent.
+- **`error`** signale une condition d'erreur. Pour des raisons de sécurité, un processus Postfix se terminera lorsque plus de 13 d'entre eux se produisent.
 
-- warning indique une erreur non fatale. Il s'agit de problèmes que vous ne pourrez peut-être pas résoudre (comme un serveur DNS cassé ailleurs sur le réseau), mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème plus tard.
+- **`warning`** indique une erreur non fatale. Il s'agit de problèmes que l'on ne saitr pas forcément résoudre (comme un serveur DNS cassé ailleurs sur le réseau), mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème pour la suite.
 
 > **Les logs Postfix**
 
