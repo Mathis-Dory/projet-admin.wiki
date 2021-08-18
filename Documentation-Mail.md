@@ -12,7 +12,9 @@
     └── log  
         └── maillog
 ```
-* **`main.cf`** fait référence au fichier de configuration du serveur Postfix. Il contient plusieurs paramètres dont la plupart restent à leurs valeurs par défaut. 
+* **`main.cf`** fait référence au fichier de configuration du serveur Postfix. Il contient plusieurs paramètres dont la plupart restent à leurs valeurs par défaut.
+
+* **`master.cf`** définit les démons à lancer; leur nombre et les actions possibles. 
 
 * Les files d'attente sont groupées dans le répertoire : **`/var/spool/postfix/`**. Lorsqu'un message entre dans le système de messagerie Postfix, le premier point d'arrêt du message est la file d'attente. Postfix utilise quatre files d'attente différentes :  
   - `maildrop` : reçoit les messages postés localement (depuis l'hôte lui-même).
