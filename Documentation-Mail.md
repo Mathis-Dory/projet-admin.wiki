@@ -70,4 +70,21 @@
 
 * Le fichier **`dovecot-sql.conf.ext`** fait référence aux informations de connexion à la base de données. 
 
-* Le fichier **`/etc/dovecot/conf.d/z-evolinux-defaults.conf`** contient la configuration de base que nous pouvons retrouver sur : _[https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)_
+* Le fichier **`/etc/dovecot/conf.d/z-evolinux-defaults.conf`** contient la configuration de base que nous pouvons retrouver sur : _[https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)_.
+
+#### Maintenance Postfix
+
+Afin de mettre à jour Postfix, il faut suivre les différentes commandes ci-dessous : 
+
+* **`service postfix stop`** : afin de stopper le service Postfix.
+* **`apt-get install --only-upgrade postfix`** : permet de mettre à jour le service Postfix (uniquement). 
+* **`service postfix start`** : cette commande permet de démarrer le service Postfix.
+
+#### Maintenance Dovecot
+
+Les commandes afin de mettre à jour le service Dovecot sont semblables à celles de Postfix : 
+
+* **`service dovecot stop`** : afin de stopper le service Dovecot.
+* **`apt-get install --only-upgrade dovecot`** : permet de mettre à jour le service Dovecot (uniquement). 
+* **`service dovecot start`** : cette commande permet de démarrer le service Dovecot.
+
