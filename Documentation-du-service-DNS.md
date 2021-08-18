@@ -94,7 +94,9 @@ zone "255.in-addr.arpa" {
 ```
 BIND9 embarque dans ce même fichier les zones forward, reverse et broadcast.  
 
-* Le fichier **`named.conf.options`** énonce toutes les options de configurations générales du serveur DNS.
+*  **`named.conf.local`** : ce fichier contient la configuration du serveur DNS local, et c'est là que l'on déclare les zones associées au(x) domaine(s) du serveur.
+
+* **`named.conf.options`** : ce fichier énonce toutes les options de configurations générales du serveur DNS.
 
 
 
