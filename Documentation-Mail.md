@@ -1,6 +1,6 @@
 #### Arborescence Postfix
 ```
-/
+/dmz/mail/postfix
 ├── etc  
 │   └── postfix  
 │       ├── main.cf  
@@ -32,7 +32,7 @@
 #### Arborescence Dovecot (IMAP et POP3)
 
 ```
-/etc/dovecot/
+/dmz/mail/dovecot
 ├── dovecot.conf
 └── conf.d/
     ├── 10-auth.conf
