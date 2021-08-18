@@ -29,22 +29,30 @@
 * Les logs se trouve dans le fichier : **`/var/log/maillog`**. Postfix enregistre tous les échecs et succès dans ce même fichier. 
 
 
-#### Arborescence Dovecot
+#### Arborescence Dovecot (IMAP et POP3)
 
 ```
 /etc/dovecot/
 ├── dovecot.conf
-├── conf.d/
-│       ├── z-evolinux-defaults.conf
-│       └── ...
-└── var  
-    ├── spool  
-    │   ├── postfix  
-    │   └── mail  
-    └── log  
-        └── maillog
+└── conf.d/
+    ├── 10-auth.conf
+    ├── 10-director.conf
+    ├── 10-logging.conf
+    ├── 10-mail.conf
+    ├── 10-master.conf
+    ├── 10-ssl.conf
+    ├── 10-tcpwrapper.conf
+    ├── 15-lda.conf
+    ├── 15-mailboxes.conf
+    ├── 20-imap.conf
+    ├── 20-managesieve.conf
+    ├── ...
+    ├── z-evolinux-defaults.conf
+    └── ...
 ```
 
-La configuration se trouve dans le fichier /etc/dovecot/dovecot.conf qui inclut de nombreux fichiers séparés dans /etc/dovecot/conf.d/*.conf.  
+* La configuration principale de Dovecot se trouve dans le fichier **`/etc/dovecot/dovecot.conf`** qui inclut de nombreux fichiers séparés dans /etc/dovecot/conf.d/*.conf.  
 
-Le fichier /etc/dovecot/conf.d/z-evolinux-defaults.conf contient la configuration de base que nous pouvons retrouver sur : [https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)
+* **`conf.d`** est un répertoire qui inclut les fichiers de configurations du serveur Dovecot (IMAP et POP3). 
+
+* Le fichier **`/etc/dovecot/conf.d/z-evolinux-defaults.conf`** contient la configuration de base que nous pouvons retrouver sur : _[https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)_
