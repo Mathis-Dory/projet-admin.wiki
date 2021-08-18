@@ -177,6 +177,8 @@ Lire directement dans le fichier :
 /var/log/dovecot.log
 ```
 
+> Plus d'information concernant le Troubleshooting et Debugging Postfix : [http://www.postfix.org/DEBUG_README.html](http://www.postfix.org/DEBUG_README.html)
+
 ### Erreurs fréquentes
 
 * Le fournisseur internet bloque le port 25
