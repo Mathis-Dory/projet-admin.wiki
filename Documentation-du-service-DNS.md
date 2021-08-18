@@ -14,10 +14,59 @@ Plus d'information sur l'analyse DNS : [ici](https://github.com/Mathis-Dory/proj
 │   ├── named.conf.local
 │   └── named.conf.options 
 └── Dockerfile  
-
 ```
-* **`main.cf`** fait référence au fichier de configuration du serveur Postfix. Il contient plusieurs paramètres dont la plupart restent à leurs valeurs par défaut.
 
+* **`db.l1-2.ephec-ti.be`**
+```
+;
+; BIND data file for local loopback interface
+;
+$ORIGIN l1-2.ephec-ti.be.
+$TTL    604800
+@       IN      SOA     ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+                              1         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      ns.l1-2.ephec-ti.be.
+@       IN      A       135.125.101.213
+@       IN      AAAA    fe80::f816:3eff:fe12:95f8
+@       IN      MX      10      mail
+ns      IN      A       135.125.101.213
+        IN      AAAA    fe80::f816:3eff:fe12:95f8
+www     IN      A       135.125.101.244 
+        IN      AAAA    fe80::f816:3eff:fe3e:2494
+b2b     IN      CNAME   www
+intranet        IN      CNAME   www
+mail    IN      A       135.125.101.213
+        IN      AAAA    fe80::f816:3eff:fe12:95f8
+smtp    IN      CNAME   mail
+pop3    IN      CNAME   mail
+sip     IN      A       135.125.101.244
+        IN      AAAA    fe80::f816:3eff:fe3e:2494
+_sip._udp.l1-2.ephec-ti.be.    SRV 0 0 5060 sip
+```
+
+**`db.l1-2.ephec-ti.be`** fait référence au fichier de zone relié directement au fichier de configuration. Un fichier zone est un fichier en texte brut stocké dans un serveur DNS qui contient la représentation réelle de la zone et contient tous les enregistrements pour chaque domaine de la zone. Nous pouvons retrouver plusieurs enregistrements dans ce fichier : A, AAAA, CNAME, MX, SOA, NS, ...  
+Pour d'avantages d'informations concernant les enregistrements DNS : [https://www.cloudflare.com/fr-fr/learning/dns/dns-records/](https://www.cloudflare.com/fr-fr/learning/dns/dns-records/).
+
+* **`named.conf`**
+```
+// This is the primary configuration file for the BIND DNS server named.
+//
+// Please read /usr/share/doc/bind9/README.Debian.gz for information on the 
+// structure of BIND configuration files in Debian, *BEFORE* you customize 
+// this configuration file.
+//
+// If you are just adding zones, please do that in /etc/bind/named.conf.local
+
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+include "/etc/bind/named.conf.default-zones";
+```
+Le fichier **`named.conf`**  inclut la configuration globale du service DNS du serveur de noms primaire. De plus, il regroupe les autres fichiers de configurations.
 
 
 
