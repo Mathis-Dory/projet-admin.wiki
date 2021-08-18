@@ -2,7 +2,7 @@
 
 Suite à l'analyse DNS, le choix du serveur a été porté pour BIND9 (Berkley Internet Name Daemon). C'est le serveur DNS le plus utilisé sur le WEB, spécialement sur les systèmes de type UNIX (Explication : Famille de systèmes d'exploitation multitâche et multi-utilisateur) et est devenu un standard.  
 
-Plus d'information sur l'analyse DNS : [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS#choix-descriptif-pr%C3%A9cis-et-justification-de-la-solution).  
+Plus d'informations sur l'analyse DNS : [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-DNS#choix-descriptif-pr%C3%A9cis-et-justification-de-la-solution).  
 
 ## Organisation des configurations
 
