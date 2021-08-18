@@ -124,3 +124,16 @@ service postfix restart
 La commande **`postmap`** permet de mettre à jour les changements effectués dans la table (ne pas l'oublier !).
 
 ### Suppression d'un utilisateur 
+Afin de supprimer le compte d'un utilisateur UNIX nous allons utiliser la commande **`userdel`** : 
+```
+userdel -f <nom d'utilisateur>
+```
+**ou**
+```
+userdel -r <nom d'utilisateur>
+```
+**`-f`** : Cette option force la suppression du compte utilisateur, même si l'utilisateur est toujours connecté.
+
+**`-r`** : Les fichiers du répertoire de base de l'utilisateur seront supprimés avec le répertoire de base lui-même et le spool de messagerie de l'utilisateur. Les fichiers situés dans d'autres systèmes de fichiers devront être recherchés et supprimés manuellement.
+
+Pour plus d'information concernant la commande userdel : [https://linux.die.net/man/8/userdel](https://linux.die.net/man/8/userdel).
