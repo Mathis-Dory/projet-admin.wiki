@@ -169,7 +169,7 @@ Différentes commandes permettent de faire du troubleshooting pour le service DN
 * **`curl`** permet d'aller rechercher l'html d'un site en fonction de l'IP ou de son URL.
 * **`named-checkzone`** permet de vérifier que le fichier de zone est bien configuré. La commande renvoie OK si la configuration n'a rencontré aucun problème. 
 * **`named-checkzone`** [nom de zone] [nom du fichier de zone].
-* Vérifier les logs dans le fichier **`queries.log`**, vconfig.log`**,, **`global.log`**, et enfin **`securite.log`**.
+* Vérifier les logs dans le fichier **`queries.log`**, **`config.log`**, **`global.log`**, et enfin **`securite.log`**.
 
 ## Erreurs fréquentes
 
