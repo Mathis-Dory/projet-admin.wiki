@@ -187,7 +187,7 @@ Il est tout à fait possible que certains fournisseurs internet bloque le port 2
 
 * Lorsque la mailbox est remplie, le service ne reçoit plus aucun mail entrant.
 
-* Les tests d'envois de mails vers une boite Hotmail est fortement déconseillé. En effet, le serveur va bien recevoir les mails mais ne va pas les afficher à l'écran. Il est préférable d'utiliser Gmail afin d'effectuer des tests.
+* Les tests d'envois de mails vers une boite Hotmail sont fortement déconseillés. En effet, le serveur va bien recevoir les mails mais ne va pas les afficher à l'écran. Il est préférable d'utiliser Gmail afin d'effectuer des tests.
 
 ### Sources : 
 http://www.postfix.org/DEBUG_README.html
