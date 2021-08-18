@@ -187,7 +187,7 @@ Lire directement dans le fichier :
 
 ### Erreurs fréquentes
 
-* Le fournisseur internet bloque le port 25
+* Le fournisseur internet bloque le port 25.  
 Il est tout à fait possible que certains fournisseurs internet bloque le port 25. Dans ce cas de figure, le protocole sera bloqué et les éventuels mails entrants n'arriveront pas. Si l'on se retrouve dans cette situation, il faut dire à Postfix que l'on écoute sur un autre port que le 25. 
 
 * Une autre erreur peut survenir lorsque le fichier de configuration **`Dovecot 10-master.conf`** est mal configuré.
