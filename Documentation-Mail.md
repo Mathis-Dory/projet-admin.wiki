@@ -140,7 +140,7 @@ Pour plus d'information concernant la commande **`userdel`** : [https://linux.di
 
 ## Troubleshooting
 
-### Rechercher de signes évidents
+> **Rechercher de signes évidents**
 
 Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose à faire est de rechercher les erreurs qui empêchent Postfix de fonctionner correctement :
 
@@ -148,19 +148,19 @@ Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose �
 grep '(warning|error|fatal|panic):' /some/log/file | more
 ```
 
-    - **`panic`** indique un problème dans le logiciel lui-même que seul un programmeur peut résoudre. Postfix ne peut pas continuer tant que cela n'est pas résolu.
+- panic indique un problème dans le logiciel lui-même que seul un programmeur peut résoudre. Postfix ne peut pas continuer tant que cela n'est pas résolu.
 
-    - **`fatal`** est le résultat de fichiers manquants, d'autorisations incorrectes, de paramètres de fichier de configuration incorrects que vous pouvez corriger. Postfix ne peut pas continuer tant que cela n'est pas résolu.
+- fatal est le résultat de fichiers manquants, d'autorisations incorrectes, de paramètres de fichier de configuration incorrects que vous pouvez corriger. Postfix ne peut pas continuer tant que cela n'est pas résolu.
 
-    - **`error`** signale une condition d'erreur. Pour des raisons de sécurité, un processus Postfix se terminera lorsque plus de 13 d'entre eux se produisent.
+- error signale une condition d'erreur. Pour des raisons de sécurité, un processus Postfix se terminera lorsque plus de 13 d'entre eux se produisent.
 
-    - **`warning`** indique une erreur non fatale. Il s'agit de problèmes que vous ne pourrez peut-être pas résoudre (comme un serveur DNS cassé ailleurs sur le réseau), mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème plus tard.
+- warning indique une erreur non fatale. Il s'agit de problèmes que vous ne pourrez peut-être pas résoudre (comme un serveur DNS cassé ailleurs sur le réseau), mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème plus tard.
 
-* **Les logs Postfix**
+> **Les logs Postfix**
 
 Lorsque Postfix utilise un système de journalisation, c'est-à-dire un enregistrement dans des '_fichiers locaux_' ou '_logs_',  la première chose à faire est d'aller inspecter ces fichiers afin de retrouver une potentielle erreur. Pour le serveur mail : **`/var/log/maillog`** et **`/var/log/mail`**.
 
-* **Les logs Dovecot**
+> **Les logs Dovecot**
 
 Afin de consulter les logs d'erreurs du service Dovecot nous avons deux options :  
 
