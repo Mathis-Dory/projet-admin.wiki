@@ -137,3 +137,12 @@ userdel -r <nom d'utilisateur>
 **`-r`** : Les fichiers du répertoire de base de l'utilisateur seront supprimés avec le répertoire de base lui-même et le spool de messagerie de l'utilisateur. Les fichiers situés dans d'autres systèmes de fichiers devront être recherchés et supprimés manuellement.
 
 Pour plus d'information concernant la commande **`userdel`** : [https://linux.die.net/man/8/userdel](https://linux.die.net/man/8/userdel).
+
+### Troubleshooting
+
+## Rechercher des signes évidents liés à certains problèmes
+
+Lorsque Postfix utilise un système de journalisation, c'est-à-dire un enregistrement dans des '_fichiers locaux_' ou '_logs_',  la première chose à faire est d'aller inspecter ces fichiers afin de retrouver une potentielle erreur. Pour le serveur mail : **`/var/log/maillog`** et **`/var/log/mail`**.
+
+
+
