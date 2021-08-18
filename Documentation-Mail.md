@@ -156,13 +156,16 @@ Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose �
 
 * Les logs Dovecot
 
-Afin de consulter les logs d'erreurs du service Dovecot nous avons deux options : 
+Afin de consulter les logs d'erreurs du service Dovecot nous avons deux options :  
+
 Exécuter les deux commandes ci-dessous (la première pour trouver les logs et la deuxième permet de les lire) : 
 ```
 doveadm log find
 doveadm log errors
 ```
-**ou**
+
+**ou**  
+
 Rentrer directement dans le fichier : 
 ```
 /var/log/dovecot.log
