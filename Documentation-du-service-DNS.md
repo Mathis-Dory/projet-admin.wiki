@@ -106,7 +106,7 @@ BIND9 embarque dans ce même fichier les zones forward, reverse et broadcast.
 
 Lorsque nous sommes dans le fichier correspondant à la configuration globale, il suffit d'aller ajouter, supprimer ou modifier des lignes de code dans ce fichier. 
 
-* Pour modifier la zone ou éventuellement en rajouter : aller dans le fichier **`named.conf.local`**.
+* Afin de modifier la zone ou éventuellement en rajouter : aller dans le fichier **`named.conf.local`**.
 ```
 // named.conf.local
 // Do any local configuration here
