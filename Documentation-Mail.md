@@ -140,9 +140,38 @@ Pour plus d'information concernant la commande **`userdel`** : [https://linux.di
 
 ## Troubleshooting
 
-### Rechercher des signes évidents liés à certains problèmes
+### Rechercher de signes évidents
+
+Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose à faire est de rechercher les erreurs qui empêchent Postfix de fonctionner correctement :
+
+```
+grep '(warning|error|fatal|panic):' /some/log/file | more
+```
+
+* Les logs Postfix
 
 Lorsque Postfix utilise un système de journalisation, c'est-à-dire un enregistrement dans des '_fichiers locaux_' ou '_logs_',  la première chose à faire est d'aller inspecter ces fichiers afin de retrouver une potentielle erreur. Pour le serveur mail : **`/var/log/maillog`** et **`/var/log/mail`**.
 
+Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose à faire est de rechercher les erreurs qui empêchent Postfix de fonctionner correctement :
+
+* Les logs Dovecot
+
+Afin de consulter les logs d'erreurs du service Dovecot nous avons deux options : 
+Exécuter les deux commandes ci-dessous (la première pour trouver les logs et la deuxième permet de les lire) : 
+```
+doveadm log find
+doveadm log errors
+```
+**ou**
+Rentrer directement dans le fichier : 
+```
+/var/log/dovecot.log
+```
+
+### Erreurs fréquentes
+
+
+### Sources : 
+http://www.postfix.org/DEBUG_README.html
 
 
