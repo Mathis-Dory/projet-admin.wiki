@@ -111,7 +111,7 @@ En cas d'utilisation d'utilisateurs UNIX (ceux-ci ont des droits limités, c'est
 adduser <nom de l'utilisateur>
 ```
 
-Lorsque cette commande est exécutée, il faut ajouter l'utilisateur au fichier reprenant la liste des utilisateurs. Il faut insérer cette ligne de code : 
+Lorsque cette commande est exécutée, il faut ajouter l'utilisateur au fichier reprenant la liste des utilisateurs. Il faut insérer cette ligne de code dans celui-ci : 
 ```
 <nom> @l1-2.ephec-ti.be <nom>
 ```
@@ -121,4 +121,6 @@ La dernière étape consiste à exécuter une série de commandes afin de mettre
 postmap /etc/postfix/nom_table
 service postfix restart
 ```
-La commande **`postmap`** permet de mettre à jour les changements effectués dans la table (ne pas l'oublier !). 
+La commande **`postmap`** permet de mettre à jour les changements effectués dans la table (ne pas l'oublier !).
+
+### Suppression d'un utilisateur 
