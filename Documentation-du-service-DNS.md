@@ -100,7 +100,36 @@ BIND9 embarque dans ce même fichier les zones forward, reverse et broadcast.
 
 * **`named.conf.options`** : ce fichier énonce toutes les options de configurations générales du serveur DNS.
 
+## Maintenance
 
+### Modification du service DNS 
+
+Lorsque nous sommes dans le fichier correspondant à la configuration globale, il suffit d'aller ajouter, supprimer ou modifier des lignes de code dans ce fichier. 
+
+* Pour modifier la zone ou éventuellement en rajouter : aller dans le fichier **`named.conf.local`**.
+```
+// named.conf.local
+// Do any local configuration here
+//
+
+// Consider adding the 1918 zones here, if they are not used in your
+// organization
+//include "/etc/bind/zones.rfc1918";
+
+// ajout des access list
+
+acl internals { 135.125.101.225; 135.125.101.244; 135.125.101.213; localhost; };
+
+// Ajout de la zone l1-2.ephec-ti
+
+zone "l1-2.ephec-ti.be"{
+	type master; // Serveur primaire qui contient les RR
+	file "/etc/bind/db.l1-2.ephec-ti.be"; // Localisation du fichier RR
+	
+};  
+```
+
+* Pour ajouter, supprimer ou modifier une **`RR`** (Ressource Record) il faut se rendre dans le fichier **`db.l1-2.ephec-ti.be`**. 
 
 
 
