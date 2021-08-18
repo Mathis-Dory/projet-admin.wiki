@@ -143,6 +143,16 @@ docker stop <nom du conteneur>
 docker start <nom du conteneur>
 ```
 
+### Mise à jour
+
+Afin de mettre à jour le serveur BIND9,  l'exécution des lignes de commande suivantes est nécessaire : 
+
+```
+sudo apt update && sudo apt upgrade -y
+sudo apt install bind9
+```
+**Remarque importante** : il est fortement conseillé de copier ses configurations dans un fichier texte avant de faire ces manoeuvres !
+
 
 
 
