@@ -1,4 +1,4 @@
-#### Arborescence
+#### Arborescence Postfix
 ```
 /
 ├── etc  
@@ -29,4 +29,22 @@
 * Les logs se trouve dans le fichier : **`/var/log/maillog`**. Postfix enregistre tous les échecs et succès dans ce même fichier. 
 
 
+#### Arborescence Dovecot
 
+```
+/etc/dovecot/
+├── dovecot.conf
+├── conf.d/
+│       ├── z-evolinux-defaults.conf
+│       └── ...
+└── var  
+    ├── spool  
+    │   ├── postfix  
+    │   └── mail  
+    └── log  
+        └── maillog
+```
+
+La configuration se trouve dans le fichier /etc/dovecot/dovecot.conf qui inclut de nombreux fichiers séparés dans /etc/dovecot/conf.d/*.conf.  
+
+Le fichier /etc/dovecot/conf.d/z-evolinux-defaults.conf contient la configuration de base que nous pouvons retrouver sur : [https://wiki.evolix.org/HowtoDovecot](https://wiki.evolix.org/HowtoDovecot)
