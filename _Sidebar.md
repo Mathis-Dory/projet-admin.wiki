@@ -25,6 +25,8 @@
 
 ***
 * [Analyse Mail](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail)
+* [Documentation Mail)(https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-Mail)
+* [Sécurisation Mail)(https://github.com/Mathis-Dory/projet-admin/wiki/S%C3%A9curisation-Mail)
 
 
 # VOIP
@@ -34,7 +36,10 @@
 * [Configuration VOIP](https://github.com/Mathis-Dory/projet-admin/wiki/Configuration-du-service-VOIP)
 
 # SERVICES INTERNES
+
 * [Analyse Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-Internal-Service-API)
+* [Configuration Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Configuration-Services-Internes)
+* [Documentation Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-Services-Internes)
 * [Sécurisation Services Internes](https://github.com/Mathis-Dory/projet-admin/wiki/Sécurisation-des-services-internes)
 ***
 
