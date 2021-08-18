@@ -148,13 +148,13 @@ Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose �
 grep '(warning|error|fatal|panic):' /some/log/file | more
 ```
 
-* Les logs Postfix
+* **Les logs Postfix**
 
 Lorsque Postfix utilise un système de journalisation, c'est-à-dire un enregistrement dans des '_fichiers locaux_' ou '_logs_',  la première chose à faire est d'aller inspecter ces fichiers afin de retrouver une potentielle erreur. Pour le serveur mail : **`/var/log/maillog`** et **`/var/log/mail`**.
 
 Lorsque Postfix ne reçoit ou ne distribue pas de courrier, la première chose à faire est de rechercher les erreurs qui empêchent Postfix de fonctionner correctement :
 
-* Les logs Dovecot
+* **Les logs Dovecot**
 
 Afin de consulter les logs d'erreurs du service Dovecot nous avons deux options :  
 
