@@ -178,7 +178,16 @@ Différentes commandes permettent de faire du troubleshooting pour le service DN
 * Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
 * Une mauvaise configuration des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".").
 
+## Sources
 
+- https://wiki.debian.org/Bind9
+- https://debian-facile.org/atelier:chantier:dns-bind9-sur-wheezy
+- https://qastack.fr/server/409190/how-to-properly-configure-bind-forward-zone-for-an-internal-dns-server
+- http://www.linux-france.org/article/memo/dns.old/node5.html
+- https://www.anthedesign.fr/hebergement-web/zone-dns/
+- https://www.cloudflare.com/fr-fr/learning/dns/dns-records/
+- https://wiki.debian.org/fr/Bind9MasterSlave
+- https://www.installerunserveur.com/configuration-bind9
 
 
 
