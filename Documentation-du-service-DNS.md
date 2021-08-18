@@ -169,9 +169,15 @@ Différentes commandes permettent de faire du troubleshooting pour le service DN
 * **`curl`** permet d'aller rechercher l'html d'un site en fonction de l'IP ou de son URL.
 * **`named-checkzone`** permet de vérifier que le fichier de zone est bien configuré. La commande renvoie OK si la configuration n'a rencontré aucun problème. 
 * **`named-checkzone`** [nom de zone] [nom du fichier de zone].
-* Vérifier les logs dans le fichier **`queries.log`**, **`config.log`**, **`global.log`**, et enfin **`securite.log`**.
+* Vérifier les logs dans les fichiers **`queries.log`**, **`config.log`**, **`global.log`**, et enfin **`securite.log`**.
 
 ## Erreurs fréquentes
+
+* Configurer le firewall pour permettre l'accès au port 53.
+  * Lorsque le firewall est malheureusement mal configuré, il pourrait bloquer le port 53 et donc son accès.
+* Des erreurs peuvent survenir lorsqu'un port est déjà utilisé par un container.
+* Une mauvaise configurations des fichiers de zone peuvent provoquer des erreurs. Cela fait souvent référence à des erreurs de syntaxe (l'oubli d'un ".", ";", ...)
+
 
 
 
