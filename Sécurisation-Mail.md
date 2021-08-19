@@ -42,9 +42,20 @@ Si le serveur mail est mal configuré, il peut servir de serveur relais. Cette t
    * White/Black lists
  * La législation
 
+**`Le phishing :`**   
+
+L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pour obtenir des renseignements personnels dans le but de perpétrer une usurpation d'identité.
+
+**Solutions :**
+  * Lorsqu'un mail semble douteux, ne pas cliquez sur les pièces jointes qu'il contient.
+  * Vérifier que le site web en question est sécurisé ( « https » ).
+  * Ne pas communiquer des informations personnelles par mail.
+  * ...
+
 
 ### Sources : 
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
 - https://www.hostinger.fr/tutoriels/mail-pop3-smtp-imap
 - https://trustpair.fr/blog/spoofing-attention-aux-usurpations-adresses-mail/
 - https://www.google.com/searchq=PGP&rlz=1C1NDCM_frBE864BE864&oq=PGP&aqs=chrome..69i57j0i512l3j46i512j0i67j0i512l3j46i175i199i512.1253j0j7&sourceid=chrome&ie=UTF-8
+- https://fr.wikipedia.org/wiki/Hame%C3%A7onnage
