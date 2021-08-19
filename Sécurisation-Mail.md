@@ -81,7 +81,10 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
   * Ne pas communiquer des informations personnelles par mail.
   * ...
 
-## Autre solution : certificat SSL : configuration :   
+## Autre solution : certificat SSL :    
+
+Définition certificat SSL (source : [certificat SSL](https://www.globalsign.com/fr/centre-information-ssl/definition-certificat-ssl)) : 
+_Un certificat SSL est un fichier de données qui lie une clé cryptographique aux informations d'une organisation. Installé sur un serveur, le certificat active le cadenas et le protocole « https », afin d'assurer une connexion sécurisée entre le serveur web et le navigateur. Le SSL est généralement utilisé pour sécuriser les transactions bancaires, le transfert de données et les informations de connexions._
 
 Dans le fichier de configuration, ajouter les commandes suivantes (exemple) : 
 ```
@@ -97,7 +100,7 @@ Ensuite lorsque cela est fait, il faut tester les nouvelles configurations :
 ```
 openssl s_client -connect mail.wistee.fr:25 -starttls smtp 
 ```
-Si la connexion TLS avec Postfix s'est faite correctement, nous pouvons voir le protocole et la méthode de cryptographie utilisée : 
+Si la connexion TLS avec Postfix s'est faite correctement, nous pouvons voir le protocole et la méthode de cryptographie utilisée (exemple) : 
 ```
 SSL-Session:
     Protocol  : TLSv1.2
@@ -109,6 +112,9 @@ SSL-Session:
 Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html)
 
 
+## Autre solution : DMARC : configuration : 
+
+
 ### Sources : 
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
 - https://www.hostinger.fr/tutoriels/mail-pop3-smtp-imap
@@ -117,3 +123,4 @@ Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://
 - https://fr.wikipedia.org/wiki/Hame%C3%A7onnage
 - https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage#
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
+- https://www.globalsign.com/fr/centre-information-ssl/definition-certificat-ssl
