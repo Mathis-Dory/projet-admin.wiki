@@ -116,7 +116,7 @@ Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://
 
 ## Autre solution : DMARC : configuration :  
  
-Définition **`DMARC`** (source : [DMARC](https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/)) :
+Définition **`DMARC`** : (source : [DMARC](https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/)) :  
 _DMARC, qui signifie Domain-based Message Authentication, Reporting and Conformance est un protocole d’authentification email qui se base sur les protocoles SPF et DKIM en ajoutant une fonction de rapport qui permet aux expéditeurs et destinataires d’améliorer et vérifier la protection du domaine contre les emails frauduleux._
 
 
