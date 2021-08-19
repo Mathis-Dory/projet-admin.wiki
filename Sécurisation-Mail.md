@@ -1,1 +1,47 @@
-pockepz
+### Introduction
+> Petite précision : la configuration mail n'a pas été faite ou du moins n'est pas terminée (responsable configuration mail : Gabrielle Cruz).  
+
+Plus d'informations concernant l'analyse ainsi que la documentation mail : [mail](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail) et [documentation](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-Mail).
+
+## Identification des risques :
+
+* **`Confidentialité : messages POP, IMAP et SMTP en clair et intégrité :`**  
+Un des principaux défauts des protocoles SMTP, POP et IMAP est que les messages circulent en clair sur le réseau.  
+Ainsi il est possible à l'aide d'un sniffer de capturer les trames. Celles-ci n'étant pas cryptées, on peut alors y lire les données.
+Pour contrer cela de plus en plus de gens ont recours à une méthode de chiffrage de les mails importants.  
+
+  > Solutions :
+    * Méthode de chiffrage : **`S/MIME`**
+      * Données signées et sous enveloppe
+      * Utilisation de la cryptographie asymétrique
+    * PGP : Pretty Good Privacy : est un logiciel de chiffrement cryptographique. PGP se propose de garantir la confidentialité et l'authentification pour la communication des données.
+    * La vigilance et la sensibilisation des personnes.
+    * Sécuriser les adresses email, ainsi que les adresses IP.
+    * Un double contrôle en cas d’email impliquant une transaction financière.
+
+* **`La technique du spoofing :`**
+L’usurpation d’identité via e-mail est de plus en plus utilisée par les hackers. Il s’agit d’une technique de piratage visant à induire en erreur le destinataire d’un message électronique, grâce à une adresse mail ressemblant fortement à celle d’un expéditeur connu.  
+
+  > Solutions : 
+    * Rester vigilant.
+    * Se méfier des pièces jointes étranges.
+    * Changer régulièrement vos mots de passe.
+    * Vérifier les liens avant de cliquer.
+
+* **`Le spam :`**
+Si le serveur mail est mal configuré, il peut servir de serveur relais. Cette technique est très utilisée par les spammeurs qui sont toujours en quête de serveurs mal sécurisés. Via le spam, ils peuvent envoyer leurs messages de spam tout en étant difficilement repérables.
+
+   > Solutions :
+     * Filtres :
+       * Basés sur le format et sur le contenu du message
+       * Exemple : SpamAssassin
+         *  Le but de ce logiciel est de filtrer le trafic des courriels pour éradiquer les courriels reconnus comme pourriels ou courriels non sollicités.
+       * White/Black lists
+     * La législation
+
+
+### Sources : 
+- https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
+- https://www.hostinger.fr/tutoriels/mail-pop3-smtp-imap
+- https://trustpair.fr/blog/spoofing-attention-aux-usurpations-adresses-mail/
+- https://www.google.com/searchq=PGP&rlz=1C1NDCM_frBE864BE864&oq=PGP&aqs=chrome..69i57j0i512l3j46i512j0i67j0i512l3j46i175i199i512.1253j0j7&sourceid=chrome&ie=UTF-8
