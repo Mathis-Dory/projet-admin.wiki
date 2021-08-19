@@ -15,7 +15,7 @@ Pour contrer cela de plus en plus de gens ont recours à une méthode de chiffra
   * Méthode de chiffrage : **`S/MIME`**
     * Données signées et sous enveloppe
     * Utilisation de la cryptographie asymétrique
-  * PGP : Pretty Good Privacy : est un logiciel de chiffrement cryptographique. PGP se propose de garantir la confidentialité et l'authentification pour la communication des données.
+  * **`PGP : Pretty Good Privacy`** : est un logiciel de chiffrement cryptographique. PGP se propose de garantir la confidentialité et l'authentification pour la communication des données.
   * La vigilance et la sensibilisation des personnes.
   * Sécuriser les adresses email, ainsi que les adresses IP.
   * Un double contrôle en cas d’email impliquant une transaction financière.
@@ -27,7 +27,7 @@ L’usurpation d’identité via e-mail est de plus en plus utilisée par les ha
 **Solutions :** 
   * Rester vigilant.
   * Se méfier des pièces jointes étranges.
-  * Changer régulièrement vos mots de passe.
+  * Changer régulièrement les mots de passe.
   * Vérifier les liens avant de cliquer.
 
 ### Le spam :
@@ -37,7 +37,7 @@ Si le serveur mail est mal configuré, il peut servir de serveur relais. Cette t
 **Solutions :**  
  * ``Filtres`` :
    * Basés sur le format et sur le contenu du message
-   * Exemple : SpamAssassin
+   * Exemple : **`SpamAssassin`**
      *  Le but de ce logiciel est de filtrer le trafic des courriels pour éradiquer les courriels reconnus comme pourriels ou courriels non sollicités.
    * White/Black lists
  * ``La législation``  
