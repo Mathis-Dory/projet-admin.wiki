@@ -5,7 +5,7 @@ Plus d'informations concernant l'analyse ainsi que la documentation mail : [mail
 
 ## Identification des risques :
 
-**`Confidentialité : messages POP, IMAP et SMTP en clair et intégrité :`**  
+### Confidentialité : messages POP, IMAP et SMTP en clair et intégrité :
 
 Un des principaux défauts des protocoles SMTP, POP et IMAP est que les messages circulent en clair sur le réseau.  
 Ainsi il est possible à l'aide d'un sniffer de capturer les trames. Celles-ci n'étant pas cryptées, on peut alors y lire les données.
@@ -20,7 +20,7 @@ Pour contrer cela de plus en plus de gens ont recours à une méthode de chiffra
   * Sécuriser les adresses email, ainsi que les adresses IP.
   * Un double contrôle en cas d’email impliquant une transaction financière.
 
-**`La technique du spoofing :`**  
+### La technique du spoofing :  
 
 L’usurpation d’identité via e-mail est de plus en plus utilisée par les hackers. Il s’agit d’une technique de piratage visant à induire en erreur le destinataire d’un message électronique, grâce à une adresse mail ressemblant fortement à celle d’un expéditeur connu.  
 
@@ -30,7 +30,7 @@ L’usurpation d’identité via e-mail est de plus en plus utilisée par les ha
   * Changer régulièrement vos mots de passe.
   * Vérifier les liens avant de cliquer.
 
-**`Le spam :`**  
+### Le spam :
 
 Si le serveur mail est mal configuré, il peut servir de serveur relais. Cette technique est très utilisée par les spammeurs qui sont toujours en quête de serveurs mal sécurisés. Via le spam, ils peuvent envoyer leurs messages de spam tout en étant difficilement repérables.
 
@@ -64,7 +64,7 @@ user=spamd argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recip
 
 Pour plus d'informations concernant **`SpamAssassin`** : [https://www.pycolore.fr/debian/serveur-mail/spamassassin.html](https://www.pycolore.fr/debian/serveur-mail/spamassassin.html).
 
-**`Le phishing :`**   
+### Le phishing :   
 
 L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pour obtenir des renseignements personnels dans le but de perpétrer une usurpation d'identité.
 
