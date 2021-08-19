@@ -5,7 +5,7 @@ Plus d'informations concernant l'analyse ainsi que la documentation mail : [mail
 
 ## Identification des risques et solutions :
 
-### Confidentialité : messages POP, IMAP et SMTP en clair et intégrité :
+### Confidentialité et intégrité : messages POP, IMAP et SMTP en clair :
 
 Un des principaux défauts des protocoles SMTP, POP et IMAP est que les messages circulent en clair sur le réseau.  
 Ainsi il est possible à l'aide d'un sniffer de capturer les trames. Celles-ci n'étant pas cryptées, on peut alors y lire les données.
@@ -81,6 +81,33 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
   * Ne pas communiquer des informations personnelles par mail.
   * ...
 
+## Autre solution : Certificat SSL : configuration :   
+
+Dans le fichier de configuration, ajouter les commandes suivantes (exemple) : 
+```
+# Méthodes de cryptographie à utiliser (HIGH)
+tls_high_cipherlist = HIGH:!aNULL:!MD5:!ADH:!RC4:!DH 
+
+# Charge le certificat SSL ddu serveur SMTP
+smtpd_tls_cert_file = /etc/ssl/mail.wistee.fr/autres-formats/mail.wistee.fr.pem
+smtpd_tls_key_file = /etc/ssl/mail.wistee.fr/wildcard-wistee-fr.key
+smtpd_tls_CAfile = /etc/ssl/mail.wistee.fr/ThawteRSACA2018.cer
+```
+Ensuite lorsque cela est fait, il faut tester les nouvelles configurations : 
+```
+openssl s_client -connect mail.wistee.fr:25 -starttls smtp 
+```
+Si la connexion TLS avec Postfix s'est faite correctement, nous pouvons voir le protocole et la méthode de cryptographie utilisée : 
+```
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: 35B1144D0F8C8AA189931B1C12D5F564197BD7EC4BCC7653628957E9E892BFEC
+    
+    [...] 
+```
+Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html)
+
 
 ### Sources : 
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
@@ -89,3 +116,4 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
 - https://www.google.com/searchq=PGP&rlz=1C1NDCM_frBE864BE864&oq=PGP&aqs=chrome..69i57j0i512l3j46i512j0i67j0i512l3j46i175i199i512.1253j0j7&sourceid=chrome&ie=UTF-8
 - https://fr.wikipedia.org/wiki/Hame%C3%A7onnage
 - https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage#
+- https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
