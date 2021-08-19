@@ -1,7 +1,7 @@
 ### Introduction 
 > Petite précision : la configuration mail n'a pas été faite ou du moins non terminée (responsable configuration mail : Gabrielle Cruz).
 
-Comme convenu dans l'Analyse Mail, le choix s'est porté vers l'utilisation du serveur de messagerie électronique **`Postfix`** et le serveur IMAP et POP3 **`Dovecot`**.  
+Comme convenu dans l'analyse mail, le choix s'est porté vers l'utilisation du serveur de messagerie électronique **`Postfix`** et le serveur IMAP et POP3 **`Dovecot`**.  
 Plus d'information sur l'Analyse mail : [ici](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail#choix-descriptif-pr%C3%A9cis-et-justification-de-la-solution).
 
 ## Arborescence Postfix
@@ -64,11 +64,11 @@ Plus d'information sur l'Analyse mail : [ici](https://github.com/Mathis-Dory/pro
 
 * **`conf.d`** est un répertoire qui inclut les fichiers de configurations du serveur Dovecot (IMAP et POP3). 
 
+* Le fichier **`10-master.conf`** définit les protocoles qui doivent être utilisés.
+
 * Le fichier **`10-auth.conf`** fait référence à la configuration des utilisateurs mail (base de données).
 
 * Le fichier **`10-mail.conf`** permet la gestion des mails des utilisateurs.
-
-* Le fichier **`10-master.conf`** définit les protocoles qui doivent être utilisés.
 
 * Le fichier **`10-ssl.conf`** définit les paramètres de sécurité SSL. 
 
@@ -160,7 +160,7 @@ grep '(warning|error|fatal|panic):' /some/log/file | more
 
 - **`error`** signale une condition d'erreur. Pour des raisons de sécurité, un processus Postfix se terminera lorsque plus de 13 d'entre eux se produisent.
 
-- **`warning`** indique une erreur non fatale. Il s'agit de problèmes que l'on ne saitr pas forcément résoudre (comme un serveur DNS cassé ailleurs sur le réseau), mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème pour la suite.
+- **`warning`** indique une erreur non fatale. Il s'agit de problèmes que l'on ne sait pas forcément résoudre mais qui peuvent également indiquer des erreurs de configuration locale qui pourraient devenir un problème pour la suite.
 
 > **Les logs Postfix**
 
@@ -183,7 +183,7 @@ Lire directement dans le fichier :
 /var/log/dovecot.log
 ```
 
-> Plus d'information concernant le Troubleshooting et Debugging Postfix : [http://www.postfix.org/DEBUG_README.html](http://www.postfix.org/DEBUG_README.html)
+> Plus d'informations concernant le Troubleshooting et Debugging Postfix : [http://www.postfix.org/DEBUG_README.html](http://www.postfix.org/DEBUG_README.html)
 
 ### Erreurs fréquentes
 
