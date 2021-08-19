@@ -83,7 +83,7 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
 
 ## Autre solution : certificat SSL :    
 
-Définition certificat SSL (source : [certificat SSL](https://www.globalsign.com/fr/centre-information-ssl/definition-certificat-ssl)) :   
+Définition **`certificat SSL`** (source : [certificat SSL](https://www.globalsign.com/fr/centre-information-ssl/definition-certificat-ssl)) :   
 _Un certificat SSL est un fichier de données qui lie une clé cryptographique aux informations d'une organisation. Installé sur un serveur, le certificat active le cadenas et le protocole « https », afin d'assurer une connexion sécurisée entre le serveur web et le navigateur. Le SSL est généralement utilisé pour sécuriser les transactions bancaires, le transfert de données et les informations de connexions._
 
 #### Configuration : 
