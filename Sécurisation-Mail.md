@@ -35,12 +35,34 @@ L’usurpation d’identité via e-mail est de plus en plus utilisée par les ha
 Si le serveur mail est mal configuré, il peut servir de serveur relais. Cette technique est très utilisée par les spammeurs qui sont toujours en quête de serveurs mal sécurisés. Via le spam, ils peuvent envoyer leurs messages de spam tout en étant difficilement repérables.
 
 **Solutions :**  
- * Filtres :
+ * ``Filtres`` :
    * Basés sur le format et sur le contenu du message
    * Exemple : SpamAssassin
      *  Le but de ce logiciel est de filtrer le trafic des courriels pour éradiquer les courriels reconnus comme pourriels ou courriels non sollicités.
    * White/Black lists
- * La législation
+ * ``La législation``  
+
+
+#### Installation du filtre anti spam : 
+```
+apt-get install -y spamassassin spamc
+```
+Après avoir exécuté cette commande, il faut faire quelques modifications dans le fichier MASTER de PostFix.
+```
+sudo nano /etc/postfix/master.cf
+```
+Et ajouter / modifier : 
+```
+smtp      inet  n       -       -       -       -       smtpd
+-o content_filter=spamassassin
+```
+Enfin, rajouter en fin de fichier de configuration : 
+```
+spamassassin unix -     n       n       -       -       pipe
+user=spamd argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recipient}
+```
+
+Pour plus d'informations concernant **`SpamAssassin`** : [https://www.pycolore.fr/debian/serveur-mail/spamassassin.html](https://www.pycolore.fr/debian/serveur-mail/spamassassin.html).
 
 **`Le phishing :`**   
 
@@ -59,3 +81,4 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
 - https://trustpair.fr/blog/spoofing-attention-aux-usurpations-adresses-mail/
 - https://www.google.com/searchq=PGP&rlz=1C1NDCM_frBE864BE864&oq=PGP&aqs=chrome..69i57j0i512l3j46i512j0i67j0i512l3j46i175i199i512.1253j0j7&sourceid=chrome&ie=UTF-8
 - https://fr.wikipedia.org/wiki/Hame%C3%A7onnage
+- https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage#
