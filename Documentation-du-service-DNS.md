@@ -52,7 +52,7 @@ _sip._udp.l1-2.ephec-ti.be.    SRV 0 0 5060 sip
 ```
 
 **`db.l1-2.ephec-ti.be`** fait référence au fichier de zone relié directement au fichier de configuration. Un fichier zone est un fichier en texte brut stocké dans un serveur DNS qui contient la représentation réelle de la zone et contient tous les enregistrements pour chaque domaine de la zone. Nous pouvons retrouver plusieurs enregistrements dans ce fichier : A, AAAA, CNAME, MX, SOA, NS, ...  
-Autre explication du fichier de zone : Le fichier de zone va reprendre tous les services du réseaux ayant besoin d'un accès distant et les traduire en nom de domaine.  
+Autre explication du fichier de zone : le fichier de zone va reprendre tous les services du réseau ayant besoin d'un accès distant et les traduire en nom de domaine.  
 Pour d'avantages d'informations concernant les enregistrements DNS : [https://www.cloudflare.com/fr-fr/learning/dns/dns-records/](https://www.cloudflare.com/fr-fr/learning/dns/dns-records/).
 
 * **`named.conf`**
@@ -69,7 +69,7 @@ include "/etc/bind/named.conf.options";
 include "/etc/bind/named.conf.local";
 include "/etc/bind/named.conf.default-zones";
 ```
-Le fichier **`named.conf`**  inclut la configuration globale du service DNS du serveur de noms primaire. De plus, il regroupe les autres fichiers de configurations.
+Le fichier **`named.conf`**  inclut la configuration globale du service DNS du serveur de noms primaire. De plus, il regroupe les autres fichiers de configuration.
 
 * **`named.conf.default-zones`**
 ```
@@ -130,7 +130,7 @@ zone "l1-2.ephec-ti.be"{
 };  
 ```
 
-* Pour ajouter, supprimer ou modifier une **`RR`** (Ressource Record) il faut se rendre dans le fichier db.l1-2.ephec-ti.be`**. 
+* Pour ajouter, supprimer ou modifier une **`RR`** (Ressource Record) il faut se rendre dans le fichier **`db.l1-2.ephec-ti.be`**. 
 
 **Remarque importante** : lorsque certaines modifications ont été apportées aux fichiers de configuration se trouvant dans le répertoire **`/conf/`**, il faut impérativement exécuter cette série de commandes afin d'observer les changements.
 
@@ -160,15 +160,15 @@ Différentes commandes permettent de faire du troubleshooting pour le service DN
 * **`dig`** permet de faire une requête à un résolveur DNS afin de vérifier qu'il répond.
 * **`nmap`** permet de vérifier quels ports sont ouverts.
 
-* **`ipconfig`** permet de vérifier : 
-  * Vérifiez que le client dispose d’une adresse IP, d’un masque de sous-réseau et d’une passerelle par défaut valides pour le réseau auquel il est attaché et utilisé.
-  * Vérifiez les serveurs DNS répertoriés dans la sortie et vérifiez que les adresses IP répertoriées sont correctes.
+* **`ipconfig`** permet de : 
+  * Vérifier que le client dispose d’une adresse IP, d’un masque de sous-réseau et d’une passerelle par défaut valides pour le réseau auquel il est attaché et utilisé.
+  * Vérifier les serveurs DNS répertoriés dans la sortie et vérifier que les adresses IP répertoriées sont correctes.
 
-* **`ping`** permet de vérifiez que le client peut contacter un serveur DNS en exécutant une commande ping sur le serveur DNS préféré par son adresse IP.
+* **`ping`** permet de vérifier que le client peut contacter un serveur DNS en exécutant une commande ping sur le serveur DNS préféré par son adresse IP.
 * **`nslookup`** permet de vérifier si le serveur peut répondre aux clients DNS.
 * **`curl`** permet d'aller rechercher l'HTML d'un site en fonction de l'IP ou de son URL.
 * **`named-checkzone`** permet de vérifier que le fichier de zone est bien configuré. La commande renvoie OK si la configuration n'a rencontrée aucun problème. 
-* **`named-checkzone`** [nom de zone] [nom du fichier de zone].
+* **`named-checkzone [nom de zone] [nom du fichier de zone]`**.
 * Vérifier les logs dans les fichiers **`queries.log`**, **`config.log`**, **`global.log`**, et enfin **`securite.log`**.
 
 ## Erreurs fréquentes
