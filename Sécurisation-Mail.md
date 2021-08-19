@@ -114,10 +114,14 @@ SSL-Session:
 Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html)
 
 
-## Autre solution : DMARC : configuration : 
+## Autre solution : DMARC : configuration :  
+ 
+Définition **`DMARC`** (source : [DMARC](https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/)) :
+_DMARC, qui signifie Domain-based Message Authentication, Reporting and Conformance est un protocole d’authentification email qui se base sur les protocoles SPF et DKIM en ajoutant une fonction de rapport qui permet aux expéditeurs et destinataires d’améliorer et vérifier la protection du domaine contre les emails frauduleux._
 
 
 ### Sources : 
+- https://moodle.ephec.be/pluginfile.php/216834/mod_resource/content/0/Admin-Res-Sys-II_5_Mail.pdf
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
 - https://www.hostinger.fr/tutoriels/mail-pop3-smtp-imap
 - https://trustpair.fr/blog/spoofing-attention-aux-usurpations-adresses-mail/
@@ -126,3 +130,4 @@ Source : [https://www.wistee.fr/installer-ssl/activer-ssl-postfix.html](https://
 - https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage#
 - https://blog.microlinux.fr/postfix-dovecot-ssl-centos-7/
 - https://www.globalsign.com/fr/centre-information-ssl/definition-certificat-ssl
+- https://www.skyminds.net/serveur-dedie-ajouter-lauthentification-dmarc-a-postfix-et-bind/
