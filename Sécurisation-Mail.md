@@ -3,7 +3,7 @@
 
 Plus d'informations concernant l'analyse ainsi que la documentation mail : [mail](https://github.com/Mathis-Dory/projet-admin/wiki/Analyse-du-service-Mail) et [documentation](https://github.com/Mathis-Dory/projet-admin/wiki/Documentation-Mail).
 
-## Identification des risques :
+## Identification des risques et solutions :
 
 ### Confidentialité : messages POP, IMAP et SMTP en clair et intégrité :
 
@@ -56,11 +56,18 @@ Et ajouter / modifier :
 smtp      inet  n       -       -       -       -       smtpd
 -o content_filter=spamassassin
 ```
-Enfin, rajouter en fin de fichier de configuration : 
+Enfin, ajouter en fin de fichier de configuration : 
 ```
 spamassassin unix -     n       n       -       -       pipe
 user=spamd argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recipient}
 ```
+Ne pas oublier de démarrer spamassassin ainsi que de redémarrer Postfix : 
+```
+service spamassassins start
+service postfix stop 
+service postfix start
+```
+
 
 Pour plus d'informations concernant **`SpamAssassin`** : [https://www.pycolore.fr/debian/serveur-mail/spamassassin.html](https://www.pycolore.fr/debian/serveur-mail/spamassassin.html).
 
