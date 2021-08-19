@@ -81,7 +81,7 @@ L’hameçonnage ou 'phishing' est une technique utilisée par des fraudeurs pou
   * Ne pas communiquer des informations personnelles par mail.
   * ...
 
-## Autre solution : Certificat SSL : configuration :   
+## Autre solution : certificat SSL : configuration :   
 
 Dans le fichier de configuration, ajouter les commandes suivantes (exemple) : 
 ```
