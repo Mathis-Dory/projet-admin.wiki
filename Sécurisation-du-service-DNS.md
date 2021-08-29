@@ -25,8 +25,34 @@
 
 ## Contre-mesures contrant les risques identifiés
 
-### Sécurisation du DNS 
- - **`DNSSec
+### DNSSEC   
+**`DNSSEC`** permet de sécuriser l'authenticité de la réponse DNS. Lorsque le navigateur envoie une requête, celle-ci revient avec une clé d'authentification qui atteste que l'IP renvoyée est la bonne. L'utilisateur est alors assuré d'accéder au bon site lorsqu'il reçoit une IP validée par DNSSEC. Si un hacker tente de modifier la table contenue dans le serveur DNS protégé par DNSSEC, ce dernier refuse ses requêtes, l'information envoyée n'étant pas signée.  
+
+**Configuration : plus d'info : [ref](https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/)**.
+
+La première étape consiste à modifier le fichier de configuration **`named.conf`** afin d'activer le service DNSSEC. Pour ce faire il faut y ajouter les lignes suivantes dans ce même fichier.  
+- _Source configuration named.conf : [ref](https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/)._
+
+```
+allow-transfer { 
+	none;
+};
+
+dnssec-enable yes;
+dnssec-validation auto;
+```
+
+La deuxième étape consiste à générer des clés **`KSK (Key Signing Key)`** et **`ZSK (Zone Signing Key)`** dans bind.  
+ - _Source configuration keys : [ref](https://www.geeksforgeeks.org/dnssec-keygen-command-in-linux-with-examples/#:~:text=dnssec%2Dkeygen%20command%20is%20used,authentication%20for%20the%20DNS%20data.)._
+```
+dnssec-keygen -a RSASHA256 -b 2048 -f KSK l1-2.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 1024 l1-2.ephec-ti.be
+```
+
+Pour plus d'information concernant les clés KSK : [https://csrc.nist.gov/glossary/term/key_signing_key](https://csrc.nist.gov/glossary/term/key_signing_key) et les clés ZSK : [https://csrc.nist.gov/glossary/term/zone_signing_key](https://csrc.nist.gov/glossary/term/zone_signing_key).
+
+
+### Architecture DNS sécurisée 
 
 ## Choix des contre-mesures et justification.
 
