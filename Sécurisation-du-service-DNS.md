@@ -23,7 +23,13 @@
 
 ---
 
-## Contre-mesures contrant les risques identifiés
+### DNS ID spoofing
+
+L'objectif de cette attaque est de rediriger des internautes (à leur insu) vers des sites pirates. Pour la mener à bien, le pirate utilise des faiblesses du protocole DNS et/ou de son implémentation au travers des serveurs de nom de domaine.
+
+---
+
+## Contre-mesures contrant les risques identifiés et justifications
 
 ### DNSSEC   
 **`DNSSEC`** permet de sécuriser l'authenticité de la réponse DNS. Lorsque le navigateur envoie une requête, celle-ci revient avec une clé d'authentification qui atteste que l'IP renvoyée est la bonne. L'utilisateur est alors assuré d'accéder au bon site lorsqu'il reçoit une IP validée par DNSSEC. Si un hacker tente de modifier la table contenue dans le serveur DNS protégé par DNSSEC, ce dernier refuse ses requêtes, l'information envoyée n'étant pas signée.  
@@ -85,9 +91,19 @@ docker restart container
 ```
 
 ### Architecture DNS sécurisée 
+Une forme de sécurité pour le service DNS est d'implémenter une architecture sécurisée. En voici un exemple :  
+
+![alt tag](https://github.com/Mathis-Dory/projet-admin/blob/main/Architecture_DNS_s%C3%A9curis%C3%A9e.png) 
+
+## Sources
+
+- https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-20-fr
+- https://docs.ovh.com/fr/domains/securiser-votre-domaine-avec-dnssec/#:~:text=Pour%20cela%2C%20dans%20le%20cadre,vous%20devrez%20valider%20la%20modification.
+- https://docs.gandi.net/fr/noms_domaine/utilisateurs_avances/dnssec.html#:~:text=Pour%20activer%20cette%20option%2C%20rendez,ce%20service%20sur%20votre%20domaine.
+- https://csrc.nist.gov/glossary/term/key_signing_key
+- https://csrc.nist.gov/glossary/term/zone_signing_key
+- https://docs.plesk.com/fr-FR/onyx/reseller-guide/g%C3%A9rer-des-sites-web/sites-web-et-domaines/domaines-et-dns/configurer-dnssec-pour-un-domaine.76433/
+- https://www.afnic.fr/wp-media/uploads/2021/01/afnic-dnssec-howto-fr-v2.pdf
+- https://www.skyminds.net/serveur-dedie-mettre-en-place-dnssec-pour-securiser-les-dns-du-domaine/
 
 
-
-## Choix des contre-mesures et justification.
-
-## Identification des risques résiduels (non-couverts par des contre-mesures)
